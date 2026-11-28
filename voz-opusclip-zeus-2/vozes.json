@@ -1,0 +1,126 @@
+{
+  "voz": "Sulafat",
+  "arquivos": [
+    {
+      "id": "n01",
+      "arquivo": "n01.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Calorosa e próxima, como quem chega com um presente; pausa curta depois de \"Pessoal da Zeus\".",
+      "texto": "Pessoal da Zeus: esse é o site que eu fiz para vocês.",
+      "duracao_segundos": 3.74629,
+      "silencio_inicial_segundos": 0.15004,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_15f803aed5da7e0a35618bf07f7969859171fe0a92ed6622e8713ba82616172b"
+    },
+    {
+      "id": "n02",
+      "arquivo": "n02.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Com brilho, um leve sorriso em \"acende o neon\".",
+      "texto": "Ele começa no Olimpo e acende o neon da própria academia.",
+      "duracao_segundos": 4.04471,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15,
+      "job_id": "mcp_media_097fd28f6c37dd11918619e3c7731297ee26e22b2b9a7af302a50fc24e748cca"
+    },
+    {
+      "id": "n03",
+      "arquivo": "n03.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Leve, mostrando o lugar; \"kids\" dito \"quids\".",
+      "texto": "Quem entra faz um tour pelo prédio inteiro, da fachada ao espaço kids.",
+      "duracao_segundos": 4.90546,
+      "silencio_inicial_segundos": 0.0535,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_6cae435c572df084828baf47cbfaafc92beddd6149439951626b3ec24513b521"
+    },
+    {
+      "id": "n04",
+      "arquivo": "n04.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Com carinho; \"novo nome, novo conceito\" mais pausado e com peso.",
+      "texto": "A reinauguração também está lá, com os vídeos de vocês: novo nome, novo conceito.",
+      "duracao_segundos": 5.89542,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_b51b6dcc2b4335aa93920e1dd1ff9b2acb5dcb446a85aabe5d4ca6ac3d7cfd67"
+    },
+    {
+      "id": "n05",
+      "arquivo": "n05.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Firme e animada.",
+      "texto": "As oito modalidades aparecem com fotos reais da Zeus.",
+      "duracao_segundos": 3.76454,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_faa5e5ce96de18e99c736209dab53638834d4625f8f8119353dec8827b07d459"
+    },
+    {
+      "id": "n06",
+      "arquivo": "n06.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Orgulho; ênfase em \"pódio\".",
+      "texto": "E a Arena dá palco para quem treina aí e volta com pódio.",
+      "duracao_segundos": 4.04642,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_0afbfc4004fa520883655deac354aa948729aefed154c02937ca52f2a66b5795"
+    },
+    {
+      "id": "n07",
+      "arquivo": "n07.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Leve, com um sorriso em \"acendem um por um\".",
+      "texto": "Até a estrutura ganhou vida: o relógio de treino roda e os armários acendem um por um.",
+      "duracao_segundos": 6.37533,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15,
+      "job_id": "mcp_media_f0c46e6e59072bc1d1a2f6afb6cf14c9227e779ee84c55e20489634034e64186"
+    },
+    {
+      "id": "n08",
+      "arquivo": "n08.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Curiosa; pausa curta antes de \"está aberto agora?\", dita como pergunta de verdade.",
+      "texto": "E o site responde, na hora, a pergunta que todo mundo faz: está aberto agora?",
+      "duracao_segundos": 4.77421,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15,
+      "job_id": "mcp_media_6d48bd5cea60d51ea97225b952740e6256fc54e71741c562147281b84b6a1c61"
+    },
+    {
+      "id": "n09",
+      "arquivo": "n09.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Prática e animada.",
+      "texto": "No celular, é do mesmo jeito: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "duracao_segundos": 4.48754,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15004,
+      "job_id": "mcp_media_42d2388768aa9462030ca6d4bbba0a652aa7621f071db721e82121555f936feb"
+    },
+    {
+      "id": "n10",
+      "arquivo": "n10.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Sincera em \"O site está pronto\"; convite animado e sorrindo em \"Bora colocar a Zeus no ar?\".",
+      "texto": "O site está pronto. Bora colocar a Zeus no ar?",
+      "duracao_segundos": 3.32,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.15,
+      "job_id": "mcp_media_236466ae9e23ac181d7dd02e37af2a291999533dda806c022b746c0ac5cba7c8"
+    },
+    {
+      "id": "c09",
+      "arquivo": "c09.wav",
+      "voz": "Sulafat",
+      "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Prática e animada.",
+      "texto": "E tudo cabe na palma da mão: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "duracao_segundos": 4.96,
+      "silencio_inicial_segundos": 0.0,
+      "silencio_final_segundos": 0.0,
+      "job_id": "mcp_media_a05182bc761353db7b41975a0e73d1a63a97b8b4a9d4947eea9165e2490e3bc0"
+    }
+  ]
+}
