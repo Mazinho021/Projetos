@@ -1,0 +1,120 @@
+{
+  "modelo": "OpenAI Whisper medium via faster-whisper 1.2.1",
+  "parametros": {
+    "language": "pt",
+    "beam_size": 5,
+    "temperature": 0,
+    "condition_on_previous_text": false,
+    "initial_prompt": null
+  },
+  "metodo": "Transcrição independente de cada WAV final; comparação por palavras, ignorando caixa e pontuação. Áudio convertido apenas para a análise em PCM float32 mono 16 kHz.",
+  "limitacao": "Diferenças são indícios do reconhecimento automático, não confirmação por escuta. Whisper não certifica timbre, entonação nem a realização fonética exata de Zêus, uótsap, quids ou da vogal tônica de pódio.",
+  "falas": [
+    {
+      "id": "n01",
+      "texto_original": "Pessoal da Zeus: esse é o site que eu fiz para vocês.",
+      "transcricao_whisper": "Pessoal da Zeus, esse é o site que eu fiz pra vocês.",
+      "diferencas": [
+        {
+          "tipo": "replace",
+          "original": "para",
+          "whisper": "pra"
+        }
+      ],
+      "resultado": "revisar"
+    },
+    {
+      "id": "n02",
+      "texto_original": "Ele começa no Olimpo e acende o neon da própria academia.",
+      "transcricao_whisper": "Ele começa no olimpo e acende o neon da própria academia.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n03",
+      "texto_original": "Quem entra faz um tour pelo prédio inteiro, da fachada ao espaço kids.",
+      "transcricao_whisper": "Quem entra faz um tour pelo prédio inteiro, da fachada ao espaço Kids.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n04",
+      "texto_original": "A reinauguração também está lá, com os vídeos de vocês: novo nome, novo conceito.",
+      "transcricao_whisper": "A reinauguração também está lá, com os vídeos de vocês. Novo nome, novo conceito.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n05",
+      "texto_original": "As oito modalidades aparecem com fotos reais da Zeus.",
+      "transcricao_whisper": "As oito modalidades aparecem com fotos reais da Zeus.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n06",
+      "texto_original": "E a Arena dá palco para quem treina aí e volta com pódio.",
+      "transcricao_whisper": "E a Arena dá palco para quem treina aí e volta com o pódio.",
+      "diferencas": [
+        {
+          "tipo": "insert",
+          "original": "",
+          "whisper": "o"
+        }
+      ],
+      "resultado": "revisar"
+    },
+    {
+      "id": "n07",
+      "texto_original": "Até a estrutura ganhou vida: o relógio de treino roda e os armários acendem um por um.",
+      "transcricao_whisper": "Até a estrutura ganhou vida. O relógio de treino roda e os armários acendem um por um.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n08",
+      "texto_original": "E o site responde, na hora, a pergunta que todo mundo faz: está aberto agora?",
+      "transcricao_whisper": "e o site responde na hora a pergunta que todo mundo faz. Tá aberto agora?",
+      "diferencas": [
+        {
+          "tipo": "replace",
+          "original": "está",
+          "whisper": "tá"
+        }
+      ],
+      "resultado": "revisar"
+    },
+    {
+      "id": "n09",
+      "texto_original": "No celular, é do mesmo jeito: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "transcricao_whisper": "No celular é do mesmo jeito. Um toque e a pessoa já chama vocês no WhatsApp.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    },
+    {
+      "id": "n10",
+      "texto_original": "O site está pronto. Bora colocar a Zeus no ar?",
+      "transcricao_whisper": "O site tá pronto! Bora colocar as ZEUS no ar?",
+      "diferencas": [
+        {
+          "tipo": "replace",
+          "original": "está",
+          "whisper": "tá"
+        },
+        {
+          "tipo": "replace",
+          "original": "a",
+          "whisper": "as"
+        }
+      ],
+      "resultado": "revisar"
+    },
+    {
+      "id": "c09",
+      "texto_original": "E tudo cabe na palma da mão: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "transcricao_whisper": "E tudo cabe na palma da mão. Um toque e a pessoa já chama vocês no WhatsApp.",
+      "diferencas": [],
+      "resultado": "corresponde_ao_texto"
+    }
+  ]
+}

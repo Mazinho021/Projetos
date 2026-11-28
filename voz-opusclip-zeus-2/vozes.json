@@ -206,5 +206,12 @@
   "idioma": "pt-BR",
   "modelo": "gemini-3.8-flash-tts",
   "creditos_cobrados": 11,
-  "ramo": "codex/crimecarton"
+  "ramo": "codex/crimecarton",
+  "conferencia_whisper": "conferencia-job.json",
+  "falas_para_revisao": [
+    "n01",
+    "n06",
+    "n08",
+    "n10"
+  ]
 }
