@@ -10,7 +10,14 @@
       "duracao_segundos": 3.74629,
       "silencio_inicial_segundos": 0.15004,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_15f803aed5da7e0a35618bf07f7969859171fe0a92ed6622e8713ba82616172b"
+      "job_id": "mcp_media_15f803aed5da7e0a35618bf07f7969859171fe0a92ed6622e8713ba82616172b",
+      "sha256": "f7014d41c9e8afbf4903cf809ca8cd614741bc7315486a23a4941c2542d10092",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n01-v2",
+      "texto_enviado": "Pessoal da Zeus: esse é o site que eu fiz para vocês.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n02",
@@ -21,7 +28,14 @@
       "duracao_segundos": 4.04471,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15,
-      "job_id": "mcp_media_097fd28f6c37dd11918619e3c7731297ee26e22b2b9a7af302a50fc24e748cca"
+      "job_id": "mcp_media_097fd28f6c37dd11918619e3c7731297ee26e22b2b9a7af302a50fc24e748cca",
+      "sha256": "1db32a18d372e9e70eb7448d11a892ef131e2bb80210a2db606c80a1fc83ee6f",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n02-v2",
+      "texto_enviado": "Ele começa no Olimpo e acende o neon da própria academia.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n03",
@@ -32,7 +46,14 @@
       "duracao_segundos": 4.90546,
       "silencio_inicial_segundos": 0.0535,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_6cae435c572df084828baf47cbfaafc92beddd6149439951626b3ec24513b521"
+      "job_id": "mcp_media_6cae435c572df084828baf47cbfaafc92beddd6149439951626b3ec24513b521",
+      "sha256": "fb330d6f0bd7c167f66b906a2f6fe5a5c725a95a0958181254297dcc23cd4dca",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n03-v2",
+      "texto_enviado": "Quem entra faz um tour pelo prédio inteiro, da fachada ao espaço kids.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n04",
@@ -43,7 +64,14 @@
       "duracao_segundos": 5.89542,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_b51b6dcc2b4335aa93920e1dd1ff9b2acb5dcb446a85aabe5d4ca6ac3d7cfd67"
+      "job_id": "mcp_media_b51b6dcc2b4335aa93920e1dd1ff9b2acb5dcb446a85aabe5d4ca6ac3d7cfd67",
+      "sha256": "9f4af0d60c55628807fe00abb5034e800317085ffc9e42494a9bf4e96b519564",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n04-v2",
+      "texto_enviado": "A reinauguração também está lá, com os vídeos de vocês: novo nome, novo conceito.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n05",
@@ -54,7 +82,14 @@
       "duracao_segundos": 3.76454,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_faa5e5ce96de18e99c736209dab53638834d4625f8f8119353dec8827b07d459"
+      "job_id": "mcp_media_faa5e5ce96de18e99c736209dab53638834d4625f8f8119353dec8827b07d459",
+      "sha256": "5048042c824e2b2a0c3240d6542c48b003e350a8b3c754b26841bd53498ed9fa",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n05-v2",
+      "texto_enviado": "As oito modalidades aparecem com fotos reais da Zeus.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n06",
@@ -65,7 +100,14 @@
       "duracao_segundos": 4.04642,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_0afbfc4004fa520883655deac354aa948729aefed154c02937ca52f2a66b5795"
+      "job_id": "mcp_media_0afbfc4004fa520883655deac354aa948729aefed154c02937ca52f2a66b5795",
+      "sha256": "bff7bbece96ba439d8f0adda2823391e23c44ccf0e8a50bcb87bc69aee87ba7b",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n06-v2",
+      "texto_enviado": "E a Arena dá palco para quem treina aí e volta com pódio.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n07",
@@ -76,7 +118,14 @@
       "duracao_segundos": 6.37533,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15,
-      "job_id": "mcp_media_f0c46e6e59072bc1d1a2f6afb6cf14c9227e779ee84c55e20489634034e64186"
+      "job_id": "mcp_media_f0c46e6e59072bc1d1a2f6afb6cf14c9227e779ee84c55e20489634034e64186",
+      "sha256": "3d6732b391b5169a9a2c79dc586b3eb8aaacbb0c2afc6805048fdae45d2bfb91",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n07-v2",
+      "texto_enviado": "Até a estrutura ganhou vida: o relógio de treino roda e os armários acendem um por um.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n08",
@@ -87,7 +136,14 @@
       "duracao_segundos": 4.77421,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15,
-      "job_id": "mcp_media_6d48bd5cea60d51ea97225b952740e6256fc54e71741c562147281b84b6a1c61"
+      "job_id": "mcp_media_6d48bd5cea60d51ea97225b952740e6256fc54e71741c562147281b84b6a1c61",
+      "sha256": "8dfdbbaa85b5eaca7d5f51e931398b4b42170d6c7b6997b3e68f4a221ec1853b",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n08-v2",
+      "texto_enviado": "E o site responde, na hora, a pergunta que todo mundo faz: está aberto agora?",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n09",
@@ -98,7 +154,14 @@
       "duracao_segundos": 4.48754,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15004,
-      "job_id": "mcp_media_42d2388768aa9462030ca6d4bbba0a652aa7621f071db721e82121555f936feb"
+      "job_id": "mcp_media_42d2388768aa9462030ca6d4bbba0a652aa7621f071db721e82121555f936feb",
+      "sha256": "fc9098023192b77c9a205a6052cf5336981832dc1b6d42c9dc27fe9484f0d54d",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n09-v2",
+      "texto_enviado": "No celular, é do mesmo jeito: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "n10",
@@ -109,7 +172,14 @@
       "duracao_segundos": 3.32,
       "silencio_inicial_segundos": 0.0,
       "silencio_final_segundos": 0.15,
-      "job_id": "mcp_media_236466ae9e23ac181d7dd02e37af2a291999533dda806c022b746c0ac5cba7c8"
+      "job_id": "mcp_media_236466ae9e23ac181d7dd02e37af2a291999533dda806c022b746c0ac5cba7c8",
+      "sha256": "39f9b27dde33bd4ccbb43b8364f483f10c458deddc80a087a1ef7e0c956ae637",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-n10-v2",
+      "texto_enviado": "O site está pronto. Bora colocar a Zeus no ar?",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     },
     {
       "id": "c09",
@@ -117,10 +187,24 @@
       "voz": "Sulafat",
       "estilo_enviado": "PT-BR. Sulafat feminina, natural, firme e animada; orgulho de apresentar trabalho para academia. Ritmo tranquilo, timbre e ritmo constantes; sem locução de rádio/trailer. Zeus=Zêus; WhatsApp=uótsap; kids=quids; pódio: tônica no pó. Só voz, sem música/efeitos, silêncio inicial/final ≤0,3s. Texto exato, sem palavras extras. Prática e animada.",
       "texto": "E tudo cabe na palma da mão: um toque, e a pessoa já chama vocês no WhatsApp.",
-      "duracao_segundos": 4.96,
+      "duracao_segundos": 4.74,
       "silencio_inicial_segundos": 0.0,
-      "silencio_final_segundos": 0.0,
-      "job_id": "mcp_media_a05182bc761353db7b41975a0e73d1a63a97b8b4a9d4947eea9165e2490e3bc0"
+      "silencio_final_segundos": 0.15017,
+      "job_id": "mcp_media_a05182bc761353db7b41975a0e73d1a63a97b8b4a9d4947eea9165e2490e3bc0",
+      "sha256": "ff19827de8c139da5457601229fcc40bc22ee1c5aa9b39f7b95842eb2d12c05e",
+      "creditos_cobrados": 1,
+      "idempotency_key": "zeus-2-sulafat-20261128-c09-v2",
+      "texto_enviado": "E tudo cabe na palma da mão: um toque, e a pessoa já chama vocês no WhatsApp.",
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM WAV 16-bit"
     }
-  ]
+  ],
+  "medicao_silencio": "FFmpeg silencedetect a -45 dB; c09: cauda medida a -40 dB, com remoção de ruído residual após a fala.",
+  "titulo": "Zeus Academia & Cross — narração do motion",
+  "provedor": "OpusClip AI voiceover",
+  "idioma": "pt-BR",
+  "modelo": "gemini-3.8-flash-tts",
+  "creditos_cobrados": 11,
+  "ramo": "codex/crimecarton"
 }
