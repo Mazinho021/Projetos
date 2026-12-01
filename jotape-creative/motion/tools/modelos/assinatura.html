@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0F1120; overflow: hidden; }
+    .a-parte { position: absolute; left: 735px; top: 380px; width: 830px; height: 318.7px; }
+    .a-parte svg { position: absolute; left: 0; top: 0; width: 830px; height: 318.7px; overflow: visible; }
+    #a-slogan { position: absolute; left: 0; width: 1920px; top: 790px; text-align: center;
+      font-family: 'Space Mono', monospace; font-size: 36px; color: rgba(244,241,234,0.72); }
+    #a-slogan span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="assinatura" data-width="1920" data-height="1080">
+    <div id="a-palavra" class="a-parte"><svg viewBox="0 0 1000 384"><path d="__WORD__" fill="#F4F1EA"/></svg></div>
+    <div id="a-acento" class="a-parte"><svg viewBox="0 0 1000 384"><path d="__ACC_OUT__" fill="#2C35FF"/><path d="__ACC_IN__" fill="#C5FF2F"/></svg></div>
+    <div id="a-creative" class="a-parte"><svg viewBox="0 0 1000 384"><path d="__CREATIVE__" fill="#F4F1EA"/><path d="__DOT__" fill="#C5FF2F"/></svg></div>
+    <div id="a-slogan"><span>design</span> <span>com</span> <span>acento.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // o quadrado 3D pousa (camada 3D) e o acento entra nele; depois o nome se abre ao lado
+      tl.fromTo('#a-palavra', { clipPath: 'inset(0% 100% 0% 0%)', x: -40 },
+        { clipPath: 'inset(0% 0% 0% 0%)', x: 0, duration: 0.6, ease: 'power3.out' }, 1.7);
+      // o acento do nome cai no "á" com mola (centro do acento: 525 × 36,7 de 1000 × 384)
+      tl.fromTo('#a-acento', { opacity: 0, y: -70, scale: 0.4, transformOrigin: '435.7px 30.5px' },
+        { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(2.4)' }, 2.2);
+      // ".creative" aparece letra por letra, como digitado
+      tl.fromTo('#a-creative', { clipPath: 'inset(0% 31% 0% 69%)' },
+        { clipPath: 'inset(0% 0% 0% 69%)', duration: 0.55, ease: 'steps(9)' }, 2.35);
+      tl.fromTo('#a-slogan span', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.09, ease: 'power2.out' }, 3.2);
+      window.__timelines['assinatura'] = tl;
+    })();
+  </script>
+</template>

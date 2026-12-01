@@ -1,0 +1,5 @@
+node_modules/
+.hyperframes/
+motion/filme/.hyperframes/
+entrega/work-*/
+motion/tools/mascaras/

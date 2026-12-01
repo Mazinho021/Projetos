@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F4F1EA; overflow: hidden; }
+    .g-linha { position: absolute; left: 0; width: 1920px; top: 300px; text-align: center;
+      font-family: 'Space Mono', monospace; font-size: 42px; color: #0F1120; }
+    .g-linha span { display: inline-block; }
+    .g-azul { color: #2C35FF; font-weight: 700; }
+    .g-palavra { position: absolute; left: 0; width: 1920px; top: 430px; height: 300px;
+      line-height: 300px; text-align: center; font-size: 300px; white-space: nowrap; }
+    #g-fraca { font-family: 'Inter', sans-serif; font-weight: 400; color: #B4B0A6; }
+    #g-forte { font-family: 'Archivo Black', sans-serif; color: #0F1120; }
+    #g-iris { position: absolute; inset: 0; background: #2C35FF; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1920" data-height="1080">
+    <div id="g-k1" class="g-linha"><span>tem</span> <span>marca</span> <span>que</span> <span>passa</span> <span>batido.</span></div>
+    <div id="g-k2" class="g-linha"><span>a</span> <span>não</span> <span>ser</span> <span>que</span> <span>tenha</span> <span class="g-azul">acento.</span></div>
+    <div id="g-fraca" class="g-palavra">marca</div>
+    <div id="g-forte" class="g-palavra">marca</div>
+    <div id="g-iris"></div>
+  </div>
+  <script>
+    (function () {
+      // Mesmo cálculo da camada 3D: onde fica o último "a" de "marca" (o acento pousa nele)
+      function alvo() {
+        const c = document.createElement('canvas').getContext('2d');
+        c.font = "300px 'Archivo Black'";
+        const tot = c.measureText('marca').width, ant = c.measureText('marc').width, a = c.measureText('a');
+        const m = c.measureText('Hg');
+        const base = 430 + (300 - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        return { x: 960 - tot / 2 + ant + a.width / 2 + 6, y: base - a.actualBoundingBoxAscent - 66 };
+      }
+      document.fonts.load("300px 'Archivo Black'").then(function () {
+        const A = alvo();
+        const tl = gsap.timeline({ paused: true });
+        // gancho: a frase entra palavra por palavra, desfocada
+        tl.fromTo('#g-k1 span', { opacity: 0, filter: 'blur(8px)' },
+          { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.08, ease: 'power2.out' }, 0.15);
+        tl.fromTo('#g-fraca', { opacity: 0, filter: 'blur(10px)' },
+          { opacity: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 0.45);
+        tl.set('#g-forte', { opacity: 0 }, 0);
+        tl.set('#g-k2 span', { opacity: 0 }, 0);
+        // 2,9 s: o acento cai e a palavra ganha peso
+        tl.to('#g-fraca', { opacity: 0, duration: 0.06 }, 2.9);
+        tl.fromTo('#g-forte', { opacity: 0, scale: 1.1 },
+          { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, 2.9);
+        tl.to('#g-k1 span', { opacity: 0, filter: 'blur(8px)', duration: 0.15, stagger: 0.02 }, 2.95);
+        tl.fromTo('#g-k2 span', { opacity: 0, filter: 'blur(8px)' },
+          { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.07, ease: 'power2.out' }, 3.1);
+        // 4,4 s: o azul da marca abre a partir do acento
+        tl.fromTo('#g-iris', { clipPath: `circle(0px at ${A.x}px ${A.y}px)` },
+          { clipPath: `circle(2300px at ${A.x}px ${A.y}px)`, duration: 0.5, ease: 'power3.in' }, 4.35);
+        window.__timelines['gancho'] = tl;
+      });
+    })();
+  </script>
+</template>

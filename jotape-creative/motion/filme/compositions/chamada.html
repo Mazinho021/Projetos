@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #c-fundo { position: absolute; inset: 0; background: #C5FF2F; }
+    .c-l { position: absolute; left: 0; width: 1920px; text-align: center; white-space: nowrap;
+      font-family: 'Archivo Black', sans-serif; font-size: 132px; line-height: 150px; color: #0F1120; }
+    .c-l span { display: inline-block; }
+    #c-l1 { top: 290px; } #c-l2 { top: 440px; }
+    .c-azul { color: #2C35FF; }
+    #c-botao { position: absolute; left: 660px; top: 690px; width: 600px; height: 116px; border-radius: 58px;
+      background: #0F1120; color: #F4F1EA; font-family: 'Archivo Black', sans-serif; font-size: 44px;
+      line-height: 116px; text-align: center; }
+    #c-cursor { position: absolute; left: 0; top: 0; width: 84px; height: 84px; }
+    #c-iris { position: absolute; inset: 0; background: #0F1120; }
+  </style>
+  <div id="root" data-composition-id="chamada" data-width="1920" data-height="1080">
+    <div id="c-fundo"></div>
+    <div id="c-l1" class="c-l"><span>bora</span> <span>dar</span> <span class="c-azul">acento</span></div>
+    <div id="c-l2" class="c-l"><span>pra</span> <span>sua</span> <span>marca?</span></div>
+    <div id="c-botao">fale com a gente →</div>
+    <svg id="c-cursor" viewBox="0 0 84 84"><path d="M10 6 L10 70 L26 55 L37 80 L50 74 L39 50 L62 50 Z" fill="#0F1120" stroke="#F4F1EA" stroke-width="5" stroke-linejoin="round"/></svg>
+    <div id="c-iris"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 0 s: o verde sobe de baixo e cobre o escuro
+      tl.fromTo('#c-fundo', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power3.inOut' }, 0);
+      tl.fromTo('#c-l1 span', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.09, ease: 'power2.out' }, 0.55);
+      tl.fromTo('#c-l2 span', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.09, ease: 'power2.out' }, 0.95);
+      // o botão abre de um ponto até a pílula inteira
+      tl.fromTo('#c-botao', { opacity: 0, scaleX: 0.2, scaleY: 0.8, filter: 'blur(6px)' },
+        { opacity: 1, scaleX: 1, scaleY: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 1.55);
+      // o cursor entra pela direita, para no botão e clica
+      tl.fromTo('#c-cursor', { x: 1700, y: 1120 }, { x: 1010, y: 760, duration: 0.85, ease: 'power3.out' }, 2.15);
+      tl.to('#c-cursor', { scale: 0.86, duration: 0.07, ease: 'power2.in', transformOrigin: '10px 6px' }, 3.15);
+      tl.to('#c-cursor', { scale: 1, duration: 0.12, ease: 'power2.out' }, 3.22);
+      tl.to('#c-botao', { scale: 0.95, duration: 0.07, ease: 'power2.in' }, 3.15);
+      tl.to('#c-botao', { scale: 1, backgroundColor: '#2C35FF', duration: 0.14, ease: 'power2.out' }, 3.22);
+      // o clique abre o escuro da assinatura a partir da ponta do cursor
+      tl.fromTo('#c-iris', { clipPath: 'circle(0px at 1020px 766px)' },
+        { clipPath: 'circle(2300px at 1020px 766px)', duration: 0.42, ease: 'power3.in' }, 3.3);
+      window.__timelines['chamada'] = tl;
+    })();
+  </script>
+</template>

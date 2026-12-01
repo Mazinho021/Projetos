@@ -1,0 +1,37 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #2C35FF; overflow: hidden; }
+    #p-kick { position: absolute; left: 0; width: 1920px; top: 175px; text-align: center;
+      font-family: 'Space Mono', monospace; font-size: 38px; color: #F4F1EA; }
+    #p-kick span, .p-l span { display: inline-block; }
+    .p-l { position: absolute; left: 0; width: 1920px; text-align: center; white-space: nowrap;
+      font-family: 'Archivo Black', sans-serif; color: #F4F1EA; }
+    #p-l1 { top: 300px; font-size: 84px; line-height: 100px; }
+    #p-l2 { top: 400px; height: 300px; font-size: 300px; line-height: 300px; color: #C5FF2F; }
+    #p-l3 { top: 730px; font-size: 84px; line-height: 100px; }
+  </style>
+  <div id="root" data-composition-id="prazer" data-width="1920" data-height="1080">
+    <div id="p-kick"><span>prazer,</span> <span>a</span> <span>gente</span> <span>é</span> <span>a</span> <span>jotápe.</span></div>
+    <div id="p-l1" class="p-l"><span>a</span> <span>gente</span> <span>coloca</span> <span>o</span></div>
+    <div id="p-l2" class="p-l"><span>a</span><span>c</span><span>e</span><span>n</span><span>t</span><span>o</span></div>
+    <div id="p-l3" class="p-l"><span>na</span> <span>sua</span> <span>marca.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const entra = { opacity: 1, filter: 'blur(0px)', y: 0, ease: 'power3.out' };
+      tl.fromTo('#p-kick span', { opacity: 0, filter: 'blur(8px)' },
+        { opacity: 1, filter: 'blur(0px)', duration: 0.16, stagger: 0.07, ease: 'power2.out' }, 0.2);
+      tl.fromTo('#p-l1 span', { opacity: 0, filter: 'blur(10px)', y: 0 },
+        { ...entra, duration: 0.18, stagger: 0.08 }, 0.7);
+      // "acento": letra por letra, subindo, para o acento 3D pousar no fim
+      tl.fromTo('#p-l2 span', { opacity: 0, y: 90, filter: 'blur(6px)' },
+        { ...entra, duration: 0.42, stagger: 0.05, ease: 'expo.out' }, 0.95);
+      tl.fromTo('#p-l3 span', { opacity: 0, filter: 'blur(10px)', y: 0 },
+        { ...entra, duration: 0.18, stagger: 0.08 }, 1.75);
+      // saída: tudo desfoca e some antes do cartão da foto crescer
+      tl.to(['#p-kick', '#p-l1', '#p-l2', '#p-l3'], { opacity: 0, filter: 'blur(10px)', duration: 0.22, stagger: 0.03, ease: 'power2.in' }, 3.85);
+      window.__timelines['prazer'] = tl;
+    })();
+  </script>
+</template>

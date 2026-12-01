@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .s-foto { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+    .s-foto img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #s-f1 { border-radius: 220px; }
+    #s-sombra { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+      background: linear-gradient(to top, rgba(15,17,32,0.82) 0%, rgba(15,17,32,0.55) 26%, rgba(15,17,32,0) 52%); }
+    #s-faz { position: absolute; left: 132px; top: 772px; font-family: 'Space Mono', monospace;
+      font-size: 34px; color: #F4F1EA; }
+    #s-barra { position: absolute; left: 96px; top: 838px; width: 14px; height: 112px; background: #C5FF2F; }
+    #s-janela { position: absolute; left: 130px; top: 826px; width: 1500px; height: 140px; overflow: hidden; }
+    .s-palavra { position: absolute; left: 0; top: 0; height: 140px; line-height: 140px; white-space: nowrap;
+      font-family: 'Archivo Black', sans-serif; font-size: 112px; color: #F4F1EA; }
+    #s-escuro { position: absolute; inset: 0; background: #0F1120; }
+  </style>
+  <div id="root" data-composition-id="servicos" data-width="1920" data-height="1080">
+    <div id="s-f4" class="s-foto"><img id="s-i4" src="assets/img/vitrine-4.jpg" alt="notebook com motion design da jotápe"></div>
+    <div id="s-f3" class="s-foto"><img id="s-i3" src="assets/img/vitrine-3.jpg" alt="cartaz da jotápe na rua"></div>
+    <div id="s-f2" class="s-foto"><img id="s-i2" src="assets/img/vitrine-2.jpg" alt="celular com feed da jotápe"></div>
+    <div id="s-f1" class="s-foto"><img id="s-i1" src="assets/img/vitrine-1.jpg" alt="papelaria com o ícone da jotápe"></div>
+    <div id="s-sombra"></div>
+    <div id="s-faz">a gente faz</div>
+    <div id="s-barra"></div>
+    <div id="s-janela" data-layout-allow-overflow>
+      <div id="s-w1" class="s-palavra" data-layout-allow-occlusion>identidade visual</div>
+      <div id="s-w2" class="s-palavra" data-layout-allow-occlusion>social media</div>
+      <div id="s-w3" class="s-palavra" data-layout-allow-occlusion>campanhas</div>
+      <div id="s-w4" class="s-palavra" data-layout-allow-occlusion>motion design</div>
+    </div>
+    <div id="s-escuro"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // 0 s: a foto nasce como um cartão no meio do azul e vira a tela inteira
+      tl.fromTo('#s-f1', { scale: 0.2, borderRadius: 220 }, { scale: 1, borderRadius: 0, duration: 0.7, ease: 'power3.inOut' }, 0);
+      tl.fromTo('#s-i1', { scale: 1.25 }, { scale: 1, duration: 3.0, ease: 'expo.out' }, 0);
+      tl.set(['#s-f2', '#s-f3', '#s-f4'], { opacity: 0 }, 0);
+      tl.fromTo('#s-sombra', { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.45);
+      tl.fromTo('#s-faz', { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.18 }, 0.6);
+      tl.fromTo('#s-barra', { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: 0.35, ease: 'expo.out' }, 0.62);
+      tl.set(['#s-w2', '#s-w3', '#s-w4'], { yPercent: 110 }, 0);
+      tl.fromTo('#s-w1', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' }, 0.72);
+      // trocas em chicote: a foto sai para a esquerda e a próxima chega da direita, borradas no meio
+      const trocas = [[3.0, '#s-f1', '#s-f2', '#s-i2', '#s-w1', '#s-w2'],
+                      [5.4, '#s-f2', '#s-f3', '#s-i3', '#s-w2', '#s-w3'],
+                      [7.8, '#s-f3', '#s-f4', '#s-i4', '#s-w3', '#s-w4']];
+      for (const [t, sai, entraF, entraI, wSai, wEntra] of trocas) {
+        tl.to(sai, { x: -1920, duration: 0.32, ease: 'power3.in' }, t);
+        tl.to(sai, { filter: 'blur(18px)', duration: 0.16, ease: 'power2.in' }, t + 0.06);
+        tl.fromTo(entraF, { opacity: 1, x: 1920, filter: 'blur(18px)' }, { x: 0, duration: 0.42, ease: 'expo.out' }, t + 0.18);
+        tl.to(entraF, { filter: 'blur(0px)', duration: 0.18, ease: 'power2.out' }, t + 0.28);
+        tl.fromTo(entraI, { scale: 1.1 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, t + 0.18);
+        tl.to(wSai, { yPercent: -110, filter: 'blur(8px)', duration: 0.22, ease: 'power3.in' }, t);
+        tl.fromTo(wEntra, { yPercent: 110, filter: 'blur(8px)' }, { yPercent: 0, filter: 'blur(0px)', duration: 0.45, ease: 'expo.out' }, t + 0.22);
+      }
+      // 9,7 s: a câmera mergulha na linha do tempo do notebook, que vira o escuro da próxima cena
+      tl.to(['#s-sombra', '#s-faz', '#s-barra', '#s-janela'], { opacity: 0, duration: 0.18 }, 9.6);
+      tl.to('#s-f4', { scale: 7, transformOrigin: '1150px 640px', duration: 0.6, ease: 'power3.in' }, 9.65);
+      tl.fromTo('#s-escuro', { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.in' }, 10.05);
+      window.__timelines['servicos'] = tl;
+    })();
+  </script>
+</template>

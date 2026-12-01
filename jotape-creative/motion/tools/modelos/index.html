@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>jotápe.creative · apresentação</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --azul: #2C35FF; --lima: #C5FF2F; --creme: #F4F1EA; --tinta: #0F1120; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--creme); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #cena3d { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 50; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.5" data-width="1920" data-height="1080">
+      <!-- cenas (uma por arquivo) -->
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="4.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
+      <div id="prazer" data-composition-id="prazer" data-composition-src="compositions/prazer.html" data-start="4.85" data-duration="4.65" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="servicos" data-composition-id="servicos" data-composition-src="compositions/servicos.html" data-start="8.8" data-duration="10.25" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="manifesto" data-composition-id="manifesto" data-composition-src="compositions/manifesto.html" data-start="18.95" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="chamada" data-composition-id="chamada" data-composition-src="compositions/chamada.html" data-start="23.3" data-duration="3.75" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="assinatura" data-composition-id="assinatura" data-composition-src="compositions/assinatura.html" data-start="27" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+
+      <!-- o acento e o quadrado em 3D (three.js), por cima de todas as cenas -->
+      <canvas id="cena3d" class="clip" data-start="0" data-duration="32.5" data-track-index="2" width="1920" height="1080"></canvas>
+
+      <!-- efeitos (Pixabay, licença livre; ver assets/sfx/CREDITS.md) -->
+      <audio id="sfx-queda" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.9" data-duration="0.57" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="sfx-pouso" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="2.88" data-duration="1.4" data-track-index="5" data-volume="0.7" data-fade-out="0.5"></audio>
+      <audio id="sfx-iris" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.3" data-duration="0.57" data-track-index="6" data-volume="0.45"></audio>
+      <audio id="sfx-acento" class="clip" src="assets/sfx/pop.mp3" data-start="6.53" data-duration="0.7" data-track-index="5" data-volume="0.55"></audio>
+      <audio id="sfx-cartao" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="8.6" data-duration="1.6" data-track-index="5" data-volume="0.4" data-fade-out="0.5"></audio>
+      <audio id="sfx-troca1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.75" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-troca2" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.15" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-troca3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="16.55" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sfx-mergulho" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="18.35" data-duration="1.6" data-track-index="5" data-volume="0.45" data-fade-out="0.5"></audio>
+      <audio id="sfx-movimento" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.3" data-duration="0.57" data-track-index="5" data-volume="0.3"></audio>
+      <audio id="sfx-verde" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.27" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-subida" class="clip" src="assets/sfx/riser.mp3" data-start="24.83" data-duration="3.2" data-media-start="0.4" data-track-index="6" data-volume="0.3" data-fade-in="0.6"></audio>
+      <audio id="sfx-clique" class="clip" src="assets/sfx/click.mp3" data-start="26.44" data-duration="0.36" data-track-index="5" data-volume="0.8"></audio>
+      <audio id="sfx-iris2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.6" data-duration="0.57" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="sfx-quadrado" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="27.4" data-duration="2.2" data-track-index="5" data-volume="0.7" data-fade-out="0.8"></audio>
+      <audio id="sfx-encaixe" class="clip" src="assets/sfx/pop.mp3" data-start="28.58" data-duration="0.7" data-track-index="6" data-volume="0.55"></audio>
+      <audio id="sfx-acento2" class="clip" src="assets/sfx/pop.mp3" data-start="29.22" data-duration="0.7" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="sfx-digita" class="clip" src="assets/sfx/typing.mp3" data-start="29.35" data-duration="0.6" data-track-index="6" data-volume="0.35" data-fade-out="0.15"></audio>
+    </div>
+
+    <script type="application/json" id="logo-data">__LOGO__</script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = gsap.timeline({ paused: true });
+    </script>
+    <script type="module">
+      import * as THREE from './assets/lib/three.module.js';
+      import { SVGLoader } from './assets/lib/SVGLoader.js';
+
+      // ── Palco: 1 unidade = 1 px no plano z = 0 ─────────────────────
+      const W = 1920, H = 1080, FOV = 30, DIST = (H / 2) / Math.tan((FOV / 2) * Math.PI / 180);
+      const COR = { azul: '#2C35FF', lima: '#C5FF2F', creme: '#F4F1EA' };
+      const L = JSON.parse(document.getElementById('logo-data').textContent);
+
+      // ── Tempo determinístico: tudo é função de t ───────────────────
+      const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+      const lerp = (a, b, p) => a + (b - a) * p;
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const ease = {
+        out: p => 1 - Math.pow(1 - p, 3),
+        expo: p => (p >= 1 ? 1 : 1 - Math.pow(2, -10 * p)),
+        inOut: p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+        in3: p => p * p * p,
+        mola: p => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2),
+      };
+      const px = (x, y, z = 0) => new THREE.Vector3(x - W / 2, H / 2 - y, z);
+
+      // ── Onde o acento pousa: mesmas medidas das cenas (texto de 300 px) ──
+      function medidas() {
+        const c = document.createElement('canvas').getContext('2d');
+        c.font = "300px 'Archivo Black'";
+        const linha = (top, alt = 300) => { // linha de base de uma caixa de texto com line-height = alt
+          const m = c.measureText('Hg');
+          return top + (alt - (m.fontBoundingBoxAscent + m.fontBoundingBoxDescent)) / 2 + m.fontBoundingBoxAscent;
+        };
+        // cena 1: "marca" centralizada, topo 430 → acima do último "a"
+        const tot = c.measureText('marca').width, ant = c.measureText('marc').width, a = c.measureText('a');
+        const baseA = linha(430);
+        const A = { x: 960 - tot / 2 + ant + a.width / 2 + 6, y: baseA - a.actualBoundingBoxAscent - 66, h: 84 };
+        // cena 2: "acento" centralizada, topo 400 → no alto, à direita do "o", como no ícone
+        const totB = c.measureText('acento').width, tt = c.measureText('t');
+        const baseB = linha(400);
+        const B = { x: 960 + totB / 2 + 52, y: baseB - tt.actualBoundingBoxAscent + 34, h: 84 };
+        return { A, B };
+      }
+
+      async function monta() {
+        await document.fonts.load("300px 'Archivo Black'");
+        const { A, B } = medidas();
+
+        const canvas = document.getElementById('cena3d');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
+        const scene = new THREE.Scene();
+        const cam = new THREE.PerspectiveCamera(FOV, W / H, 10, 40000);
+        cam.position.set(0, 0, DIST); cam.lookAt(0, 0, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+        const luz = new THREE.DirectionalLight(0xffffff, 2.2); luz.position.set(-900, 1100, 1600); scene.add(luz);
+        const recorte = new THREE.DirectionalLight(0xffffff, 1.6); recorte.position.set(1000, -400, -900); scene.add(recorte);
+
+        const formas = d => {
+          const svg = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);
+          return svg.paths.flatMap(p => SVGLoader.createShapes(p));
+        };
+        const frente = cor => new THREE.MeshBasicMaterial({ color: cor, toneMapped: false, side: THREE.DoubleSide });
+        const lado = cor => new THREE.MeshStandardMaterial({ color: cor, roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
+
+        // ── O acento (o do nome: verde com o fio azul), com espessura ──
+        const ab = L.wordmark.accentBox, ah = ab[3] - ab[1], acx = (ab[0] + ab[2]) / 2, acy = (ab[1] + ab[3]) / 2;
+        const PROF = ah * 0.26;
+        const corpo = new THREE.ExtrudeGeometry(formas(L.wordmark.accentOutline), { depth: PROF, bevelEnabled: true, bevelThickness: ah * 0.03, bevelSize: ah * 0.02, bevelSegments: 3, curveSegments: 10 });
+        corpo.translate(-acx, -acy, -PROF / 2); corpo.scale(1, -1, 1);
+        const tampa = new THREE.ShapeGeometry(formas(L.wordmark.accentFill), 10);
+        tampa.translate(-acx, -acy, 0); tampa.scale(1, -1, 1);
+        const acento = new THREE.Group();
+        acento.add(new THREE.Mesh(corpo, [frente(COR.azul), lado('#1f27c9')]));
+        const tFrente = new THREE.Mesh(tampa, frente(COR.lima)); tFrente.position.z = PROF / 2 + ah * 0.03 + 0.4; acento.add(tFrente);
+        const tVerso = new THREE.Mesh(tampa, frente(COR.lima)); tVerso.position.z = -(PROF / 2 + ah * 0.03 + 0.4); acento.add(tVerso);
+        const acentoEsc = h => h / ah;
+        scene.add(acento);
+
+        // ── O quadrado do ícone, com o JP na frente ──
+        const TS = 320, TP = 70; // lado em px na assinatura; espessura em unidades do ícone (1000)
+        const quad = new THREE.ExtrudeGeometry(formas(L.icon.tile), { depth: TP, bevelEnabled: true, bevelThickness: 8, bevelSize: 6, bevelSegments: 4, curveSegments: 24 });
+        quad.translate(-500, -500, -TP / 2); quad.scale(1, -1, 1);
+        const tela = document.createElement('canvas'); tela.width = tela.height = 2048;
+        const g = tela.getContext('2d'); g.scale(2.048, 2.048); g.fillStyle = COR.creme; g.fill(new Path2D(L.icon.glyph));
+        const tex = new THREE.CanvasTexture(tela); tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const glifo = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
+        glifo.position.z = TP / 2 + 8 + 0.6;
+        const quadrado = new THREE.Group();
+        quadrado.add(new THREE.Mesh(quad, [frente(COR.azul), lado('#1d26c2')]), glifo);
+        scene.add(quadrado);
+        const C = { x: 515, y: 540 };                        // centro do quadrado na assinatura
+        // onde o acento do ícone fica dentro do quadrado
+        const ic = new THREE.ShapeGeometry(formas(L.icon.accent)); ic.computeBoundingBox();
+        const bb = ic.boundingBox, k = TS / 1000;
+        const T = { x: C.x + ((bb.min.x + bb.max.x) / 2 - 500) * k, y: C.y + ((bb.min.y + bb.max.y) / 2 - 500) * k, h: (bb.max.y - bb.min.y) * k };
+        const zTopo = (TP / 2 + 8) * k;
+
+        // ── seek: coloca tudo no lugar do instante t ──
+        function render(t) {
+          // acento
+          let p, pos = null, rot = [0, 0, 0], h = A.h, z = 0;
+          if (t >= 1.95 && t < 2.9) {                       // cai girando e pousa no "a" com mola
+            p = prog(t, 1.95, 2.9); const m = ease.mola(p);
+            pos = [lerp(1640, A.x, m), lerp(-170, A.y, m)];
+            rot = [lerp(0.9, 0, ease.out(p)), lerp(3.6, 0, ease.out(p)), lerp(-2.4, 0, ease.out(p))];
+          } else if (t >= 2.9 && t < 4.4) { pos = [A.x, A.y];
+          } else if (t >= 4.4 && t < 6.55) {                // atravessa para o "acento", dando uma volta
+            p = prog(t, 4.4, 6.55); const e = ease.inOut(p);
+            pos = [lerp(A.x, B.x, e), lerp(A.y, B.y, e) - Math.sin(Math.PI * e) * 140];
+            z = Math.sin(Math.PI * e) * 520; rot = [Math.sin(Math.PI * e) * 0.35, e * Math.PI * 2, 0];
+            h = lerp(A.h, B.h, e);
+          } else if (t >= 6.55 && t < 8.65) { pos = [B.x, B.y]; h = B.h;
+          } else if (t >= 8.65 && t < 9.1) {                // sai num tiro para o alto
+            p = ease.in3(prog(t, 8.65, 9.1)); pos = [lerp(B.x, 2350, p), lerp(B.y, -420, p)]; h = B.h;
+            rot = [0, 0, -1.4 * p];
+          } else if (t >= 27.95 && t < 28.6) {              // volta e encaixa no quadrado
+            p = prog(t, 27.95, 28.6); const m = ease.mola(p);
+            pos = [lerp(2150, T.x, m), lerp(-260, T.y, m)]; h = lerp(T.h * 2.4, T.h, ease.out(p));
+            z = zTopo + PROF * acentoEsc(h) / 2;
+            rot = [0, lerp(Math.PI * 4, 0, ease.out(p)), lerp(-1.2, 0, ease.out(p))];
+          } else if (t >= 28.6) { pos = [T.x, T.y]; h = T.h; z = zTopo + PROF * acentoEsc(T.h) / 2; }
+          acento.visible = !!pos;
+          if (pos) {
+            acento.position.copy(px(pos[0], pos[1], z)); acento.rotation.set(...rot); acento.scale.setScalar(acentoEsc(h));
+          }
+          // quadrado
+          quadrado.visible = t >= 27.15;
+          if (quadrado.visible) {
+            p = prog(t, 27.15, 27.9);
+            const zz = lerp(-4200, 0, ease.expo(p));
+            const aperto = t >= 28.6 ? 1 - 0.04 * Math.sin(Math.PI * prog(t, 28.6, 28.85)) : 1;
+            quadrado.position.copy(px(C.x, C.y, zz));
+            quadrado.rotation.set(lerp(0.5, 0, ease.out(p)), lerp(-Math.PI * 1.5, 0, ease.out(p)), 0);
+            quadrado.scale.setScalar(k * aperto * lerp(0.92, 1, ease.mola(prog(t, 27.5, 28.0))));
+          }
+          renderer.render(scene, cam);
+        }
+
+        window.addEventListener('hf-seek', e => render(e.detail.time));
+        render(0);
+        window.__jp3d = { render, A, B, T };
+      }
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady['cena3d'] = monta();
+    </script>
+  </body>
+</html>
