@@ -39,7 +39,8 @@
       "silencio_final_estimado_s": 0.169458,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.175625
+      "corte_final_s": 0.175625,
+      "transcricao_automatica_verificacao": "Toda época teve um estilo."
     },
     {
       "arquivo": "galeria01.wav",
@@ -63,7 +64,8 @@
       "silencio_final_estimado_s": 0.073458,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.214417
+      "corte_final_s": 0.214417,
+      "transcricao_automatica_verificacao": "Você reconhece cada uma só de olhar."
     },
     {
       "arquivo": "galeria02.wav",
@@ -87,7 +89,8 @@
       "silencio_final_estimado_s": 0.084291,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.263292
+      "corte_final_s": 0.263292,
+      "transcricao_automatica_verificacao": "Nem precisa ler a plaquinha."
     },
     {
       "arquivo": "galeria03.wav",
@@ -111,7 +114,8 @@
       "silencio_final_estimado_s": 0.076791,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.177292
+      "corte_final_s": 0.177292,
+      "transcricao_automatica_verificacao": "com marca é a mesma coisa."
     },
     {
       "arquivo": "galeria04.wav",
@@ -135,7 +139,8 @@
       "silencio_final_estimado_s": 0.090875,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.224333
+      "corte_final_s": 0.224333,
+      "transcricao_automatica_verificacao": "O estilo faz você ser reconhecido antes de dizer o nome."
     },
     {
       "arquivo": "galeria05.wav",
@@ -159,7 +164,8 @@
       "silencio_final_estimado_s": 0.08975,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.169375
+      "corte_final_s": 0.169375,
+      "transcricao_automatica_verificacao": "E esse quadro aqui, ainda está vazio."
     },
     {
       "arquivo": "galeria06.wav",
@@ -183,7 +189,8 @@
       "silencio_final_estimado_s": 0.076208,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.244125
+      "corte_final_s": 0.244125,
+      "transcricao_automatica_verificacao": "Qual é o estilo da sua marca?"
     },
     {
       "arquivo": "galeria07.wav",
@@ -207,7 +214,8 @@
       "silencio_final_estimado_s": 0.087833,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.150167
+      "corte_final_s": 0.150167,
+      "transcricao_automatica_verificacao": "JP Criativo"
     },
     {
       "arquivo": "pao00.wav",
@@ -231,7 +239,8 @@
       "silencio_final_estimado_s": 0.101875,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.312375
+      "corte_final_s": 0.312375,
+      "transcricao_automatica_verificacao": "o que ninguém vê num pão."
     },
     {
       "arquivo": "pao01.wav",
@@ -255,7 +264,8 @@
       "silencio_final_estimado_s": 0.116291,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.153667
+      "corte_final_s": 0.153667,
+      "transcricao_automatica_verificacao": "Antes de ser pão, ele foi uma receita."
     },
     {
       "arquivo": "pao02.wav",
@@ -279,7 +289,8 @@
       "silencio_final_estimado_s": 0.102,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.272542
+      "corte_final_s": 0.272542,
+      "transcricao_automatica_verificacao": "48 horas de fermentação."
     },
     {
       "arquivo": "pao03.wav",
@@ -303,7 +314,8 @@
       "silencio_final_estimado_s": 0.103917,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.073458
+      "corte_final_s": 0.073458,
+      "transcricao_automatica_verificacao": "com um forno a 250 graus."
     },
     {
       "arquivo": "pao04.wav",
@@ -327,7 +339,8 @@
       "silencio_final_estimado_s": 0.071208,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.145
+      "corte_final_s": 0.145,
+      "transcricao_automatica_verificacao": "e alguém de pé às 4 da manhã para ele chegar quentinho na sua mesa."
     },
     {
       "arquivo": "pao05.wav",
@@ -351,7 +364,8 @@
       "silencio_final_estimado_s": 0.069709,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.267583
+      "corte_final_s": 0.267583,
+      "transcricao_automatica_verificacao": "Todo produto tem uma história que ninguém vê."
     },
     {
       "arquivo": "pao06.wav",
@@ -375,7 +389,8 @@
       "silencio_final_estimado_s": 0.0725,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.280375
+      "corte_final_s": 0.280375,
+      "transcricao_automatica_verificacao": "A gente mostra."
     },
     {
       "arquivo": "pao07.wav",
@@ -399,7 +414,8 @@
       "silencio_final_estimado_s": 0.131917,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.1925
+      "corte_final_s": 0.1925,
+      "transcricao_automatica_verificacao": "JP Creative."
     },
     {
       "arquivo": "passo00.wav",
@@ -423,7 +439,8 @@
       "silencio_final_estimado_s": 0.099917,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.184833
+      "corte_final_s": 0.184833,
+      "transcricao_automatica_verificacao": "Todo o passo deixa a marca."
     },
     {
       "arquivo": "passo01.wav",
@@ -447,7 +464,8 @@
       "silencio_final_estimado_s": 0.132375,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.257292
+      "corte_final_s": 0.257292,
+      "transcricao_automatica_verificacao": "Um passo sozinho, quase ninguém nota."
     },
     {
       "arquivo": "passo02.wav",
@@ -471,7 +489,8 @@
       "silencio_final_estimado_s": 0.077,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.167167
+      "corte_final_s": 0.167167,
+      "transcricao_automatica_verificacao": "mas ele se repete."
     },
     {
       "arquivo": "passo03.wav",
@@ -495,7 +514,8 @@
       "silencio_final_estimado_s": 0.075708,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.268292
+      "corte_final_s": 0.268292,
+      "transcricao_automatica_verificacao": "e se repete."
     },
     {
       "arquivo": "passo04.wav",
@@ -519,7 +539,8 @@
       "silencio_final_estimado_s": 0.2465,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.06
+      "corte_final_s": 0.06,
+      "transcricao_automatica_verificacao": "Até virar um nome."
     },
     {
       "arquivo": "passo05.wav",
@@ -543,7 +564,8 @@
       "silencio_final_estimado_s": 0.06725,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.249042
+      "corte_final_s": 0.249042,
+      "transcricao_automatica_verificacao": "corrida, rua ou skate."
     },
     {
       "arquivo": "passo06.wav",
@@ -567,7 +589,8 @@
       "silencio_final_estimado_s": 0.078167,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.246958
+      "corte_final_s": 0.246958,
+      "transcricao_automatica_verificacao": "marca é o que fica depois que você passa."
     },
     {
       "arquivo": "passo07.wav",
@@ -591,7 +614,8 @@
       "silencio_final_estimado_s": 0.082583,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.204417
+      "corte_final_s": 0.204417,
+      "transcricao_automatica_verificacao": "que marca o seu negócio está deixando."
     },
     {
       "arquivo": "passo08.wav",
@@ -615,7 +639,12 @@
       "silencio_final_estimado_s": 0.076334,
       "limiar_silencio_dbfs": -40,
       "corte_inicial_s": 0.0,
-      "corte_final_s": 0.240958
+      "corte_final_s": 0.240958,
+      "transcricao_automatica_verificacao": "J.P. CREATIVE"
     }
-  ]
+  ],
+  "verificacao_texto": {
+    "metodo": "faster-whisper small, pt, CPU int8, sem prompt de transcrição",
+    "limitacao": "Transcrição automática pode normalizar contrações e números e confundir nomes próprios. Não confirma pronúncia, timbre ou interpretação. Assinaturas Jotápe Creative requerem conferência auditiva; reconhecedor retornou JP Creative ou JP Criativo. Há pequenas divergências de artigos/contrações em outras falas, sem confirmação auditiva. Os textos enviados à OpusClip são idênticos aos solicitados."
+  }
 }
