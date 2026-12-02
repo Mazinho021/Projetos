@@ -1,0 +1,87 @@
+{
+  "titulo": "Vídeo de apresentação jotápe.creative — roteiro do acento",
+  "marca": "jotápe.creative",
+  "video": "jotape-creative/entrega/jotape-apresentacao-v1.mp4 (32,5 s)",
+  "provedor": "OpusClip AI voiceover",
+  "idioma": "pt-BR",
+  "voz_opusclip": "Sadachbia",
+  "pasta_de_saida": "voz-opusclip-jotape-acento",
+  "pronuncias": {
+    "jotápe": "jo-TÁ-pe",
+    "Creative": "cri-ÊI-tiv (inglês)"
+  },
+  "falas": [
+    {
+      "arquivo": "acento00.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Tem marca que passa batido.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Meio desanimado, como quem comenta algo sem graça, com ‘batido’ caindo no fim.",
+      "idempotency_key": "jotape-acento-20261202-fala00-v1",
+      "entra_no_video_s": 0.2,
+      "duracao_maxima_s": 2.6
+    },
+    {
+      "arquivo": "acento01.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "A não ser que tenha acento.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Virada: mais animado, com um sorriso, dando destaque a ‘acento’.",
+      "idempotency_key": "jotape-acento-20261202-fala01-v1",
+      "entra_no_video_s": 3.0,
+      "duracao_maxima_s": 1.6
+    },
+    {
+      "arquivo": "acento02.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Prazer, a gente é a jotápe.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Simpático, apresentando-se. ‘jotápe’ tem três sílabas, jo-TÁ-pe, com a tônica no ‘tá’.",
+      "idempotency_key": "jotape-acento-20261202-fala02-v1",
+      "entra_no_video_s": 5.0,
+      "duracao_maxima_s": 1.6
+    },
+    {
+      "arquivo": "acento03.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "A gente coloca o acento na sua marca.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Confiante, com destaque natural a ‘acento’.",
+      "idempotency_key": "jotape-acento-20261202-fala03-v1",
+      "entra_no_video_s": 6.5,
+      "duracao_maxima_s": 2.2
+    },
+    {
+      "arquivo": "acento04.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Identidade visual. Social media. Campanhas. Motion design.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Uma lista, item por item, com uma pausa de 1,5 s entre cada item. ‘Social media’ e ‘motion design’ em inglês.",
+      "idempotency_key": "jotape-acento-20261202-fala04-v1",
+      "entra_no_video_s": 9.5,
+      "duracao_maxima_s": 8.0
+    },
+    {
+      "arquivo": "acento05.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Ideia vira marca. Marca vira movimento.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Duas frases com uma pausa de 1 s entre elas; a segunda com mais energia em ‘movimento’.",
+      "idempotency_key": "jotape-acento-20261202-fala05-v1",
+      "entra_no_video_s": 19.2,
+      "duracao_maxima_s": 3.0
+    },
+    {
+      "arquivo": "acento06.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Bora dar acento pra sua marca? Fala com a gente.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Convite caloroso, pergunta natural e espontânea, e ‘Fala com a gente’ mais firme.",
+      "idempotency_key": "jotape-acento-20261202-fala06-v1",
+      "entra_no_video_s": 23.9,
+      "duracao_maxima_s": 2.5
+    },
+    {
+      "arquivo": "acento07.wav",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Jotápe Creative.",
+      "direcao": "Português brasileiro. Narrador masculino de vinte e poucos anos, natural, confiante e próximo, em ritmo calmo de conversa. Somente a fala, voz seca, sem música ou efeitos. Comece e termine com no máximo 0,3 s de silêncio. Assinatura firme. ‘Jotápe’ tem três sílabas, jo-TÁ-pe, com a tônica no ‘tá’. ‘Creative’ em inglês, cri-ÊI-tiv. Diga o nome inteiro uma única vez.",
+      "idempotency_key": "jotape-acento-20261202-fala07-v1",
+      "entra_no_video_s": 28.8,
+      "duracao_maxima_s": 1.5
+    }
+  ]
+}
