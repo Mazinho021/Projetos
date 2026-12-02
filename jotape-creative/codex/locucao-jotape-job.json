@@ -1,0 +1,111 @@
+{
+  "jobId": "mcp_media_5e830e9d295e419784fe01c23a1dbe2692409b59a8da650aa417216539483469",
+  "kind": "speech",
+  "model": "gemini-3.8-flash-tts",
+  "status": "succeeded",
+  "estimatedCredits": 1,
+  "reservedCredits": 0,
+  "chargedCredits": 1,
+  "priceVersion": "prd-2026-10-12-list-x75",
+  "outputs": [
+    {
+      "url": "https://signed-ext.cdn.opus.pro/mcp-generation/org_1jd6d00nqAhSa0qwh06P0/mcp_media_5e830e9d295e419784fe01c23a1dbe2692409b59a8da650aa417216539483469/0.wav?hdnts=FullPath~Expires=1796292320~Signature=I4WUmC_3ZU_lUIshhoEWNxJKDvejsaOQpoO9k2e74pjqWo13L3_Hc4LkxfpzliIyAXKlrZbew6IeFKHTMjY9Ag",
+      "expiresAt": "2026-12-03T10:05:20.385Z",
+      "mimeType": "audio/wav",
+      "durationSeconds": 24.82
+    }
+  ],
+  "idempotencyKey": "jotape-apresentacao-locucao-v1-20261201",
+  "request": {
+    "idempotencyKey": "jotape-apresentacao-locucao-v1-20261201",
+    "voice": "Puck",
+    "style": "Português do Brasil. Locutor jovem de estúdio criativo, animado e confiante, com sorriso na voz, sem exagero de comercial de TV. Frases curtas e claras. Cada parágrafo é uma fala separada: deixar uma pausa de 1 segundo entre eles. Na lista de serviços, uma pausa de 1,5 segundo entre cada um. Diga “jotápe” como “jota pê”, com força no “pê”, e “creative” em inglês (“criêitiv”).",
+    "text": "Tem marca que passa batido.\n\nA não ser que tenha acento.\n\nPrazer, a gente é a jotápe.\n\nA gente coloca o acento na sua marca.\n\nIdentidade visual.\n\nSocial media.\n\nCampanhas.\n\nMotion design.\n\nIdeia vira marca.\n\nMarca vira movimento.\n\nBora dar acento pra sua marca? Fala com a gente.\n\njotápe ponto creative.",
+    "maxCredits": 1
+  },
+  "verification": {
+    "status": "transcribed",
+    "engine": "faster-whisper",
+    "version": "1.2.1",
+    "model": "medium",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "initial_prompt": null,
+    "hotwords": null,
+    "language": "pt",
+    "language_probability": 0.9991990923881531,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.94,
+        "text": " Tem marca que passa batido, a não ser que tenha acento."
+      },
+      {
+        "start": 4.94,
+        "end": 7.72,
+        "text": " Prazer, a gente é a JP."
+      },
+      {
+        "start": 7.72,
+        "end": 10.44,
+        "text": " A gente coloca o acento na sua marca."
+      },
+      {
+        "start": 10.44,
+        "end": 18.72,
+        "text": " Identidade visual, social media, campanhas, motion design, ideia vira marca, marca vira"
+      },
+      {
+        "start": 18.72,
+        "end": 20.12,
+        "text": " movimento."
+      },
+      {
+        "start": 20.12,
+        "end": 22.04,
+        "text": " Bora dar acento para sua marca?"
+      },
+      {
+        "start": 22.04,
+        "end": 24.560000000000002,
+        "text": " Fala com a gente, jp.creative."
+      }
+    ],
+    "transcription": "Tem marca que passa batido, a não ser que tenha acento. Prazer, a gente é a JP. A gente coloca o acento na sua marca. Identidade visual, social media, campanhas, motion design, ideia vira marca, marca vira movimento. Bora dar acento para sua marca? Fala com a gente, jp.creative.",
+    "checkedAt": "2026-12-02T10:07:02.127546+00:00",
+    "decoding": "PyAV decode and 16kHz resample in memory for ASR only; original WAV unchanged",
+    "review": {
+      "status": "differences_flagged",
+      "differences": [
+        {
+          "expected": "jotápe",
+          "transcribed": "JP",
+          "note": "Nome da marca reconhecido como sigla; transcrição automática não confirma por si só erro de pronúncia."
+        },
+        {
+          "expected": "pra sua marca",
+          "transcribed": "para sua marca",
+          "note": "Possível normalização do reconhecimento de fala."
+        },
+        {
+          "expected": "jotápe ponto creative",
+          "transcribed": "jp.creative",
+          "note": "Nome e palavra ponto reconhecidos como endereço; requer conferência humana da pronúncia."
+        }
+      ],
+      "regenerated": false
+    },
+    "originalAudioHashVerified": true
+  },
+  "repository": {
+    "status": "pending_repository_url",
+    "baseBranch": "claude/kind-babbage-hf550m",
+    "targetBranch": "codex/jotape-locucao"
+  },
+  "localAudio": {
+    "path": "locucao-jotape.wav",
+    "sha256": "016612f42f9d2f59acfd30d968dd36034557cad1e957c408a518ba9102d8b689",
+    "edited": false
+  }
+}
