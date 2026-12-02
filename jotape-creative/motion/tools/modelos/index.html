@@ -14,37 +14,54 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="32.5" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.1" data-width="1920" data-height="1080">
       <!-- cenas (uma por arquivo) -->
       <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0" data-duration="4.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1"></div>
-      <div id="prazer" data-composition-id="prazer" data-composition-src="compositions/prazer.html" data-start="4.85" data-duration="4.65" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
-      <div id="servicos" data-composition-id="servicos" data-composition-src="compositions/servicos.html" data-start="8.8" data-duration="10.25" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
-      <div id="manifesto" data-composition-id="manifesto" data-composition-src="compositions/manifesto.html" data-start="18.95" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
-      <div id="chamada" data-composition-id="chamada" data-composition-src="compositions/chamada.html" data-start="23.3" data-duration="3.75" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
-      <div id="assinatura" data-composition-id="assinatura" data-composition-src="compositions/assinatura.html" data-start="27" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
+      <div id="prazer" data-composition-id="prazer" data-composition-src="compositions/prazer.html" data-start="4.85" data-duration="5.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2"></div>
+      <div id="servicos" data-composition-id="servicos" data-composition-src="compositions/servicos.html" data-start="9.4" data-duration="10.25" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3"></div>
+      <div id="manifesto" data-composition-id="manifesto" data-composition-src="compositions/manifesto.html" data-start="19.55" data-duration="4.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4"></div>
+      <div id="chamada" data-composition-id="chamada" data-composition-src="compositions/chamada.html" data-start="23.9" data-duration="3.75" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>
+      <div id="assinatura" data-composition-id="assinatura" data-composition-src="compositions/assinatura.html" data-start="27.6" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:6"></div>
 
       <!-- o acento e o quadrado em 3D (three.js), por cima de todas as cenas -->
-      <canvas id="cena3d" class="clip" data-start="0" data-duration="32.5" data-track-index="2" width="1920" height="1080"></canvas>
+      <canvas id="cena3d" class="clip" data-start="0" data-duration="33.1" data-track-index="2" width="1920" height="1080"></canvas>
 
-      <!-- efeitos (Pixabay, licença livre; ver assets/sfx/CREDITS.md) -->
-      <audio id="sfx-queda" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.9" data-duration="0.57" data-track-index="5" data-volume="0.5"></audio>
-      <audio id="sfx-pouso" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="2.88" data-duration="1.4" data-track-index="5" data-volume="0.7" data-fade-out="0.5"></audio>
-      <audio id="sfx-iris" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.3" data-duration="0.57" data-track-index="6" data-volume="0.45"></audio>
-      <audio id="sfx-acento" class="clip" src="assets/sfx/pop.mp3" data-start="6.53" data-duration="0.7" data-track-index="5" data-volume="0.55"></audio>
-      <audio id="sfx-cartao" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="8.6" data-duration="1.6" data-track-index="5" data-volume="0.4" data-fade-out="0.5"></audio>
-      <audio id="sfx-troca1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="11.75" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
-      <audio id="sfx-troca2" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.15" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
-      <audio id="sfx-troca3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="16.55" data-duration="0.57" data-track-index="5" data-volume="0.45"></audio>
-      <audio id="sfx-mergulho" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="18.35" data-duration="1.6" data-track-index="5" data-volume="0.45" data-fade-out="0.5"></audio>
-      <audio id="sfx-movimento" class="clip" src="assets/sfx/whoosh.mp3" data-start="21.3" data-duration="0.57" data-track-index="5" data-volume="0.3"></audio>
-      <audio id="sfx-verde" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.27" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
-      <audio id="sfx-subida" class="clip" src="assets/sfx/riser.mp3" data-start="24.83" data-duration="3.2" data-media-start="0.4" data-track-index="6" data-volume="0.3" data-fade-in="0.6"></audio>
-      <audio id="sfx-clique" class="clip" src="assets/sfx/click.mp3" data-start="26.44" data-duration="0.36" data-track-index="5" data-volume="0.8"></audio>
-      <audio id="sfx-iris2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="26.6" data-duration="0.57" data-track-index="7" data-volume="0.4"></audio>
-      <audio id="sfx-quadrado" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="27.4" data-duration="2.2" data-track-index="5" data-volume="0.7" data-fade-out="0.8"></audio>
-      <audio id="sfx-encaixe" class="clip" src="assets/sfx/pop.mp3" data-start="28.58" data-duration="0.7" data-track-index="6" data-volume="0.55"></audio>
-      <audio id="sfx-acento2" class="clip" src="assets/sfx/pop.mp3" data-start="29.22" data-duration="0.7" data-track-index="7" data-volume="0.4"></audio>
-      <audio id="sfx-digita" class="clip" src="assets/sfx/typing.mp3" data-start="29.35" data-duration="0.6" data-track-index="6" data-volume="0.35" data-fade-out="0.15"></audio>
+      <!-- locução: voz Sadachbia (OpusClip, gerada pelo Codex), niveladas a -17 LUFS; ver assets/voz/vozes.json -->
+      <audio id="voz-00" class="clip" src="assets/voz/acento00.wav" data-start="0.2" data-duration="2.39" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-01" class="clip" src="assets/voz/acento01.wav" data-start="3.0" data-duration="1.59" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-02" class="clip" src="assets/voz/acento02.wav" data-start="4.95" data-duration="2.35" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-03" class="clip" src="assets/voz/acento03.wav" data-start="7.05" data-duration="2.34" data-track-index="4" data-volume="1"></audio>
+      <!-- fala 04 cortada nas pausas: cada serviço sai junto com a sua palavra na tela -->
+      <audio id="voz-04a" class="clip" src="assets/voz/acento04.wav" data-start="10.12" data-media-start="0" data-duration="1.67" data-track-index="3" data-volume="1" data-fade-out="0.04"></audio>
+      <audio id="voz-04b" class="clip" src="assets/voz/acento04.wav" data-start="12.25" data-media-start="1.67" data-duration="1.51" data-track-index="4" data-volume="1" data-fade-in="0.03" data-fade-out="0.04"></audio>
+      <audio id="voz-04c" class="clip" src="assets/voz/acento04.wav" data-start="14.76" data-media-start="3.18" data-duration="1.28" data-track-index="3" data-volume="1" data-fade-in="0.03" data-fade-out="0.04"></audio>
+      <audio id="voz-04d" class="clip" src="assets/voz/acento04.wav" data-start="17.24" data-media-start="4.46" data-duration="1.15" data-track-index="4" data-volume="1" data-fade-in="0.03"></audio>
+      <!-- fala 05 cortada entre as duas frases -->
+      <audio id="voz-05a" class="clip" src="assets/voz/acento05.wav" data-start="19.85" data-media-start="0" data-duration="1.65" data-track-index="3" data-volume="1" data-fade-out="0.04"></audio>
+      <audio id="voz-05b" class="clip" src="assets/voz/acento05.wav" data-start="21.47" data-media-start="1.65" data-duration="2.05" data-track-index="4" data-volume="1" data-fade-in="0.03"></audio>
+      <audio id="voz-06" class="clip" src="assets/voz/acento06.wav" data-start="24.45" data-duration="3.02" data-track-index="3" data-volume="1"></audio>
+      <audio id="voz-07" class="clip" src="assets/voz/acento07.wav" data-start="29.35" data-duration="1.39" data-track-index="4" data-volume="1"></audio>
+
+      <!-- efeitos (Pixabay, licença livre; ver assets/sfx/CREDITS.md), mais baixos onde a voz fala -->
+      <audio id="sfx-queda" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.9" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-pouso" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="2.88" data-duration="1.4" data-track-index="5" data-volume="0.55" data-fade-out="0.5"></audio>
+      <audio id="sfx-iris" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.3" data-duration="0.57" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-acento" class="clip" src="assets/sfx/pop.mp3" data-start="6.76" data-duration="0.7" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-acento-b" class="clip" src="assets/sfx/pop.mp3" data-start="8.48" data-duration="0.7" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-cartao" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="9.2" data-duration="1.6" data-track-index="5" data-volume="0.4" data-fade-out="0.5"></audio>
+      <audio id="sfx-troca1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="12.35" data-duration="0.57" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-troca2" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.75" data-duration="0.57" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-troca3" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.15" data-duration="0.57" data-track-index="5" data-volume="0.35"></audio>
+      <audio id="sfx-mergulho" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="18.95" data-duration="1.6" data-track-index="5" data-volume="0.45" data-fade-out="0.5"></audio>
+      <audio id="sfx-movimento" class="clip" src="assets/sfx/whoosh.mp3" data-start="22.6" data-duration="0.57" data-track-index="5" data-volume="0.25"></audio>
+      <audio id="sfx-verde" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="23.87" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-subida" class="clip" src="assets/sfx/riser.mp3" data-start="25.43" data-duration="3.2" data-media-start="0.4" data-track-index="6" data-volume="0.22" data-fade-in="0.6"></audio>
+      <audio id="sfx-clique" class="clip" src="assets/sfx/click.mp3" data-start="27.04" data-duration="0.36" data-track-index="5" data-volume="0.7"></audio>
+      <audio id="sfx-iris2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="27.2" data-duration="0.57" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="sfx-quadrado" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="28.0" data-duration="2.2" data-track-index="5" data-volume="0.42" data-fade-out="0.8"></audio>
+      <audio id="sfx-encaixe" class="clip" src="assets/sfx/pop.mp3" data-start="29.18" data-duration="0.7" data-track-index="6" data-volume="0.4"></audio>
+      <audio id="sfx-acento2" class="clip" src="assets/sfx/pop.mp3" data-start="29.82" data-duration="0.7" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx-digita" class="clip" src="assets/sfx/typing.mp3" data-start="29.95" data-duration="0.6" data-track-index="6" data-volume="0.25" data-fade-out="0.15"></audio>
     </div>
 
     <script type="application/json" id="logo-data">__LOGO__</script>
@@ -90,12 +107,19 @@
         const totB = c.measureText('acento').width, tt = c.measureText('t');
         const baseB = linha(400);
         const B = { x: 960 + totB / 2 + 52, y: baseB - tt.actualBoundingBoxAscent + 34, h: 84 };
-        return { A, B };
+        // cena 2, antes: "jotape" de 240 px, topo 410, uma letra por caixa → acima do "a" (o "á" do nome)
+        c.font = "240px 'Archivo Black'";
+        const wl = [...'jotape'].map(l => c.measureText(l).width);
+        const totJ = wl.reduce((x, y) => x + y, 0), a2 = c.measureText('a');
+        const m2 = c.measureText('Hg');
+        const baseJ = 410 + (240 - (m2.fontBoundingBoxAscent + m2.fontBoundingBoxDescent)) / 2 + m2.fontBoundingBoxAscent;
+        const J = { x: 960 - totJ / 2 + wl[0] + wl[1] + wl[2] + wl[3] / 2 + 5, y: baseJ - a2.actualBoundingBoxAscent - 53, h: 67 };
+        return { A, B, J };
       }
 
       async function monta() {
         await document.fonts.load("300px 'Archivo Black'");
-        const { A, B } = medidas();
+        const { A, B, J } = medidas();
 
         const canvas = document.getElementById('cena3d');
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -157,42 +181,48 @@
             p = prog(t, 1.95, 2.9); const m = ease.mola(p);
             pos = [lerp(1640, A.x, m), lerp(-170, A.y, m)];
             rot = [lerp(0.9, 0, ease.out(p)), lerp(3.6, 0, ease.out(p)), lerp(-2.4, 0, ease.out(p))];
-          } else if (t >= 2.9 && t < 4.4) { pos = [A.x, A.y];
-          } else if (t >= 4.4 && t < 6.55) {                // atravessa para o "acento", dando uma volta
-            p = prog(t, 4.4, 6.55); const e = ease.inOut(p);
-            pos = [lerp(A.x, B.x, e), lerp(A.y, B.y, e) - Math.sin(Math.PI * e) * 140];
+          } else if (t >= 2.9 && t < 4.5) { pos = [A.x, A.y];
+          } else if (t >= 4.5 && t < 6.78) {                // atravessa para o "a" de "jotape", dando uma volta
+            p = prog(t, 4.5, 6.78); const e = ease.inOut(p);
+            pos = [lerp(A.x, J.x, e), lerp(A.y, J.y, e) - Math.sin(Math.PI * e) * 160];
             z = Math.sin(Math.PI * e) * 520; rot = [Math.sin(Math.PI * e) * 0.35, e * Math.PI * 2, 0];
-            h = lerp(A.h, B.h, e);
-          } else if (t >= 6.55 && t < 8.65) { pos = [B.x, B.y]; h = B.h;
-          } else if (t >= 8.65 && t < 9.1) {                // sai num tiro para o alto
-            p = ease.in3(prog(t, 8.65, 9.1)); pos = [lerp(B.x, 2350, p), lerp(B.y, -420, p)]; h = B.h;
+            h = lerp(A.h, J.h, e);
+          } else if (t >= 6.78 && t < 7.1) { pos = [J.x, J.y]; h = J.h;
+          } else if (t >= 7.1 && t < 8.5) {                 // salta para o fim de "acento"
+            p = prog(t, 7.1, 8.5); const e = ease.inOut(p);
+            pos = [lerp(J.x, B.x, e), lerp(J.y, B.y, e) + Math.sin(Math.PI * e) * 90]; // por baixo da linha de cima
+            z = Math.sin(Math.PI * e) * 380; rot = [Math.sin(Math.PI * e) * 0.3, -e * Math.PI * 2, 0];
+            h = lerp(J.h, B.h, e);
+          } else if (t >= 8.5 && t < 9.05) { pos = [B.x, B.y]; h = B.h;
+          } else if (t >= 9.05 && t < 9.5) {                // sai num tiro para o alto
+            p = ease.in3(prog(t, 9.05, 9.5)); pos = [lerp(B.x, 2350, p), lerp(B.y, -420, p)]; h = B.h;
             rot = [0, 0, -1.4 * p];
-          } else if (t >= 27.95 && t < 28.6) {              // volta e encaixa no quadrado
-            p = prog(t, 27.95, 28.6); const m = ease.mola(p);
+          } else if (t >= 28.55 && t < 29.2) {              // volta e encaixa no quadrado
+            p = prog(t, 28.55, 29.2); const m = ease.mola(p);
             pos = [lerp(2150, T.x, m), lerp(-260, T.y, m)]; h = lerp(T.h * 2.4, T.h, ease.out(p));
             z = zTopo + PROF * acentoEsc(h) / 2;
             rot = [0, lerp(Math.PI * 4, 0, ease.out(p)), lerp(-1.2, 0, ease.out(p))];
-          } else if (t >= 28.6) { pos = [T.x, T.y]; h = T.h; z = zTopo + PROF * acentoEsc(T.h) / 2; }
+          } else if (t >= 29.2) { pos = [T.x, T.y]; h = T.h; z = zTopo + PROF * acentoEsc(T.h) / 2; }
           acento.visible = !!pos;
           if (pos) {
             acento.position.copy(px(pos[0], pos[1], z)); acento.rotation.set(...rot); acento.scale.setScalar(acentoEsc(h));
           }
           // quadrado
-          quadrado.visible = t >= 27.15;
+          quadrado.visible = t >= 27.75;
           if (quadrado.visible) {
-            p = prog(t, 27.15, 27.9);
+            p = prog(t, 27.75, 28.5);
             const zz = lerp(-4200, 0, ease.expo(p));
-            const aperto = t >= 28.6 ? 1 - 0.04 * Math.sin(Math.PI * prog(t, 28.6, 28.85)) : 1;
+            const aperto = t >= 29.2 ? 1 - 0.04 * Math.sin(Math.PI * prog(t, 29.2, 29.45)) : 1;
             quadrado.position.copy(px(C.x, C.y, zz));
             quadrado.rotation.set(lerp(0.5, 0, ease.out(p)), lerp(-Math.PI * 1.5, 0, ease.out(p)), 0);
-            quadrado.scale.setScalar(k * aperto * lerp(0.92, 1, ease.mola(prog(t, 27.5, 28.0))));
+            quadrado.scale.setScalar(k * aperto * lerp(0.92, 1, ease.mola(prog(t, 28.1, 28.6))));
           }
           renderer.render(scene, cam);
         }
 
         window.addEventListener('hf-seek', e => render(e.detail.time));
         render(0);
-        window.__jp3d = { render, A, B, T };
+        window.__jp3d = { render, A, B, J, T };
       }
       window.__hf = window.__hf || {};
       window.__hf.buildReady = window.__hf.buildReady || {};

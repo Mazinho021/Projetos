@@ -26,15 +26,15 @@
       const tl = gsap.timeline({ paused: true });
       // 0 s: o verde sobe de baixo e cobre o escuro
       tl.fromTo('#c-fundo', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.45, ease: 'power3.inOut' }, 0);
-      tl.fromTo('#c-l1 span', { opacity: 0, filter: 'blur(8px)' },
-        { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.09, ease: 'power2.out' }, 0.55);
-      tl.fromTo('#c-l2 span', { opacity: 0, filter: 'blur(8px)' },
-        { opacity: 1, filter: 'blur(0px)', duration: 0.15, stagger: 0.09, ease: 'power2.out' }, 0.95);
+      const fala = (sel, tempos) => document.querySelectorAll(sel).forEach((s, i) =>
+        tl.fromTo(s, { opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.15, ease: 'power2.out' }, tempos[i]));
+      fala('#c-l1 span', [0.53, 0.85, 1.13]);
+      fala('#c-l2 span', [1.49, 1.79, 1.87]);
       // o botão abre de um ponto até a pílula inteira
       tl.fromTo('#c-botao', { opacity: 0, scaleX: 0.2, scaleY: 0.8, filter: 'blur(6px)' },
-        { opacity: 1, scaleX: 1, scaleY: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 1.55);
+        { opacity: 1, scaleX: 1, scaleY: 1, filter: 'blur(0px)', duration: 0.5, ease: 'expo.out' }, 2.0);
       // o cursor entra pela direita, para no botão e clica
-      tl.fromTo('#c-cursor', { x: 1700, y: 1120 }, { x: 1010, y: 760, duration: 0.85, ease: 'power3.out' }, 2.15);
+      tl.fromTo('#c-cursor', { x: 1700, y: 1120 }, { x: 1010, y: 760, duration: 0.7, ease: 'power3.out' }, 2.35);
       tl.to('#c-cursor', { scale: 0.86, duration: 0.07, ease: 'power2.in', transformOrigin: '10px 6px' }, 3.15);
       tl.to('#c-cursor', { scale: 1, duration: 0.12, ease: 'power2.out' }, 3.22);
       tl.to('#c-botao', { scale: 0.95, duration: 0.07, ease: 'power2.in' }, 3.15);
