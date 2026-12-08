@@ -4,7 +4,7 @@
 import numpy as np, wave, pathlib
 
 SR = 48000
-DUR = 16.5
+DUR = 17.0
 BPM = 120
 BEAT = 60 / BPM
 rng = np.random.default_rng(7)
@@ -111,7 +111,7 @@ def bell(note, d=1.2):
 # ── Trilha: I–V–vi–IV em Dó, um acorde por compasso (2 s) ──
 CHORDS = [(48, [60, 64, 67]), (43, [59, 62, 67]), (45, [60, 64, 69]), (41, [60, 65, 69])]
 music = np.zeros(n_total)
-FIM = 14.5  # o logo trava: acorde final
+FIM = 15.3  # o logo trava: acorde final
 for b in range(int(DUR / BEAT)):
     t = b * BEAT
     bar = int(t // 2) % 4
@@ -126,7 +126,7 @@ for b in range(int(DUR / BEAT)):
         for k in range(2):  # chimbal em colcheias
             add(music, hat(open_=(k == 1 and b % 4 == 3)), t + k * BEAT / 2, 0.35 if t >= 1.0 else 0.15)
         arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 12]
-        if 2.8 <= t < 13.0:
+        if 3.1 <= t < 13.7:
             for k in range(2):
                 add(music, pluck(arp[(2 * b + k) % 4]), t + k * BEAT / 2, 0.22)
 # Final: acorde de Dó aberto, segurado até o fim
@@ -204,25 +204,25 @@ def hit():
 sfx = np.zeros(n_total)
 add(sfx, whoosh(0.6), 0.40, 0.5)
 add(sfx, thud(), 1.00, 1.0)
-for t, p in zip([3.0, 3.75, 4.5, 4.75], [1.0, 1.12, 1.26, 1.34]):
+for t, p in zip([4.0, 4.68, 5.24, 5.6], [1.0, 1.12, 1.26, 1.34]):
     add(sfx, pop(p), t, 0.6)
-add(sfx, whoosh(1.25), 5.5, 0.8)
-add(sfx, shimmer(), 6.0, 0.5)
-for i, t in enumerate([7.0, 7.25, 7.5, 7.75, 8.0, 10.75, 11.0, 11.25, 11.5, 11.75]):
+add(sfx, whoosh(1.2), 6.6, 0.8)
+add(sfx, shimmer(), 7.3, 0.5)
+for t in [9.45, 9.65, 9.85, 10.05, 10.25, 12.35, 12.5, 12.65, 12.8, 12.95]:
     add(sfx, box(), t, 0.7)
-add(sfx, swish(), 8.6, 0.6)
-add(sfx, swish(), 12.6, 0.6)
-# tique-taque acelerando junto com os ponteiros (ease inOut de 9,0 a 10,5 s)
+add(sfx, swish(), 10.5, 0.6)
+add(sfx, swish(), 13.5, 0.6)
+# tique-taque acelerando junto com os ponteiros (ease inOut de 10,8 a 12,1 s)
 k = 0
 for i in range(1, 400):
     p = i / 400
     q = 4 * p ** 3 if p < 0.5 else 1 - (-2 * p + 2) ** 3 / 2
     if int(q * 40) > k:  # um tique a cada 1/4 de hora do relógio
         k = int(q * 40)
-        add(sfx, tick(3200 if k % 2 else 2400), 9.0 + p * 1.5, 0.35)
-add(sfx, bell(88, 1.0), 10.5, 0.45)
-add(sfx, whoosh(1.25), 13.0, 0.8)
-add(sfx, hit(), 14.5, 0.9)
+        add(sfx, tick(3200 if k % 2 else 2400), 10.8 + p * 1.3, 0.35)
+add(sfx, bell(88, 1.0), 12.1, 0.45)
+add(sfx, whoosh(1.2), 13.7, 0.8)
+add(sfx, hit(), 15.3, 0.9)
 
 
 def salvar(nome, x, pico=0.7):

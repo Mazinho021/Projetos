@@ -35,7 +35,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 // ── 1. Formato e tempo ──────────────────────────────────────────
 const W = 1080, H = 1920;                 // vertical 9:16 (WhatsApp, Reels, TikTok)
-const FPS = 30, DUR = 16.5, N = Math.round(DUR * FPS);
+const FPS = 30, DUR = 17.0, N = Math.round(DUR * FPS);
 const BRAND = { bg: '#FB6501', ink: '#FFFFFF', key: '#3A1400', font: '"Nunito", sans-serif' };
 const LOGO_SRC = '__LOGO_DATA__';         // o logo do grupo, embutido
 const Q = new URLSearchParams(location.search);
@@ -48,49 +48,50 @@ await Promise.all([900, 800, 700].map(w => document.fonts.load(`${w} 80px "Nunit
 const cam = (lx, ly, D, elev = 0.08, fov = 30) => ({ pos: [lx, ly + elev * D, D], at: [lx, ly, 0], fov });
 const CLOCK = [1200, 60, 0];              // o relógio fica à direita da sacola
 const SIG = cam(0, -99, 1650, 0);         // enquadramento que casa a sacola 3D com a sacola do logo
+// Tempos casados com a narração (Laomedeia, entrando a 0,3 s): cada coisa aparece quando é dita.
 const SHOTS = [
-  { t0: 0,     t1: 2.8,   ease: 'inOut', a: cam(0, -58, 950),  b: cam(0, -58, 880) },             // close: a sacola cai
-  { t0: 2.8,   t1: 5.5,   ease: 'inOut', a: cam(0, -58, 880),  b: cam(0, -47, 1300) },            // abre: os achadinhos saem
-  { t0: 5.5,   t1: 6.75,  ease: 'inOut', a: cam(0, -47, 1300), b: cam(CLOCK[0], -20, 1300) },     // chicote até o relógio
-  { t0: 6.75,  t1: 13.0,  ease: 'inOut', a: cam(CLOCK[0], -20, 1300), b: cam(CLOCK[0], -20, 1200) }, // relógio: 9h → 19h
-  { t0: 13.0,  t1: 14.25, ease: 'inOut', a: cam(CLOCK[0], -20, 1200), b: SIG },                  // chicote de volta
-  { t0: 14.25, t1: DUR,   ease: 'inOut', a: SIG, b: SIG },                                      // assinatura parada
+  { t0: 0,     t1: 3.1,   ease: 'inOut', a: cam(0, -58, 950),  b: cam(0, -58, 880) },             // "Sejam bem-vindos ao Achadinhos!"
+  { t0: 3.1,   t1: 6.6,   ease: 'inOut', a: cam(0, -58, 880),  b: cam(0, -47, 1300) },            // "casa, cozinha e eletrônicos"
+  { t0: 6.6,   t1: 7.8,   ease: 'inOut', a: cam(0, -47, 1300), b: cam(CLOCK[0], -20, 1300) },     // "tudo da Shopee" · chicote
+  { t0: 7.8,   t1: 13.7,  ease: 'inOut', a: cam(CLOCK[0], -20, 1300), b: cam(CLOCK[0], -20, 1200) }, // 9h → 19h
+  { t0: 13.7,  t1: 14.9,  ease: 'inOut', a: cam(CLOCK[0], -20, 1200), b: SIG },                  // "Fica de olho" · chicote
+  { t0: 14.9,  t1: DUR,   ease: 'inOut', a: SIG, b: SIG },                                      // "boas compras!" · assinatura
 ];
 // Letreiros: parts = [texto, cor]; swap = troca no mesmo lugar (fica de fora da regra de 1,5 s)
 const TITLES = [
-  { t0: 0.25, t1: 2.75, y: 1610, size: 104, parts: [['Sejam ', BRAND.ink], ['bem-vindos!', BRAND.key]] },
-  { t0: 2.95, t1: 5.40, y: 1540, size: 66, weight: 800, parts: [['achadinhos de', BRAND.ink]] },
-  { t0: 3.00, t1: 3.80, y: 1680, size: 116, swap: true, parts: [['casa', BRAND.key]] },
-  { t0: 3.75, t1: 4.55, y: 1680, size: 116, swap: true, parts: [['cozinha', BRAND.key]] },
-  { t0: 4.50, t1: 5.40, y: 1680, size: 116, swap: true, parts: [['eletrônicos', BRAND.key]] },
-  { t0: 6.60, t1: 8.95, y: 1620, size: 100, parts: [['9h', BRAND.key], [' · 5 achados', BRAND.ink]] },
-  { t0: 10.45, t1: 12.85, y: 1620, size: 100, parts: [['19h', BRAND.key], [' · mais 5', BRAND.ink]] },
-  { t0: 14.40, t1: 16.80, y: 1585, size: 78, parts: [['Todo dia, ', BRAND.ink], ['9h e 19h', BRAND.key]] },
+  { t0: 0.25, t1: 3.10, y: 1610, size: 104, parts: [['Sejam ', BRAND.ink], ['bem-vindos!', BRAND.key]] },
+  { t0: 3.40, t1: 6.55, y: 1540, size: 66, weight: 800, parts: [['achadinhos de', BRAND.ink]] },
+  { t0: 4.22, t1: 5.02, y: 1680, size: 116, swap: true, parts: [['casa', BRAND.key]] },
+  { t0: 4.95, t1: 5.62, y: 1680, size: 116, swap: true, parts: [['cozinha', BRAND.key]] },
+  { t0: 5.55, t1: 6.55, y: 1680, size: 116, swap: true, parts: [['eletrônicos', BRAND.key]] },
+  { t0: 8.40, t1: 10.75, y: 1620, size: 100, parts: [['9h', BRAND.key], [' · 5 achados', BRAND.ink]] },
+  { t0: 11.30, t1: 13.75, y: 1620, size: 100, parts: [['19h', BRAND.key], [' · mais 5', BRAND.ink]] },
+  { t0: 15.00, t1: 17.30, y: 1585, size: 78, parts: [['Todo dia, ', BRAND.ink], ['9h e 19h', BRAND.key]] },
 ];
-const ICON_T = [3.0, 3.75, 4.5, 4.75];                     // casa, panela, celular, fone saem da sacola
-const BOX_AM = [7.0, 7.25, 7.5, 7.75, 8.0];                // 5 caixas da manhã
-const BOX_PM = [10.75, 11.0, 11.25, 11.5, 11.75];          // 5 caixas da noite
-const SPIN = [9.0, 10.5];                                  // ponteiros de 9h a 19h
-const LOGO_IN = [14.25, 14.75];
+const ICON_T = [4.0, 4.68, 5.24, 5.6];                     // casa, panela, celular, fone: na palavra
+const BOX_AM = [9.45, 9.65, 9.85, 10.05, 10.25];           // "chegam cinco produtos"
+const BOX_PM = [12.35, 12.5, 12.65, 12.8, 12.95];          // "mais cinco!"
+const SPIN = [10.8, 12.1];                                 // "e às sete da noite": 9h → 19h
+const SUN = [7.3, 8.2, 10.8, 11.6], MOON = [11.4, 12.2];   // sol nasce em "Todo dia" e se põe no giro
+const EXIT_AM = 10.5, EXIT_PM = 13.5;
+const LOGO_IN = [14.85, 15.35];
 const EVENTS = [
+  { t: 0.30, what: 'a voz começa: "Sejam bem-vindos…"', sfx: 'voz' },
   { t: 0.40, what: 'a sacola começa a cair', sfx: 'whoosh curto' },
-  { t: 1.00, what: 'a sacola pousa', sfx: 'baque macio + a trilha entra' },
-  { t: 3.00, what: 'sai a casa', sfx: 'pop' },
-  { t: 3.75, what: 'sai a panela', sfx: 'pop' },
-  { t: 4.50, what: 'sai o celular', sfx: 'pop' },
-  { t: 4.75, what: 'sai o fone', sfx: 'pop' },
-  { t: 5.50, what: 'chicote até o relógio', sfx: 'whoosh' },
-  { t: 6.00, what: 'o sol nasce', sfx: 'brilho' },
-  ...BOX_AM.map((t, i) => ({ t, what: `caixa ${i + 1} da manhã pousa`, sfx: 'caixa de papelão' })),
-  { t: 8.60, what: 'as caixas da manhã saem', sfx: 'swish' },
-  { t: 9.00, what: 'os ponteiros disparam (9h → 19h)', sfx: 'tique-taque acelerando' },
-  { t: 10.50, what: 'o relógio trava nas 19h, a lua no alto', sfx: 'ding' },
-  ...BOX_PM.map((t, i) => ({ t, what: `caixa ${i + 1} da noite pousa`, sfx: 'caixa de papelão' })),
-  { t: 12.60, what: 'as caixas da noite saem', sfx: 'swish' },
-  { t: 13.00, what: 'chicote de volta à sacola', sfx: 'whoosh' },
-  { t: 14.50, what: 'o logo trava', sfx: 'impacto + grave' },
+  { t: 1.00, what: 'a sacola pousa', sfx: 'baque macio + a batida entra' },
+  ...['a casa', 'a panela', 'o celular', 'o fone'].map((w, i) => ({ t: ICON_T[i], what: `sai ${w}`, sfx: 'pop' })),
+  { t: 6.60, what: 'chicote até o relógio', sfx: 'whoosh' },
+  { t: SUN[0], what: 'o sol nasce', sfx: 'brilho' },
+  ...BOX_AM.map((t, i) => ({ t, what: `caixa ${i + 1} da manhã pousa`, sfx: 'caixa' })),
+  { t: EXIT_AM, what: 'as caixas da manhã saem', sfx: 'swish' },
+  { t: SPIN[0], what: 'os ponteiros disparam (9h → 19h)', sfx: 'tique-taque acelerando' },
+  { t: SPIN[1], what: 'o relógio trava nas 19h', sfx: 'ding' },
+  ...BOX_PM.map((t, i) => ({ t, what: `caixa ${i + 1} da noite pousa`, sfx: 'caixa' })),
+  { t: EXIT_PM, what: 'as caixas da noite saem', sfx: 'swish' },
+  { t: 13.70, what: 'chicote de volta à sacola', sfx: 'whoosh' },
+  { t: 15.30, what: 'o logo trava', sfx: 'impacto + grave' },
 ];
-const WHIPS = [[0.4, 1.05], [5.5, 6.75], [9.0, 10.5], [13.0, 14.25]];
+const WHIPS = [[0.4, 1.05], [6.6, 7.8], [10.8, 12.1], [13.7, 14.9]];
 
 // ── 3. Utilidades determinísticas ───────────────────────────────
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -395,10 +396,10 @@ function seek(t) {
   clock.scale.setScalar(1 + (ding > 0 ? 0.03 * Math.exp(-8 * ding) : 0));
 
   // Sol nasce atrás do relógio e se põe; a lua sobe
-  const sunUp = ease.out(prog(t, 6.0, 6.9)) - ease.inOut(prog(t, 9.0, 9.8));
+  const sunUp = ease.out(prog(t, SUN[0], SUN[1])) - ease.inOut(prog(t, SUN[2], SUN[3]));
   sun.position.set(CLOCK[0] - 95 * sunUp, CLOCK[1] + 125 * sunUp, -40);   // nasce de trás do relógio
   sun.rotation.z = -t * 0.25;
-  const moonUp = ease.out(prog(t, 9.7, 10.5));
+  const moonUp = ease.out(prog(t, MOON[0], MOON[1]));
   moon.position.set(CLOCK[0] + 95 * moonUp, CLOCK[1] + 125 * moonUp, -40);
   moon.rotation.z = -0.3 + 0.08 * Math.sin(t * 1.5);
 
@@ -414,7 +415,7 @@ function seek(t) {
     b.m.userData.a = pin > 0 && pout < 1 ? 1 : 0;
     b.sh.position.set(b.x, BOX_Y + 0.5, 0); b.sh.scale.setScalar(Math.max(sc, 1e-3)); b.sh.visible = b.m.visible;
   });
-  place(amBoxes, 8.6); place(pmBoxes, 12.6);
+  place(amBoxes, EXIT_AM); place(pmBoxes, EXIT_PM);
 }
 
 // ── 9. Quadro completo e desfoque de movimento ──────────────────
