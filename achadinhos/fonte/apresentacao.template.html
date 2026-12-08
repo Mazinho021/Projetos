@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apresentação · Achadinhos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+  #stage{height:calc(100% - 52px);display:grid;place-items:center}
+  #out{max-width:100%;max-height:100%;display:block}
+  #ui{height:52px;display:flex;gap:10px;align-items:center;padding:0 12px}
+  #scrub{flex:1} button{font:inherit;padding:6px 12px}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+  "mediabunny": "https://cdn.jsdelivr.net/npm/mediabunny@1.66.4/+esm"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><canvas id="out"></canvas></div>
+<div id="ui">
+  <button id="play">▶</button>
+  <input id="scrub" type="range" min="0" value="0">
+  <span id="clock">0,00 s</span>
+  <button id="exp">Exportar MP4</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+// ── 1. Formato e tempo ──────────────────────────────────────────
+const W = 1080, H = 1920;                 // vertical 9:16 (WhatsApp, Reels, TikTok)
+const FPS = 30, DUR = 16.5, N = Math.round(DUR * FPS);
+const BRAND = { bg: '#FB6501', ink: '#FFFFFF', key: '#3A1400', font: '"Nunito", sans-serif' };
+const LOGO_SRC = '__LOGO_DATA__';         // o logo do grupo, embutido
+const Q = new URLSearchParams(location.search);
+const SUB = parseFloat(Q.get('sub')) || 1; // ?sub=0.5 corta os subquadros pela metade (render mais rápido)
+
+await Promise.all([900, 800, 700].map(w => document.fonts.load(`${w} 80px "Nunito"`)));
+
+// ── 2. O filme como dados ───────────────────────────────────────
+// Câmera: D = distância, look = ponto olhado, elev = câmera um pouco acima.
+const cam = (lx, ly, D, elev = 0.08, fov = 30) => ({ pos: [lx, ly + elev * D, D], at: [lx, ly, 0], fov });
+const CLOCK = [1200, 60, 0];              // o relógio fica à direita da sacola
+const SIG = cam(0, -99, 1650, 0);         // enquadramento que casa a sacola 3D com a sacola do logo
+const SHOTS = [
+  { t0: 0,     t1: 2.8,   ease: 'inOut', a: cam(0, -58, 950),  b: cam(0, -58, 880) },             // close: a sacola cai
+  { t0: 2.8,   t1: 5.5,   ease: 'inOut', a: cam(0, -58, 880),  b: cam(0, -47, 1300) },            // abre: os achadinhos saem
+  { t0: 5.5,   t1: 6.75,  ease: 'inOut', a: cam(0, -47, 1300), b: cam(CLOCK[0], -20, 1300) },     // chicote até o relógio
+  { t0: 6.75,  t1: 13.0,  ease: 'inOut', a: cam(CLOCK[0], -20, 1300), b: cam(CLOCK[0], -20, 1200) }, // relógio: 9h → 19h
+  { t0: 13.0,  t1: 14.25, ease: 'inOut', a: cam(CLOCK[0], -20, 1200), b: SIG },                  // chicote de volta
+  { t0: 14.25, t1: DUR,   ease: 'inOut', a: SIG, b: SIG },                                      // assinatura parada
+];
+// Letreiros: parts = [texto, cor]; swap = troca no mesmo lugar (fica de fora da regra de 1,5 s)
+const TITLES = [
+  { t0: 0.25, t1: 2.75, y: 1610, size: 104, parts: [['Sejam ', BRAND.ink], ['bem-vindos!', BRAND.key]] },
+  { t0: 2.95, t1: 5.40, y: 1540, size: 66, weight: 800, parts: [['achadinhos de', BRAND.ink]] },
+  { t0: 3.00, t1: 3.80, y: 1680, size: 116, swap: true, parts: [['casa', BRAND.key]] },
+  { t0: 3.75, t1: 4.55, y: 1680, size: 116, swap: true, parts: [['cozinha', BRAND.key]] },
+  { t0: 4.50, t1: 5.40, y: 1680, size: 116, swap: true, parts: [['eletrônicos', BRAND.key]] },
+  { t0: 6.60, t1: 8.95, y: 1620, size: 100, parts: [['9h', BRAND.key], [' · 5 achados', BRAND.ink]] },
+  { t0: 10.45, t1: 12.85, y: 1620, size: 100, parts: [['19h', BRAND.key], [' · mais 5', BRAND.ink]] },
+  { t0: 14.40, t1: 16.80, y: 1585, size: 78, parts: [['Todo dia, ', BRAND.ink], ['9h e 19h', BRAND.key]] },
+];
+const ICON_T = [3.0, 3.75, 4.5, 4.75];                     // casa, panela, celular, fone saem da sacola
+const BOX_AM = [7.0, 7.25, 7.5, 7.75, 8.0];                // 5 caixas da manhã
+const BOX_PM = [10.75, 11.0, 11.25, 11.5, 11.75];          // 5 caixas da noite
+const SPIN = [9.0, 10.5];                                  // ponteiros de 9h a 19h
+const LOGO_IN = [14.25, 14.75];
+const EVENTS = [
+  { t: 0.40, what: 'a sacola começa a cair', sfx: 'whoosh curto' },
+  { t: 1.00, what: 'a sacola pousa', sfx: 'baque macio + a trilha entra' },
+  { t: 3.00, what: 'sai a casa', sfx: 'pop' },
+  { t: 3.75, what: 'sai a panela', sfx: 'pop' },
+  { t: 4.50, what: 'sai o celular', sfx: 'pop' },
+  { t: 4.75, what: 'sai o fone', sfx: 'pop' },
+  { t: 5.50, what: 'chicote até o relógio', sfx: 'whoosh' },
+  { t: 6.00, what: 'o sol nasce', sfx: 'brilho' },
+  ...BOX_AM.map((t, i) => ({ t, what: `caixa ${i + 1} da manhã pousa`, sfx: 'caixa de papelão' })),
+  { t: 8.60, what: 'as caixas da manhã saem', sfx: 'swish' },
+  { t: 9.00, what: 'os ponteiros disparam (9h → 19h)', sfx: 'tique-taque acelerando' },
+  { t: 10.50, what: 'o relógio trava nas 19h, a lua no alto', sfx: 'ding' },
+  ...BOX_PM.map((t, i) => ({ t, what: `caixa ${i + 1} da noite pousa`, sfx: 'caixa de papelão' })),
+  { t: 12.60, what: 'as caixas da noite saem', sfx: 'swish' },
+  { t: 13.00, what: 'chicote de volta à sacola', sfx: 'whoosh' },
+  { t: 14.50, what: 'o logo trava', sfx: 'impacto + grave' },
+];
+const WHIPS = [[0.4, 1.05], [5.5, 6.75], [9.0, 10.5], [13.0, 14.25]];
+
+// ── 3. Utilidades determinísticas ───────────────────────────────
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+const ease = {
+  linear: p => p,
+  out: p => 1 - Math.pow(1 - p, 3),
+  inOut: p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  tiro: p => ease.inOut(Math.sqrt(p)),
+  mola: p => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2),
+};
+const rng = seed => () => {
+  let t = (seed += 0x6D2B79F5);
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+// ── 4. Palco ────────────────────────────────────────────────────
+const out = document.getElementById('out'); out.width = W; out.height = H;
+const octx = out.getContext('2d');
+const tmp = canvas(W, H), tctx = tmp.getContext('2d');
+const gl = document.createElement('canvas');
+const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, W / H, 1, 100000);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+const keyLight = new THREE.DirectionalLight(0xffffff, 2.0); keyLight.position.set(-300, 500, 600); scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0xffffff, 2.2); rimLight.position.set(300, 250, -500); scene.add(rimLight);
+const warm = new THREE.DirectionalLight(0xffb27a, 0.35); warm.position.set(400, -200, 300); scene.add(warm); // brilho levíssimo da cor da marca
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const texOf = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso; return t; };
+
+function contactShadow(rx, rz, k = 0.5) {
+  const c = canvas(256, 256), g = c.getContext('2d'), grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grd.addColorStop(0, `rgba(90,25,0,${k})`); grd.addColorStop(1, 'rgba(90,25,0,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(rx * 2, rz * 2),
+    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2;
+  return m;
+}
+const white = () => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x2a0e00, roughness: 0.5 });
+const flat = hex => new THREE.MeshBasicMaterial({ color: hex, toneMapped: false });
+
+function roundedPoly(pts, r) {            // polígono com cantos arredondados
+  const s = new THREE.Shape(), n = pts.length;
+  for (let i = 0; i < n; i++) {
+    const p = pts[i], a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const p1 = [p[0] + (a[0] - p[0]) * r / da, p[1] + (a[1] - p[1]) * r / da];
+    const p2 = [p[0] + (b[0] - p[0]) * r / db, p[1] + (b[1] - p[1]) * r / db];
+    if (i === 0) s.moveTo(...p1); else s.lineTo(...p1);
+    s.quadraticCurveTo(p[0], p[1], ...p2);
+  }
+  s.closePath();
+  return s;
+}
+
+// ── 5. A sacola e os achadinhos ─────────────────────────────────
+// Medidas tiradas do logo: corpo 200 × 180, boca 172, alça de raio 51.
+const BAG_PTS = [[-100, -113], [100, -113], [86, 67], [-86, 67]];
+const bagFront = (() => {                  // frente igual ao logo: borda branca, faixa laranja, painel branco
+  const c = canvas(1024, 1024), g = c.getContext('2d');
+  const map = ([x, y]) => [(x + 100) / 200 * 1024, (1 - (y + 113) / 180) * 1024];
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 1024, 1024);
+  const inner = [[-74, -92], [74, -92], [64, 50], [-64, 50]].map(map);
+  g.beginPath(); inner.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath();
+  g.lineJoin = 'round'; g.lineWidth = 58; g.strokeStyle = BRAND.bg; g.stroke();
+  g.fillStyle = BRAND.bg;
+  for (const x of [-38, 38]) { const [px, py] = map([x, 50]); g.beginPath(); g.arc(px, py + 18, 30, 0, Math.PI * 2); g.fill(); }
+  const t = texOf(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  t.repeat.set(1 / 200, 1 / 180); t.offset.set(0.5, 113 / 180);
+  return t;
+})();
+const bag = new THREE.Group(); scene.add(bag);
+const bagBody = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(roundedPoly(BAG_PTS, 16), { depth: 64, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelSegments: 4, curveSegments: 10 }),
+  [new THREE.MeshBasicMaterial({ map: bagFront, toneMapped: false }), white()]);
+bagBody.geometry.translate(0, 113, -32);    // pivô na base (para o amassado do pouso)
+bagBody.position.y = -113;
+bag.add(bagBody);
+const handle = new THREE.Group(); handle.position.y = 67; bag.add(handle);
+const handleMesh = new THREE.Mesh(new THREE.TorusGeometry(44, 7.5, 18, 48, Math.PI), white());
+handle.add(handleMesh);
+const bagShadow = contactShadow(125, 52); bagShadow.position.y = -112.5; scene.add(bagShadow);
+
+function makeHouse() {
+  const s = new THREE.Shape();
+  [[-20, -26], [-6, -26], [-6, -10], [6, -10], [6, -26], [20, -26], [20, 2], [28, 2], [0, 28], [-28, 2], [-20, 2]]
+    .forEach((p, i) => (i ? s.lineTo(...p) : s.moveTo(...p)));
+  s.closePath();
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 12, bevelEnabled: true, bevelThickness: 2, bevelSize: 2, bevelSegments: 3 }), white());
+  m.position.z = -6; g.add(m);
+  const ch = new THREE.Mesh(new RoundedBoxGeometry(8, 16, 12, 2, 1.5), white()); ch.position.set(15, 19, 0); g.add(ch);
+  return g;
+}
+function makePhone() {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new RoundedBoxGeometry(32, 58, 7, 4, 4), white()));
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(25, 41), flat(0xff7a18)); scr.position.set(0, 3, 3.6); g.add(scr);
+  const btn = new THREE.Mesh(new THREE.CircleGeometry(3, 24), flat(0xe85a00)); btn.position.set(0, -23, 3.6); g.add(btn);
+  return g;
+}
+function makePot() {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.CylinderGeometry(24, 22, 28, 40), white()));
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(27, 27, 4, 40), white()); lid.position.y = 17; lid.rotation.z = 0.12; g.add(lid);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(5, 20, 14), white()); knob.position.set(-2, 23, 0); g.add(knob);
+  for (const sx of [-1, 1]) { const h = new THREE.Mesh(new RoundedBoxGeometry(10, 5, 8, 2, 2), white()); h.position.set(sx * 28, 8, 0); g.add(h); }
+  g.rotation.x = 0.35;
+  return g;
+}
+function makeHeadphones() {
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(new THREE.TorusGeometry(24, 3.5, 14, 40, Math.PI), white()));
+  for (const sx of [-1, 1]) { const cup = new THREE.Mesh(new RoundedBoxGeometry(13, 24, 14, 3, 4), white()); cup.position.set(sx * 24, -4, 0); g.add(cup); }
+  return g;
+}
+// Posições finais: as mesmas dos ícones no logo (casa em cima à esquerda, celular em cima à direita…)
+const ICONS = [
+  { obj: makeHouse(),      end: [-122, 102, 0] },
+  { obj: makePot(),        end: [-123, -124, 0] },
+  { obj: makePhone(),      end: [123, 102, 0] },
+  { obj: makeHeadphones(), end: [123, -123, 0] },
+];
+ICONS.forEach(ic => scene.add(ic.obj));
+
+// ── 5b. Relógio, sol, lua e caixas ──────────────────────────────
+const clock = new THREE.Group(); clock.position.set(...CLOCK); scene.add(clock);
+const face = (() => {
+  const c = canvas(1024, 1024), g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(512, 512, 512, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * Math.PI * 2, big = i % 5 === 0;
+    g.save(); g.translate(512, 512); g.rotate(a);
+    g.fillStyle = big ? BRAND.bg : '#f6c39f';
+    g.beginPath(); g.roundRect(-(big ? 11 : 4), -470, big ? 22 : 8, big ? 62 : 26, 6); g.fill();
+    g.restore();
+  }
+  g.fillStyle = '#3a1400'; g.font = '900 120px "Nunito"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [['12', 0, -310], ['3', 320, 0], ['6', 0, 318], ['9', -320, 0]].forEach(([s, x, y]) => g.fillText(s, 512 + x, 512 + y));
+  return texOf(c);
+})();
+const R = 110;
+const clockBody = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, 22, 72), white());
+clockBody.rotation.x = Math.PI / 2; clockBody.position.z = -11; clock.add(clockBody);
+const dial = new THREE.Mesh(new THREE.CircleGeometry(R - 4, 72), new THREE.MeshBasicMaterial({ map: face, toneMapped: false }));
+dial.position.z = 0.6; clock.add(dial);
+const rim = new THREE.Mesh(new THREE.TorusGeometry(R + 2, 8, 20, 90), white()); rim.position.z = 1; clock.add(rim);
+function hand(len, w) {
+  const g = new THREE.Group(), m = new THREE.Mesh(new RoundedBoxGeometry(w, len, 4, 2, w / 2.2), dark);
+  m.position.y = len / 2 - 8; g.add(m); g.position.z = 4; return g;
+}
+const hourHand = hand(62, 9), minHand = hand(90, 6);
+clock.add(hourHand, minHand);
+const cap = new THREE.Mesh(new THREE.CylinderGeometry(8, 8, 6, 32), flat(0xfb6501)); cap.rotation.x = Math.PI / 2; cap.position.z = 8; clock.add(cap);
+
+function disc(draw, size) {
+  const c = canvas(512, 512); draw(c.getContext('2d'));
+  return new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: texOf(c), transparent: true, toneMapped: false, depthWrite: false }));
+}
+const sun = disc(g => {
+  g.translate(256, 256); g.fillStyle = '#FFD25A';
+  for (let i = 0; i < 12; i++) { g.save(); g.rotate(i / 12 * Math.PI * 2); g.beginPath(); g.roundRect(-14, -250, 28, 70, 14); g.fill(); g.restore(); }
+  g.beginPath(); g.arc(0, 0, 150, 0, Math.PI * 2); g.fill();
+}, 170);
+const moon = disc(g => {
+  g.fillStyle = '#FFF1DE'; g.beginPath(); g.arc(256, 256, 190, 0, Math.PI * 2); g.fill();
+  g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(350, 200, 170, 0, Math.PI * 2); g.fill();
+}, 150);
+scene.add(sun, moon);
+
+function boxTex(n, night) {
+  const c = canvas(512, 512), g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = BRAND.bg; g.fillRect(0, 0, 512, 70);              // fita da marca
+  g.fillStyle = BRAND.bg; g.font = '900 300px "Nunito"'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(String(n), 256, 300);
+  g.fillStyle = night ? '#3a1400' : '#FFC23A';
+  g.beginPath();
+  if (night) { g.arc(430, 140, 34, 0, Math.PI * 2); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(450, 128, 30, 0, Math.PI * 2); g.fill(); }
+  else { g.arc(430, 140, 30, 0, Math.PI * 2); g.fill(); }
+  return texOf(c);
+}
+const topTex = (() => { const c = canvas(256, 256), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.fillStyle = BRAND.bg; g.fillRect(100, 0, 56, 256); return texOf(c); })();
+const boxGeo = new RoundedBoxGeometry(56, 48, 46, 3, 3);
+function makeBoxes(night, times) {
+  return times.map((te, i) => {
+    const side = white(), top = new THREE.MeshStandardMaterial({ map: topTex, roughness: 0.62 });
+    const front = new THREE.MeshStandardMaterial({ map: boxTex(i + 1, night), roughness: 0.62 });
+    const m = new THREE.Mesh(boxGeo, [side, side, top, side, front, side]);
+    const sh = contactShadow(36, 28, 0.45);
+    scene.add(m, sh);
+    return { m, sh, te, x: CLOCK[0] + (i - 2) * 68 };
+  });
+}
+const BOX_Y = -150;
+const amBoxes = makeBoxes(false, BOX_AM), pmBoxes = makeBoxes(true, BOX_PM);
+
+// ── 6. Mundo da marca: cor chapada exata + padrão de sacolas (~4%) + grão ──
+const TILE = 170;
+const BAG_PATH = new Path2D('M14 26 Q14 10 32 10 Q50 10 50 26 M6 26 H58 L62 62 H2 Z');
+const GRAIN = [0, 1, 2, 3].map(i => {
+  const c = canvas(256, 256), g = c.getContext('2d'), img = g.createImageData(256, 256), r = rng(1000 + i);
+  for (let k = 0; k < img.data.length; k += 4) { img.data[k] = img.data[k + 1] = img.data[k + 2] = 128 + (r() - 0.5) * 34; img.data[k + 3] = 255; }
+  g.putImageData(img, 0, 0); return c;
+});
+function drawBackground(ctx) {
+  ctx.fillStyle = BRAND.bg; ctx.fillRect(0, 0, W, H);
+  const ox = (((camera.position.x * -0.12) % TILE) + TILE) % TILE, oy = (((camera.position.y * 0.12) % TILE) + TILE) % TILE;
+  ctx.save(); ctx.globalAlpha = 0.045; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.lineJoin = 'round';
+  for (let y = oy - TILE, r = 0; y < H; y += TILE, r++) for (let x = ox - TILE + (r % 2) * TILE / 2; x < W; x += TILE) {
+    ctx.save(); ctx.translate(x, y); ctx.stroke(BAG_PATH); ctx.restore();
+  }
+  ctx.restore();
+}
+function drawGrain(ctx, f) {
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.5;
+  ctx.fillStyle = ctx.createPattern(GRAIN[f % 4], 'repeat'); ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+// ── 7. Letreiros (no canvas) e o logo ───────────────────────────
+function drawTitles(ctx, t) {
+  for (const s of TITLES) {
+    if (t <= s.t0 || t >= s.t1) continue;
+    const din = s.swap ? 0.22 : 0.35, dout = s.swap ? 0.22 : 0.3;
+    const pin = ease.out(prog(t, s.t0, s.t0 + din)), pout = ease.inOut(prog(t, s.t1 - dout, s.t1));
+    const dy = (1 - pin) * 1.4 * s.size - pout * 1.4 * s.size;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, s.y - 1.05 * s.size, W, 1.4 * s.size); ctx.clip();
+    ctx.font = `${s.weight || 900} ${s.size}px ${BRAND.font}`;
+    const total = s.parts.reduce((a, [txt]) => a + ctx.measureText(txt).width, 0);
+    let x = (W - total) / 2;
+    for (const [txt, col] of s.parts) { ctx.fillStyle = col; ctx.fillText(txt, x, s.y + dy); x += ctx.measureText(txt).width; }
+    ctx.restore();
+  }
+}
+const LOGO = new Image(); LOGO.src = LOGO_SRC; await LOGO.decode();
+const LOGO_BOX = { x: 0, y: 300, s: 1080 };   // o logo quadrado ocupa a largura toda, de y = 300 a 1380
+function drawLogo(ctx, t) {
+  const a = ease.inOut(prog(t, LOGO_IN[0], LOGO_IN[1]));
+  if (a <= 0) return;
+  const sc = lerp(0.97, 1, ease.mola(prog(t, LOGO_IN[0], LOGO_IN[1] + 0.25)));
+  const s = LOGO_BOX.s * sc, x = (W - s) / 2, y = LOGO_BOX.y + (LOGO_BOX.s - s) / 2;
+  ctx.save(); ctx.globalAlpha = a; ctx.drawImage(LOGO, x, y, s, s); ctx.restore();
+}
+
+// ── 8. seek(t) ──────────────────────────────────────────────────
+const v3 = a => new THREE.Vector3(...a);
+const bez = (a, b, c, p) => a.map((_, i) => (1 - p) * (1 - p) * a[i] + 2 * (1 - p) * p * b[i] + p * p * c[i]);
+function seek(t) {
+  const s = SHOTS.find(k => t >= k.t0 && t < k.t1) || SHOTS[SHOTS.length - 1];
+  const p = ease[s.ease](prog(t, s.t0, s.t1));
+  camera.position.lerpVectors(v3(s.a.pos), v3(s.b.pos), p);
+  camera.fov = lerp(s.a.fov, s.b.fov, p); camera.updateProjectionMatrix();
+  camera.lookAt(v3(s.a.at).lerp(v3(s.b.at), p));
+
+  // Sacola: cai, pousa com amassado e a alça balança; dá um pulinho a cada achadinho que sai
+  const pf = prog(t, 0.4, 1.0), land = t - 1.0;
+  let y = lerp(420, 0, pf * pf), sq = 0, sw = 0;
+  if (land > 0) { sq = 0.13 * Math.exp(-7 * land) * Math.cos(2 * Math.PI * 2.2 * land); sw = 0.45 * Math.exp(-3.5 * land) * Math.sin(2 * Math.PI * 1.5 * land); }
+  for (const te of ICON_T) { const k = t - te; if (k > 0) { sq += 0.05 * Math.exp(-9 * k) * Math.cos(2 * Math.PI * 3 * k); y += 6 * Math.exp(-8 * k) * Math.sin(Math.PI * clamp(k / 0.25)); } }
+  bag.position.y = y;
+  bagBody.scale.set(1 + sq * 0.5, 1 - sq, 1 + sq * 0.5);
+  handle.position.y = -113 + 180 * (1 - sq);           // a alça acompanha o topo amassado
+  handle.rotation.x = sw;
+  bag.userData.a = 1;
+  const near = clamp(1 - y / 420);
+  bagShadow.material.opacity = 0.25 + 0.75 * near * near; bagShadow.scale.setScalar(lerp(1.6, 1, near));
+
+  // Achadinhos: saem de dentro da sacola numa curva e flutuam
+  ICONS.forEach((ic, i) => {
+    const q = ease.inOut(prog(t, ICON_T[i], ICON_T[i] + 1.05));
+    const [ex, ey, ez] = ic.end;
+    const pos = bez([0, -30, 0], [ex * 0.45, 130, 0], [ex, ey, ez], q);
+    const bob = 4 * Math.sin(2 * Math.PI * 0.55 * t + i * 1.7) * q;
+    ic.obj.position.set(pos[0], pos[1] + bob, pos[2]);
+    ic.obj.scale.setScalar(lerp(0.45, 1, q));
+    ic.obj.rotation.y = 0.35 * Math.sin(2 * Math.PI * 0.3 * t + i) * q + (1 - q) * 1.2;
+    ic.obj.visible = t >= ICON_T[i] - 0.05;
+    ic.obj.userData.a = q > 0 ? 1 : 0;
+  });
+
+  // Relógio: 9h, depois os ponteiros disparam até 19h
+  const hrs = lerp(9, 19, ease.inOut(prog(t, SPIN[0], SPIN[1])));
+  hourHand.rotation.z = -(hrs % 12) / 12 * Math.PI * 2;
+  minHand.rotation.z = -(hrs % 1) * Math.PI * 2;
+  const ding = t - SPIN[1];
+  clock.rotation.z = ding > 0 ? 0.05 * Math.exp(-6 * ding) * Math.sin(2 * Math.PI * 3 * ding) : 0;
+  clock.scale.setScalar(1 + (ding > 0 ? 0.03 * Math.exp(-8 * ding) : 0));
+
+  // Sol nasce atrás do relógio e se põe; a lua sobe
+  const sunUp = ease.out(prog(t, 6.0, 6.9)) - ease.inOut(prog(t, 9.0, 9.8));
+  sun.position.set(CLOCK[0] - 95 * sunUp, CLOCK[1] + 125 * sunUp, -40);   // nasce de trás do relógio
+  sun.rotation.z = -t * 0.25;
+  const moonUp = ease.out(prog(t, 9.7, 10.5));
+  moon.position.set(CLOCK[0] + 95 * moonUp, CLOCK[1] + 125 * moonUp, -40);
+  moon.rotation.z = -0.3 + 0.08 * Math.sin(t * 1.5);
+
+  // Caixas: pousam com mola, uma por batida, e saem encolhendo
+  const place = (list, exitT) => list.forEach((b, i) => {
+    const pin = prog(t, b.te - 0.05, b.te + 0.35);
+    const pout = ease.inOut(prog(t, exitT + i * 0.06, exitT + i * 0.06 + 0.35));
+    const sc = ease.mola(pin) * (1 - pout);
+    b.m.position.set(b.x, BOX_Y + 24 * sc + 40 * (1 - ease.out(pin)), 0);
+    b.m.scale.setScalar(Math.max(sc, 1e-3));
+    b.m.rotation.y = -0.18 + (i - 2) * 0.06;
+    b.m.visible = pin > 0 && pout < 1;
+    b.m.userData.a = pin > 0 && pout < 1 ? 1 : 0;
+    b.sh.position.set(b.x, BOX_Y + 0.5, 0); b.sh.scale.setScalar(Math.max(sc, 1e-3)); b.sh.visible = b.m.visible;
+  });
+  place(amBoxes, 8.6); place(pmBoxes, 12.6);
+}
+
+// ── 9. Quadro completo e desfoque de movimento ──────────────────
+function compose(t, ctx) {
+  seek(t);
+  renderer.render(scene, camera);
+  drawBackground(ctx);
+  ctx.drawImage(gl, 0, 0);
+  drawLogo(ctx, t);
+  drawTitles(ctx, t);
+  drawGrain(ctx, Math.floor(t * FPS + 1e-6));
+}
+const inWhip = t => WHIPS.some(([a, b]) => t >= a && t <= b);
+const subFor = t => Math.max(1, Math.round((inWhip(t) ? 16 : 8) * SUB));
+function drawFrame(f, sub = 1) {
+  if (sub === 1) return compose(f / FPS, octx);
+  for (let s = 0; s < sub; s++) {
+    compose((f + (0.5 * s) / sub) / FPS, tctx);
+    octx.globalAlpha = 1 / (s + 1); octx.drawImage(tmp, 0, 0);
+  }
+  octx.globalAlpha = 1;
+}
+
+// ── 10. Prévia ──────────────────────────────────────────────────
+const scrub = document.getElementById('scrub'), clockUI = document.getElementById('clock'), playBtn = document.getElementById('play');
+scrub.max = DUR; scrub.step = 1 / FPS;
+let cur = 0, playing = false, wall0 = 0, from = 0;
+function show(t) {
+  cur = clamp(t, 0, DUR - 1 / FPS);
+  drawFrame(Math.round(cur * FPS));
+  scrub.value = cur; clockUI.textContent = cur.toFixed(2).replace('.', ',') + ' s';
+}
+function loop(now) { if (!playing) return; show((from + (now - wall0) / 1000) % DUR); requestAnimationFrame(loop); }
+function toggle() { playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶'; if (playing) { wall0 = performance.now(); from = cur; requestAnimationFrame(loop); } }
+playBtn.onclick = toggle;
+scrub.oninput = () => { playing = false; playBtn.textContent = '▶'; show(+scrub.value); };
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); toggle(); }
+  if (e.code === 'ArrowRight') show(cur + 1 / FPS);
+  if (e.code === 'ArrowLeft') show(cur - 1 / FPS);
+});
+
+// ── 11. Exportar MP4 ────────────────────────────────────────────
+document.getElementById('exp').onclick = async e => {
+  const btn = e.currentTarget; playing = false; btn.disabled = true;
+  try {
+    const M = await import('mediabunny');
+    const q = M.Quality ? { quality: new M.Quality('high') } : { bitrate: M.QUALITY_HIGH };
+    const output = new M.Output({ format: new M.Mp4OutputFormat(), target: new M.BufferTarget() });
+    const src = new M.CanvasSource(out, { codec: 'avc', ...q });
+    output.addVideoTrack(src);
+    await output.start();
+    for (let f = 0; f < N; f++) {
+      drawFrame(f, subFor(f / FPS));
+      await src.add(f / FPS, 1 / FPS);
+      if (f % 5 === 0) { btn.textContent = `Exportando ${Math.round((100 * f) / N)}%`; await new Promise(r => setTimeout(r)); }
+    }
+    await output.finalize();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([output.target.buffer], { type: 'video/mp4' }));
+    a.download = 'achadinhos-apresentacao.mp4'; a.click();
+    btn.textContent = 'Exportar MP4';
+  } catch (err) { console.error(err); btn.textContent = 'Erro no export (veja o console)'; }
+  btn.disabled = false; show(cur);
+};
+
+// ── 12. Som e auditoria ─────────────────────────────────────────
+const cueSheet = () => EVENTS.map(ev => `${ev.t.toFixed(2).replace('.', ',')} s · ${ev.what} → ${ev.sfx}`).join('\n');
+function audit(track = [['sacola', bag], ...ICONS.map((ic, i) => [`achadinho ${i + 1}`, ic.obj]), ...amBoxes.map((b, i) => [`caixa manhã ${i + 1}`, b.m]), ...pmBoxes.map((b, i) => [`caixa noite ${i + 1}`, b.m])]) {
+  const warn = [], prev = new Map(), v = new THREE.Vector3();
+  for (let f = 0; f < N; f++) {
+    seek(f / FPS); camera.updateMatrixWorld();
+    for (const [name, o] of track) {
+      o.updateMatrixWorld(true);
+      o.getWorldPosition(v).project(camera);
+      const now = { x: (v.x * W) / 2, y: (v.y * H) / 2, a: (o.visible ? 1 : 0) * (o.userData.a ?? 1), s: o.scale.x };
+      const was = prev.get(name);
+      if (was && was.a && now.a && !inWhip(f / FPS)) {
+        const tag = `${(f / FPS).toFixed(2)} s · ${name}`, d = Math.hypot(now.x - was.x, now.y - was.y);
+        if (d > W / 20) warn.push(`${tag}: andou ${Math.round(d)} px num quadro (limite ${W / 20})`);
+        if (Math.abs(now.s - was.s) > 0.5 * Math.max(was.s, 1e-3) && was.s > 0.05) warn.push(`${tag}: mudou de tamanho num quadro só`);
+      }
+      prev.set(name, now);
+    }
+  }
+  for (const s of TITLES) {
+    if (s.swap) continue;
+    const hold = s.t1 - 0.3 - (s.t0 + 0.35);
+    if (hold < 1.5) warn.push(`Letreiro "${s.parts.map(p => p[0]).join('')}": parado só ${hold.toFixed(2)} s (mínimo 1,5 s)`);
+  }
+  if (SHOTS[0].t0 > 0 || SHOTS[SHOTS.length - 1].t1 < DUR) warn.push('Os planos não cobrem o filme inteiro');
+  for (let i = 1; i < SHOTS.length; i++) if (Math.abs(SHOTS[i].t0 - SHOTS[i - 1].t1) > 1e-6) warn.push(`Buraco entre os planos ${i} e ${i + 1}`);
+  console.log(warn.length ? warn.join('\n') : 'Auditoria limpa ✓');
+  show(cur);
+  return warn;
+}
+
+// ── 13. Ganchos ─────────────────────────────────────────────────
+Object.assign(window, { seek, show, audit, cueSheet, N, FPS, renderPNG: f => (drawFrame(f, subFor(f / FPS)), out.toDataURL('image/png')) });
+show(parseFloat(Q.get('t')) || 0);
+window.READY = true;
+</script>
+</body>
+</html>
