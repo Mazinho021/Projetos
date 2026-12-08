@@ -22,11 +22,15 @@ O João Pedro está editando no computador, no mundo real. Um pedaço da marca s
 | 4–9 s | **Aranhaverso.** Ele pula entre os prédios de uma cidade brasileira em quadrinhos, com retícula, linhas de velocidade e quadros que se partem. A fala 2 entra em narração. | Ele mergulha num quadrado azul arredondado, igual ao ícone. |
 | 9–15 s | **Mundo da marca.** Ele cai num espaço azul e creme, com formas limpas, levanta, faz o “hang loose” e diz a fala 3. O traço verde pousa e o quadro fica todo azul. | O azul enche a tela, e a logo de verdade entra por cima na edição. |
 
-## Falas (sugestão, para você trocar)
+## Falas (gravadas pelo João, sem as repetições)
 
-1. Real, olhando para a câmera: “Toda ideia começa no mundo real.”
-2. Narração, no Aranhaverso: “Mas ninguém lembra do que é comum.”
-3. No mundo da marca: “Eu levo a sua marca pra outro mundo.”
+| Tempo | Mundo | Fala |
+|---|---|---|
+| 0,6 s | Real, olhando para a câmera | “Toda ideia começa no mundo real.” |
+| 5,0 s | Aranhaverso, em narração (boca parada) | “Mas ninguém gosta do que é comum.” |
+| 10,3 s | Mundo da marca, falando | “E eu levo a sua marca pra outro mundo. Quer apostar?” |
+
+Os arquivos ficam em `audio/`, fora do git: `voz-teste-5s.wav` (só a primeira frase) e `voz-video-15s.wav` (as três frases, nos tempos da tabela).
 
 ## Regras do guia aplicadas aqui
 
