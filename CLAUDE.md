@@ -177,6 +177,12 @@ Na Parte 6, 22% do público ainda assistia quando as opções começaram, e só 
 - **Conferir cada gravação com o faster-whisper `medium` sem dar o texto como dica.** O TTS troca palavras: na Parte 3, “depois eu mudei de lado” saiu como “mandei de lado”. Se uma palavra sair errada, cortar a frase ou gerar a fala de novo.
 - **Conferir também a faixa montada,** com o vídeo pronto: na Parte 5, o alinhamento pôs o “Cheguei.” do Renato numa respiração, e a montagem cortava a palavra. A conferência do vídeo pegou o erro antes da entrega.
 
+## Gerações pagas (Kairogen e qualquer outra ferramenta) — erro que o criador apontou em 08/12/2026
+
+- **Nunca gerar imagem, vídeo ou voz sem o criador escrever “pode gerar” para aquele pedido específico.** Um ajuste de ideia, um “faz assim” ou uma resposta a outra pergunta não é autorização.
+- Antes de cada geração, mostrar o que vai ser feito e o custo exato (`estimate_cost`) e esperar a resposta.
+- Em 08/12/2026, o Claude tratou uma ideia nova do criador (“faz como se fosse o portal me puxando”) como autorização e gerou um vídeo de 150 créditos no Seedance 2.5 Flash. O Kairogen não cancela uma geração começada, e os créditos foram perdidos.
+
 ## Codex
 
 - Pedidos em `.md` com os parâmetros em `.json`. Mostrar o custo antes de executar.
