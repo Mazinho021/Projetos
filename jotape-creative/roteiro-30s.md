@@ -1,46 +1,202 @@
-# jotápe.creative — roteiro de 30 s (proposta, nada gerado)
+# “OUTRO MUNDO”
+### Curta de 30 segundos para a jotápe.creative
 
-**A história em uma linha:** um post sem graça, que ninguém curtiu, entra no portal com o João, atravessa os mundos e volta transformado, com a marca jotápe.creative assinando.
+**Formato:** vertical 9:16, para Reels e TikTok · **Duração:** 30 s · **Versão:** 1, para aprovação. Nada foi gerado.
 
-**O que o público entende:** a jotápe.creative pega o que é comum e transforma em algo que chama atenção.
+---
 
-## Cenas
+## A IDEIA
 
-| Tempo | Cena | Fala (voz do João) | Onde a marca aparece |
-|---|---|---|---|
-| 0–3 s | **Gancho.** Close de um celular na mão do João (3D): um post cinza e sem graça, com “3 curtidas”. O dedo rola, e nada acontece. | “Postou, e ninguém viu?” *(gravar)* | — |
-| 3–7 s | O João olha para a câmera, de sobrancelha levantada, com o celular na mão. | “Mas ninguém gosta do que é comum.” *(já gravada)* | Na capinha do celular, o ícone azul. |
-| 7–10 s | No quarto, ele joga o post do celular para o monitor. O post aparece na tela grande. | “Toda ideia começa no mundo real…” *(já gravada)* | Adesivo do ícone no monitor. |
-| 10–14 s | **Virada.** O monitor se rasga num portal de quadrinhos. **Uma mão desenhada sai do portal, agarra o pulso dele e o puxa para dentro.** | “…mas cresce em outro.” *(gravar)* | — |
-| 14–20 s | **Aranhaverso.** Ele se balança numa teia verde-limão pela cidade em quadrinhos, levando o post como um cartão brilhante. A cada balanço, o post ganha cor, movimento e efeitos. | (só efeitos sonoros) | A teia na cor verde da marca. |
-| 20–25 s | Ele mergulha no portal azul no formato do ícone e cai de pé no mundo da marca, em 3D. Atrás dele, o quadrado azul gigante do ícone. | “E eu levo a sua marca pra outro mundo.” *(já gravada)* | **O ícone gigante atrás dele, com a logo de verdade aplicada na edição.** |
-| 25–27 s | Ele mostra o celular para a câmera: o post agora é colorido e vivo, com os corações subindo. | “Quer apostar?” *(já gravada)* | Post com “12 mil curtidas”. |
-| 27–30 s | **Cartão final, feito na edição:** a logo jotápe.creative grande, com “Chama no direct” e o @. | — | **Logo inteira, 3 s.** |
+Meia-noite. Um cliente manda mensagem: o post que ele fez não teve curtida nenhuma. O João, criador da jotápe.creative, não se assusta. Ele sabe para onde levar aquele post. Um portal se abre no monitor, uma mão desenhada estende-se para ele, e ele aperta essa mão como quem fecha negócio. O post atravessa o multiverso dos quadrinhos, passa pelo mundo da marca e volta para o celular do cliente transformado.
 
-## Como cada parte é feita
+**O que o público leva:** a jotápe.creative pega o que é comum e transforma em algo que ninguém consegue ignorar.
 
-- **Duas partes geradas no Seedance**, cada uma com uns 13 s: de 0 a 13 s, o celular, o quarto e o portal; de 13 a 26 s, o Aranhaverso e o mundo da marca. Separadas, dá para refazer só a que sair ruim.
-- **Feito na edição, sem gastar créditos:**
-  - as telas do celular e do monitor (o post sem graça e o post transformado, com as curtidas), porque a IA erra os textos e os números;
-  - a logo de verdade sobre o ícone gigante e sobre o adesivo do monitor;
-  - o cartão final de 3 s;
-  - o corte do quadro preto e o desfoque de qualquer personagem de outra marca que aparecer no fundo.
-- **Estilo dos mundos:** o quarto e o mundo da marca em 3D, como na prancha da marca; o Aranhaverso em quadrinhos, como na prancha que o João mandou, com traço preto, retícula e cores deslocadas.
+**O tom:** confiante e divertido. O João nunca tem medo, porque ele é quem conduz a viagem.
 
-## Falas para gravar
+---
 
-Faltam só duas, de 1 a 2 s cada, num lugar quieto:
+## PERSONAGENS
 
-1. “Postou, e ninguém viu?”
-2. “…mas cresce em outro.”
+- **JOÃO (jotápe):** uns 20 anos, cachos com o degradê, bigode fino, camiseta marrom, calça cargo cáqui, tênis creme e corrente de prata. Em 3D no quarto e no mundo da marca, e em traço de quadrinho no multiverso. Calmo, meio debochado e seguro do que faz.
+- **O CLIENTE:** nunca aparece. Só existe nas mensagens do celular, como “Beto · Hamburgueria”.
+- **A MÃO DO PORTAL:** uma mão desenhada a nanquim, com retícula e contorno grosso, vinda do multiverso.
 
-As outras quatro já estão gravadas.
+---
 
-## Custo (orçamento do Kairogen, 9:16, 720p, com as pranchas e a voz)
+## ROTEIRO
 
-| Modelo | Cada parte de 13 s | As duas partes |
+### CENA 1 — INT. QUARTO DO JOÃO — NOITE
+**0:00 – 0:05**
+
+*Tela preta. Silêncio.*
+
+**SOM:** um **“plim”** de notificação corta o silêncio.
+
+A luz de um celular acende no escuro e ilumina o rosto do JOÃO de baixo para cima. Ele está deitado na cadeira gamer, de pernas cruzadas sobre a mesa. São 23:47 no canto da tela.
+
+**CÂMERA:** close no celular, por cima do ombro dele.
+
+**NA TELA DO CELULAR** *(feita na edição)*: mensagem de **Beto · Hamburgueria**: *“mano, postei a promoção hoje… 3 curtidas 😩”*. Logo abaixo, o print do post: a foto de um hambúrguer, apagada e cinzenta, com “PROMOÇÃO” escrito em fonte padrão.
+
+O João dá zoom no print com dois dedos, arqueia uma sobrancelha e olha para a câmera.
+
+> **JOÃO**
+> *(seco, meio rindo)*
+> Postou, e ninguém viu?
+
+**SOM:** ventilador ligado ao fundo, grilos lá fora e o zumbido baixo do computador.
+
+---
+
+### CENA 2 — INT. QUARTO DO JOÃO — CONTÍNUO
+**0:05 – 0:10**
+
+Ele tira os pés da mesa, gira a cadeira e encara o monitor grande. Com um gesto de arrastar no celular, o post “voa” para a tela do computador e aparece enorme no monitor, ainda mais sem graça.
+
+**CÂMERA:** plano médio de lado. O João fica em primeiro plano, com o monitor brilhando atrás.
+
+> **JOÃO**
+> *(balançando a cabeça, como quem já viu isso mil vezes)*
+> Mas ninguém gosta do que é comum.
+
+Ele estala os dedos das duas mãos e puxa o teclado para perto.
+
+**SOM:** **“vuush”** curto do post indo para o monitor, rangido da cadeira girando e **“crec-crec”** dos dedos estalando.
+
+**NA EDIÇÃO:** o adesivo do ícone da jotápe.creative no canto do monitor.
+
+---
+
+### CENA 3 — INT. QUARTO DO JOÃO — CONTÍNUO
+**0:10 – 0:13**
+
+Close no rosto dele, iluminado pela tela azul. Um meio sorriso.
+
+> **JOÃO**
+> *(baixinho, quase um segredo)*
+> Toda ideia começa no mundo real…
+
+Ele aperta o ENTER com força.
+
+**SOM:** **“TEC”** seco do Enter. Em seguida, **silêncio total por meio segundo**: o ventilador e os grilos param, como se o mundo prendesse a respiração.
+
+---
+
+### CENA 4 — INT. QUARTO DO JOÃO — O PORTAL
+**0:13 – 0:17**
+
+A tela do monitor **estufa como papel molhado** e se rasga de dentro para fora. Pontos de retícula e pedaços de páginas de quadrinho voam pelo quarto como confete. A luz muda de azul para magenta e ciano.
+
+De dentro do rasgo sai **uma mão desenhada a nanquim**, de contorno grosso e com sombra em retícula. Ela para na frente do João, aberta, como quem oferece um aperto de mão.
+
+O João não se assusta. Ele olha para a mão, depois para a câmera e aperta a mão do portal como quem fecha um negócio.
+
+> **JOÃO**
+> *(confiante, com um sorrisinho)*
+> …mas cresce em outro.
+
+**PUXÃO.** A mão o arranca da cadeira, e ele some dentro do monitor. A cadeira fica girando sozinha no quarto vazio.
+
+**CÂMERA:** começa de frente para ele, com o monitor atrás; no puxão, a câmera é sugada junto, para dentro da tela.
+
+**SOM:** **papel rasgando** em estéreo, chiado de estática de TV, um **“FWOOSH”** grave no puxão e a cadeira girando, **“nhec-nhec-nhec”**, cada vez mais longe.
+
+---
+
+### CENA 5 — EXT. CIDADE EM QUADRINHOS (O MULTIVERSO) — NOITE
+**0:17 – 0:22**
+
+O mundo muda de traço: agora é **quadrinho animado**, com contorno preto, retícula, cores um pouco deslocadas e o movimento “de dois em dois quadros”.
+
+O João cai de cabeça entre prédios desenhados, atravessando os quadrinhos de uma página que se quebram como vidro. Em pleno ar, ele aponta o pulso e dispara uma **teia verde-limão**, que gruda num prédio, e ele faz um balanço enorme.
+
+Debaixo do braço, ele leva **o post do hambúrguer, como um cartão**. A cada balanço o post muda:
+1. **primeiro balanço:** o cinza vira cor, e o hambúrguer fica suculento;
+2. **segundo balanço:** sai fumacinha do hambúrguer, e o fundo ganha movimento;
+3. **terceiro balanço:** o cartão brilha em verde-limão, pronto.
+
+**CÂMERA:** começa de baixo para cima, com ele caindo na nossa direção, e depois acompanha o balanço de lado, em velocidade.
+
+**SOM:** vento forte, **“THWIP!”** da teia, um **“TCHUM”** a cada transformação do cartão e o batidão da trilha entrando com tudo.
+
+**NA EDIÇÃO:** as onomatopeias “THWIP!” e “TCHUM!” em letras de quadrinho, porque a IA erra as letras.
+
+---
+
+### CENA 6 — EXT. CIDADE EM QUADRINHOS — O PORTAL AZUL
+**0:22 – 0:24**
+
+À frente dele, no meio do céu, abre-se **um portal azul elétrico em forma de quadrado arredondado**, igual ao ícone da marca, com borda de luz.
+
+O João **arremessa o cartão do post** para dentro do portal e mergulha atrás dele, de braços abertos.
+
+**CÂMERA:** de trás dele, vendo o portal crescer até encher a tela de azul.
+
+**SOM:** a trilha **corta de repente**. Só fica um **“vrummm”** grave e profundo, como de dentro d’água.
+
+---
+
+### CENA 7 — INT. MUNDO JOTÁPE — SEM TEMPO
+**0:24 – 0:27**
+
+O traço muda de novo: **3D liso, de boneco colecionável**, num espaço infinito em azul royal e creme, com quadrados arredondados flutuando e traços verde-limão girando devagar no ar.
+
+O João cai agachado, levanta-se devagar e espana a camiseta. Atrás dele, **o ícone gigante da jotápe.creative**. O cartão do post pousa na mão dele, perfeito.
+
+> **JOÃO**
+> *(olhando para a câmera, tranquilo)*
+> E eu levo a sua marca pra outro mundo.
+
+**SOM:** **“TUM”** abafado da aterrissagem, um rangido de vinil quando ele se levanta e um brilho cristalino, **“tlin”**, quando o cartão pousa.
+
+**NA EDIÇÃO:** a logo de verdade aplicada sobre o ícone gigante.
+
+---
+
+### CENA 8 — INT. QUARTO DO JOÃO — NOITE (DE VOLTA)
+**0:27 – 0:29**
+
+Corte seco para o quarto. A cadeira para de girar, e o João está sentado nela de novo, como se nunca tivesse saído. Um pedacinho de retícula ainda cai devagar no ombro dele.
+
+**SOM:** **“plim, plim, plim, plim”**: notificações sem parar.
+
+Ele vira o celular para a câmera. **NA TELA** *(feita na edição)*: o post do Beto agora é colorido e vivo, com o contador explodindo em **“12,4 mil curtidas”** e corações subindo. Embaixo, a mensagem: *“JOÃO??? 😱🔥🔥”*.
+
+> **JOÃO**
+> *(dá um sorriso de canto e faz um hang loose)*
+> Quer apostar?
+
+---
+
+### CENA 9 — CARTÃO FINAL
+**0:29 – 0:30** *(feito inteiro na edição)*
+
+Fundo azul royal. A **logo jotápe.creative** entra com um pulo, e o acento verde cai por último, como um carimbo. Embaixo: **“Chama no direct”** e o @ da marca.
+
+**SOM:** **“plim”** final, o mesmo da notificação do começo, fechando o ciclo.
+
+---
+
+## TRILHA E SOM
+
+- **Música:** entra só no multiverso (cena 5), com um batidão de trap e funk com cara de herói. Ela corta seco no portal azul. Fica de fora da geração da IA e entra na edição, de uma biblioteca livre de direitos.
+- **O “plim” é a assinatura sonora:** ele abre o filme, volta na avalanche de curtidas e fecha na logo.
+- **Os silêncios são de propósito:** meio segundo depois do Enter e o “vrummm” do portal azul. Eles fazem a ação seguinte parecer maior.
+- **As vozes** ficam sempre acima dos efeitos.
+
+## FALAS
+
+| Cena | Fala | Situação |
 |---|---|---|
-| Seedance 2.5 Flash | 130 | **260** |
-| Seedance 2.5 normal | 198 | **396** |
+| 1 | “Postou, e ninguém viu?” | gravar |
+| 2 | “Mas ninguém gosta do que é comum.” | já gravada |
+| 3 | “Toda ideia começa no mundo real…” | já gravada |
+| 4 | “…mas cresce em outro.” | gravar |
+| 7 | “E eu levo a sua marca pra outro mundo.” | já gravada |
+| 8 | “Quer apostar?” | já gravada |
 
-Saldo em 08/12/2026: 9 créditos. Nada é gerado sem o João escrever “pode gerar”.
+## PRODUÇÃO
+
+- **Gerado no Seedance, em duas partes de uns 13 s:** cenas 1 a 4 (o quarto e o portal) e cenas 5 a 8 (o multiverso, o mundo da marca e a volta).
+- **Feito na edição, sem crédito:** as telas do celular e do monitor, as mensagens do cliente, o contador de curtidas, as onomatopeias, a logo sobre o ícone e o adesivo do monitor, o cartão final, a trilha e o “plim”.
+- **Custo da geração:** 260 créditos no Flash ou 396 no Seedance normal, em 720p. Só gera quando o João escrever “pode gerar”.
