@@ -116,6 +116,7 @@ No music. No subtitles.
 
 [7. CONTINUITY CHECKLIST]
 - Same face, curly hair, mustache, earrings and chain in every shot and in both styles.
+- In close-ups his face follows the reference sheets exactly (slim face, defined jaw, thin mustache); never a generic round cartoon face.
 - From 1.2 s to 7.0 s the open mustard-yellow shirt is ALWAYS visible over the orange top, in every pose.
 - From 7.0 s to the end he wears the brown t-shirt again.
 - The multiverse is ALWAYS 2D comic style, never 3D.
