@@ -17,7 +17,15 @@ Meia-noite. Um cliente manda mensagem: o post que ele fez não teve curtida nenh
 
 ## PERSONAGENS
 
-- **JOÃO (jotápe):** uns 20 anos, cachos com o degradê, bigode fino, camiseta marrom, calça cargo cáqui, tênis creme e corrente de prata. Em 3D no quarto e no mundo da marca, e em traço de quadrinho no multiverso. Calmo, meio debochado e seguro do que faz.
+- **JOÃO (jotápe):** uns 20 anos, cachos com o degradê, bigode fino, brincos pequenos de argola e corrente de prata. Calmo, meio debochado e seguro do que faz. O visual muda conforme o mundo:
+
+  | Mundo | Traço | Roupa | Prancha |
+  |---|---|---|---|
+  | Quarto (cenas 1 a 4 e 8) | 3D de boneco colecionável | camiseta marrom, calça cargo cáqui, tênis creme | `pranchas/prancha-marca-3d.png` |
+  | Multiverso (cenas 5 e 6) | quadrinho animado | camisa amarelo-mostarda aberta, blusa laranja por baixo, gola verde-água, calça cargo vermelho-tijolo com cinto branco, tênis azul e branco | `pranchas/prancha-aranhaverso-roupa-nova.png` |
+  | Mundo da marca (cena 7) | 3D de boneco colecionável | camiseta marrom, como no quarto | `pranchas/prancha-marca-3d.png` |
+
+  **A regra da história:** o multiverso te veste do jeito dele; quando você sai, volta a ser você.
 - **O CLIENTE:** nunca aparece. Só existe nas mensagens do celular, como “Beto · Hamburgueria”.
 - **A MÃO DO PORTAL:** uma mão desenhada a nanquim, com retícula e contorno grosso, vinda do multiverso.
 
@@ -108,7 +116,11 @@ O João não se assusta. Ele olha para a mão, depois para a câmera e aperta a 
 
 O mundo muda de traço: agora é **quadrinho animado**, com contorno preto, retícula, cores um pouco deslocadas e o movimento “de dois em dois quadros”.
 
-O João cai de cabeça entre prédios desenhados, atravessando os quadrinhos de uma página que se quebram como vidro. Em pleno ar, ele aponta o pulso e dispara uma **teia verde-limão**, que gruda num prédio, e ele faz um balanço enorme.
+O João cai de cabeça entre prédios desenhados, ainda de camiseta marrom, atravessando os quadrinhos de uma página que se quebram como vidro.
+
+**A TRANSFORMAÇÃO:** a cada quadrinho que ele atravessa, uma peça da roupa muda, como se a página o redesenhasse: a camiseta marrom vira a camisa amarelo-mostarda aberta sobre a blusa laranja, a calça cáqui vira a cargo vermelho-tijolo, e o tênis creme vira o azul e branco. Tudo acontece em menos de um segundo, numa sequência de três quadrinhos.
+
+Já de roupa nova, ainda em pleno ar, ele aponta o pulso e dispara uma **teia verde-limão**, que gruda num prédio, e ele faz um balanço enorme.
 
 Debaixo do braço, ele leva **o post do hambúrguer, como um cartão**. A cada balanço o post muda:
 1. **primeiro balanço:** o cinza vira cor, e o hambúrguer fica suculento;
@@ -117,7 +129,7 @@ Debaixo do braço, ele leva **o post do hambúrguer, como um cartão**. A cada b
 
 **CÂMERA:** começa de baixo para cima, com ele caindo na nossa direção, e depois acompanha o balanço de lado, em velocidade.
 
-**SOM:** vento forte, **“THWIP!”** da teia, um **“TCHUM”** a cada transformação do cartão e o batidão da trilha entrando com tudo.
+**SOM:** vento forte, três **“CLAC-CLAC-CLAC”** de página virando na transformação da roupa, **“THWIP!”** da teia, um **“TCHUM”** a cada transformação do cartão e o batidão da trilha entrando com tudo.
 
 **NA EDIÇÃO:** as onomatopeias “THWIP!” e “TCHUM!” em letras de quadrinho, porque a IA erra as letras.
 
@@ -139,7 +151,7 @@ O João **arremessa o cartão do post** para dentro do portal e mergulha atrás 
 ### CENA 7 — INT. MUNDO JOTÁPE — SEM TEMPO
 **0:24 – 0:27**
 
-O traço muda de novo: **3D liso, de boneco colecionável**, num espaço infinito em azul royal e creme, com quadrados arredondados flutuando e traços verde-limão girando devagar no ar.
+O traço muda de novo, e a roupa volta a ser a camiseta marrom: **3D liso, de boneco colecionável**, num espaço infinito em azul royal e creme, com quadrados arredondados flutuando e traços verde-limão girando devagar no ar.
 
 O João cai agachado, levanta-se devagar e espana a camiseta. Atrás dele, **o ícone gigante da jotápe.creative**. O cartão do post pousa na mão dele, perfeito.
 
@@ -198,5 +210,6 @@ Fundo azul royal. A **logo jotápe.creative** entra com um pulo, e o acento verd
 ## PRODUÇÃO
 
 - **Gerado no Seedance, em duas partes de uns 13 s:** cenas 1 a 4 (o quarto e o portal) e cenas 5 a 8 (o multiverso, o mundo da marca e a volta).
+- **Cuidado com a prancha da roupa nova:** nela, a camisa amarela aberta falta em algumas vistas e em quase todas as poses de movimento. No pedido do vídeo, escrever que ele está **sempre** com a camisa amarela aberta por cima da blusa laranja no multiverso.
 - **Feito na edição, sem crédito:** as telas do celular e do monitor, as mensagens do cliente, o contador de curtidas, as onomatopeias, a logo sobre o ícone e o adesivo do monitor, o cartão final, a trilha e o “plim”.
 - **Custo da geração:** 260 créditos no Flash ou 396 no Seedance normal, em 720p. Só gera quando o João escrever “pode gerar”.
