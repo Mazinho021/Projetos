@@ -22,7 +22,7 @@ Meia-noite. Um cliente manda mensagem: o post que ele fez não teve curtida nenh
   | Mundo | Traço | Roupa | Prancha |
   |---|---|---|---|
   | Quarto (cenas 1 a 4 e 8) | 3D de boneco colecionável | camiseta marrom, calça cargo cáqui, tênis creme | `pranchas/prancha-marca-3d.png` |
-  | Multiverso (cenas 5 e 6) | quadrinho animado | camisa amarelo-mostarda aberta, blusa laranja por baixo, gola verde-água, calça cargo vermelho-tijolo com cinto branco, tênis azul e branco | `pranchas/prancha-aranhaverso-roupa-nova.png` |
+  | Multiverso (cenas 5 e 6) | quadrinho animado | camisa amarelo-mostarda aberta, blusa laranja por baixo, gola verde-água, calça cargo vermelho-tijolo com cinto branco, tênis azul e branco | `pranchas/prancha-aranhaverso-roupa-nova-v2.png` |
   | Mundo da marca (cena 7) | 3D de boneco colecionável | camiseta marrom, como no quarto | `pranchas/prancha-marca-3d.png` |
 
   **A regra da história:** o multiverso te veste do jeito dele; quando você sai, volta a ser você.
@@ -210,6 +210,6 @@ Fundo azul royal. A **logo jotápe.creative** entra com um pulo, e o acento verd
 ## PRODUÇÃO
 
 - **Gerado no Seedance, em duas partes de uns 13 s:** cenas 1 a 4 (o quarto e o portal) e cenas 5 a 8 (o multiverso, o mundo da marca e a volta).
-- **Cuidado com a prancha da roupa nova:** nela, a camisa amarela aberta falta em algumas vistas e em quase todas as poses de movimento. No pedido do vídeo, escrever que ele está **sempre** com a camisa amarela aberta por cima da blusa laranja no multiverso.
+- **Prancha da roupa nova:** a v2, corrigida pelo Codex em 09/12/2026 e aprovada pelo criador, tem a camisa amarela aberta em todas as vistas e poses. O rosto ficou um pouco mais marcado e com a pele mais escura que na primeira versão, e o criador aprovou assim. No pedido do vídeo, ainda vale escrever que ele está sempre com a camisa amarela aberta por cima da blusa laranja no multiverso.
 - **Feito na edição, sem crédito:** as telas do celular e do monitor, as mensagens do cliente, o contador de curtidas, as onomatopeias, a logo sobre o ícone e o adesivo do monitor, o cartão final, a trilha e o “plim”.
 - **Custo da geração:** 260 créditos no Flash ou 396 no Seedance normal, em 720p. Só gera quando o João escrever “pode gerar”.
