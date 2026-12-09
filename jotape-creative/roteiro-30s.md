@@ -198,14 +198,18 @@ Fundo azul royal. A **logo jotápe.creative** entra com um pulo, e o acento verd
 
 ## FALAS
 
-| Cena | Fala | Situação |
+Todas gravadas pelo João. A faixa montada, com cada fala no seu tempo, é `audio/voz-video-30s.wav` (fica fora do git, porque o repositório é público), conferida com o faster-whisper em 09/12/2026.
+
+| Cena | Fala | Entra em |
 |---|---|---|
-| 1 | “Postou, e ninguém viu?” | gravar |
-| 2 | “Mas ninguém gosta do que é comum.” | já gravada |
-| 3 | “Toda ideia começa no mundo real…” | já gravada |
-| 4 | “…mas cresce em outro.” | gravar |
-| 7 | “E eu levo a sua marca pra outro mundo.” | já gravada |
-| 8 | “Quer apostar?” | já gravada |
+| 1 | “Postou? Ninguém viu?” | 2,6 s |
+| 2 | “Mas ninguém gosta do que é comum.” | 6,2 s |
+| 3 | “Toda ideia começa no mundo real…” | 10,4 s |
+| 4 | “…mas cresce em outro.” | 15,0 s |
+| 7 | “E eu levo a sua marca pra outro mundo.” | 24,6 s |
+| 8 | “Quer apostar?” | 28,0 s |
+
+Na gravação, a fala 1 saiu “Postou, mas ninguém viu?”. O “mas” foi cortado para não repetir o “mas ninguém” da fala 2.
 
 ## PRODUÇÃO
 
