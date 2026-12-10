@@ -18,6 +18,8 @@ Baseado no “Guia do real ao pixel”, do Caio Rafael (Camaleon Studios). Vale 
 - **As falas são a voz gravada do João,** anexada como áudio de referência, com os tempos iguais aos do prompt.
 - **Toda troca de mundo tem um motivo na tela:** um rasgo, um portal, uma mão, um clarão.
 - **Cada mundo tem uma regra fixa de visual,** escrita como “sempre” e “nunca”.
+- **Um estilo de desenho por geração (lição da Parte B, 09/12/2026):** com as pranchas 3D e de quadrinho no mesmo pedido, e a frase “o mesmo rosto nos dois estilos”, o Seedance desenhou o rosto do quadrinho com a cara do 3D. Cada mundo é gerado à parte, só com a prancha dele. Escrever “a mesma pessoa”, e não “o mesmo rosto”, e descrever como o rosto é desenhado naquele estilo (traço, hachura, sombra).
+- **Para um estilo forte, começar de um quadro pronto:** gerar antes uma imagem do primeiro quadro no estilo certo e usar como primeiro quadro do vídeo.
 - **Dizer o que não fazer:** sem texto, sem legenda, sem logo, sem personagem de outra marca, sem tela preta no fim.
 
 ## Os 7 blocos
