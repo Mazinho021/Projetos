@@ -10,6 +10,15 @@ Baseado no “Guia do real ao pixel”, do Caio Rafael (Camaleon Studios). Vale 
 4. **Geração só depois do “pode gerar”** do João, para aquele pedido.
 5. **Edição:** telas de celular, textos, logo, onomatopeias, trilha e cartão final. A IA erra letras e números, então nada disso vai no prompt.
 
+## Skills de direção (instaladas em 10/12/2026, a pedido do João)
+
+Antes de escrever qualquer prompt de vídeo, carregar as duas skills em `.claude/skills/`:
+
+- **`video`** (Serge Shima, smixs/visual-skills, CC BY 4.0): direção, dramaturgia, plano, lente, luz, continuidade e retenção. Seguir a ordem de leitura obrigatória dela.
+- **`seedance-2-5-video-director`** (liyue-aigc, MIT): a sintaxe e os limites do Seedance 2.5, a tabela de travas de cada referência (`@Image N`: papel, quando vale, o que manter, o que **não** herdar) e a auditoria final. Ela escreve em chinês por padrão; aqui, o prompt final vai em inglês, e a conversa com o João em português.
+
+As duas só escrevem prompt. A geração continua dependendo do “pode gerar” do João.
+
 ## Regras
 
 - **Uma parte por pedido,** de 5 a 17 s. Se uma sair ruim, refaz só ela.
