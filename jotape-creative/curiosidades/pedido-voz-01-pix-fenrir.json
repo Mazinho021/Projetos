@@ -1,0 +1,7 @@
+{
+  "idempotencyKey": "jotape-curiosidades-01-pix-fenrir-v1-20261213",
+  "voice": "Fenrir",
+  "style": "Português brasileiro. Rapaz de uns 22 anos, apresentador de curiosidades no YouTube: jovem, animado e simpático, como quem conta uma descoberta a um amigo. Ritmo ágil, sorriso na voz, ênfase nas palavras-chave (não, Banco Central, truque, trezentos e trinta milhões). Pergunta final leve e convidativa. Sem caricatura e sem gritar. Pausa curta entre os parágrafos.",
+  "text": "Quando você manda um Pix, o dinheiro não vai direto pro seu amigo.\n\nEle faz uma parada num lugar que quase ninguém vê: o Banco Central.\n\nPrimeiro, o seu banco pergunta pra uma lista gigante, o DICT: de quem é essa chave?\n\nA lista acha na hora: é a conta tal, no banco tal.\n\nAí vem o truque: o dinheiro sai da conta do seu banco no Banco Central e entra na conta do banco do seu amigo, ali dentro mesmo. Esse sistema se chama SPI.\n\nSó então o banco dele avisa: caiu. Tudo em poucos segundos, vinte e quatro horas por dia, até no feriado.\n\nNo dia quatro de dezembro de dois mil e vinte e seis, foram trezentos e trinta milhões de Pix num dia só. Quase quatro mil por segundo.\n\nE você aí, lembra de esperar o DOC cair só no outro dia? Comenta. E segue pra próxima curiosidade.",
+  "observacao": "Teste de voz Fenrir para o canal de curiosidades da jotápe.creative (vídeo 1, Pix). São três testes (Puck, Fenrir e Sadachbia) para o criador escolher. Uns 45 s. Geração paga: mostrar o custo antes de executar. Não editar o áudio."
+}
