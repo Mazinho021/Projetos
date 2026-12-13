@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Curiosidades 01 · Pra onde vai o seu Pix (v2)</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+  #stage{height:calc(100% - 52px);display:grid;place-items:center}
+  #out{max-width:100%;max-height:100%;display:block}
+  #ui{height:52px;display:flex;gap:10px;align-items:center;padding:0 12px}
+  #scrub{flex:1}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="out"></canvas></div>
+<div id="ui"><button id="play">▶</button><input id="scrub" type="range" min="0" value="0"><span id="clock">0,00 s</span></div>
+<script>
+// ── Formato e tempo ───────────────────────────────────────────────
+const W = 1080, H = 1920, FPS = 30, DUR = 47.4, N = Math.round(DUR * FPS);
+const C = { blue: '#2A34FF', navy: '#0B1150', lime: '#C2FF31', cream: '#F4EEE2', ink: '#0B1150', green: '#19C37D', red: '#FF4D6D', pix: '#32BCAD' };
+const FONT = 'Inter, sans-serif';
+const AV = '../avatar/quadros/';
+const LOGO = Object.assign(new Image(), { src: '../referencias/logo-fundo-escuro.png' });
+
+// Palavras da voz Puck (faster-whisper medium), para a legenda.
+const WORDS = [["Quando",0.0],["você",0.18],["manda",0.48],["um",0.64],["Pix,",0.88],["o",1.4],["dinheiro",1.54],["não",1.76],["vai",2.02],["direto",2.26],["pro",2.7],["seu",2.86],["amigo.",3.04],["Ele",3.64],["faz",3.78],["uma",4.0],["parada",4.32],["num",4.68],["lugar",4.82],["que",5.1],["quase",5.34],["ninguém",5.7],["vê:",6.02],["o",6.56],["Banco",6.82],["Central.",7.24],["Primeiro,",8.54],["o",8.96],["seu",9.06],["banco",9.2],["pergunta",9.38],["pra",9.8],["uma",9.98],["lista",10.12],["gigante,",10.34],["o",10.96],["DICT:",11.24],["de",11.76],["quem",12.04],["é",12.26],["essa",12.36],["chave?",12.5],["A",13.12],["lista",13.24],["acha",13.5],["na",13.76],["hora:",13.98],["é",14.36],["a",14.58],["conta",14.72],["tal,",14.9],["no",15.14],["banco",15.3],["tal.",15.52],["Aí",16.3],["vem",16.58],["o",16.76],["truque:",16.9],["o",17.48],["dinheiro",17.62],["sai",17.84],["da",18.14],["conta",18.3],["do",18.52],["seu",18.7],["banco",18.88],["no",19.08],["Banco",19.2],["Central",19.4],["e",19.76],["entra",20.22],["na",20.44],["conta",20.64],["do",20.88],["banco",21.06],["do",21.26],["seu",21.4],["amigo,",21.52],["ali",22.04],["dentro",22.18],["mesmo.",22.42],["Esse",23.02],["sistema",23.24],["se",23.58],["chama",23.84],["SPI.",24.08],["Só",25.0],["então",25.54],["o",25.96],["banco",26.06],["dele",26.22],["avisa:",26.4],["caiu!",27.18],["Tudo",27.9],["em",28.02],["poucos",28.24],["segundos,",28.44],["24",29.2],["horas",29.48],["por",29.82],["dia,",30.08],["até",30.62],["no",30.78],["feriado.",30.98],["No",31.84],["dia",31.94],["4",32.12],["de",32.5],["dezembro",32.72],["de",33.08],["2026,",33.26],["foram",34.46],["330",34.6],["milhões",35.4],["de",36.08],["Pix",36.36],["num",36.56],["dia",36.8],["só.",37.1],["Quase",37.76],["4",38.12],["mil",38.6],["por",38.76],["segundo.",39.0],["E",39.96],["você",40.04],["aí?",40.28],["Lembra",40.7],["de",40.94],["esperar",41.18],["o",41.36],["DOC",41.72],["cair",41.98],["só",42.34],["no",42.58],["outro",42.8],["dia?",43.08],["Comenta!",43.74],["E",44.36],["segue",44.58],["pra",44.74],["próxima",44.96],["curiosidade!",45.32]];
+const VOICE_END = 45.94;
+// Legenda em blocos de até 3 palavras; um bloco novo em cada pausa ou pontuação forte.
+const CHUNKS = (() => {
+  const out = []; let cur = [];
+  WORDS.forEach((w, i) => {
+    const next = WORDS[i + 1];
+    cur.push(w);
+    const brk = cur.length >= 3 || /[.,:?!]$/.test(w[0]) || !next || next[1] - w[1] > 0.7;
+    if (brk) { out.push(cur); cur = []; }
+  });
+  return out.map((ws, i) => ({ ws, t0: ws[0][1], t1: i + 1 < out.length ? Math.min(out[i + 1][0][1], ws[ws.length - 1][1] + 1.2) : VOICE_END + 0.4 }));
+})();
+
+// Cenas: o avatar de cada uma e onde ele fica.
+// clip: [nome, quadro inicial, início do vaivém, fim do vaivém]
+const SCENES = [
+  { id: 'gancho',  t0: 0,    t1: 3.5,  av: { clip: ['parado', 0, 0, 119], x: 90, y: 1060, w: 900 } },
+  { id: 'predio',  t0: 3.5,  t1: 8.3,  av: { clip: ['aponta', 0, 75, 119], x: 10, y: 1010, w: 506 } },
+  { id: 'dict',    t0: 8.3,  t1: 16.2, av: { clip: ['trabalhando', 0, 0, 119], x: 90, y: 1060, w: 1000 } },
+  { id: 'spi',     t0: 16.2, t1: 25.0, av: null },
+  { id: 'caiu',    t0: 25.0, t1: 31.7, av: { clip: ['aponta', 30, 75, 119], x: 0, y: 960, w: 540 } },
+  { id: 'recorde', t0: 31.7, t1: 39.8, av: { clip: ['parado', 0, 40, 119], x: 260, y: 1300, w: 620 } },
+  { id: 'fim',     t0: 39.8, t1: DUR,  av: { clip: ['parado', 10, 10, 119], x: 40, y: 1020, w: 1000 } },
+];
+
+// Acontecimentos e o som de cada um (cue sheet).
+const EVENTS = [
+  { t: 0.15, what: 'título “Pra onde vai o seu Pix?”', sfx: 'whoosh' },
+  { t: 0.88, what: 'Pix enviado no celular', sfx: 'plim' },
+  { t: 1.76, what: 'a seta para no meio, “?”', sfx: 'pop' },
+  { t: 3.5,  what: 'troca para o prédio', sfx: 'whoosh' },
+  { t: 6.82, what: 'letreiro BANCO CENTRAL', sfx: 'grave' },
+  { t: 8.3,  what: 'troca para o DICT', sfx: 'whoosh' },
+  { t: 12.5, what: 'a chave entra na lista', sfx: 'pop' },
+  { t: 13.98, what: 'a lista acha a conta', sfx: 'acerto' },
+  { t: 16.2, what: 'troca para os cofres', sfx: 'whoosh' },
+  { t: 17.84, what: 'o dinheiro sai do seu banco', sfx: 'whoosh longo' },
+  { t: 21.4, what: 'o dinheiro entra no banco do amigo', sfx: 'moeda' },
+  { t: 24.08, what: 'carimbo SPI', sfx: 'grave' },
+  { t: 25.0, what: 'troca para o celular do amigo', sfx: 'whoosh' },
+  { t: 27.18, what: 'Pix recebido · CAIU!', sfx: 'plim + pop' },
+  { t: 29.2, what: 'relógio 24h', sfx: 'tique' },
+  { t: 31.7, what: 'troca para o recorde', sfx: 'whoosh' },
+  { t: 34.46, what: 'o contador começa a subir', sfx: 'rolagem' },
+  { t: 36.0, what: 'o contador trava em 330.500.000', sfx: 'grave + sino' },
+  { t: 37.76, what: '≈ 3.800 por segundo', sfx: 'pop' },
+  { t: 39.8, what: 'troca para o final', sfx: 'whoosh' },
+  { t: 43.74, what: 'cartão “Comenta”', sfx: 'pop' },
+  { t: 44.36, what: 'logo da jotápe', sfx: 'plim' },
+];
+
+// ── Utilidades determinísticas ─────────────────────────────────────
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, t0, t1) => clamp((t - t0) / (t1 - t0));
+const ease = {
+  out: p => 1 - Math.pow(1 - p, 3),
+  inOut: p => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2),
+  mola: p => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2),
+};
+const pop = (t, t0, d = 0.35) => ease.mola(prog(t, t0, t0 + d));
+const rng = seed => () => { let t = (seed += 0x6D2B79F5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+const out = document.getElementById('out'); out.width = W; out.height = H;
+let c = out.getContext('2d');
+const main = c;
+function layer() { const cv = Object.assign(document.createElement('canvas'), { width: W, height: H }); return cv; }
+const L1 = layer(), L2 = layer(), ACC = layer();
+
+// Câmera de cada cena (parallax: grade 0,35x, formas 0,7x, peças 1x)
+function cam(t) {
+  const s = SCENES.find(s => t >= s.t0 && t < s.t1) || SCENES[SCENES.length - 1];
+  const lt = t - s.t0;
+  return { x: Math.sin(t * 0.45) * 26, y: -lt * 9 + Math.cos(t * 0.3) * 14 };
+}
+// Grão fino (4 telas fixas, trocadas a cada quadro)
+const GRAIN = [0, 1, 2, 3].map(k => {
+  const cv = Object.assign(document.createElement('canvas'), { width: 540, height: 960 }), g = cv.getContext('2d');
+  const im = g.createImageData(540, 960), r = rng(100 + k);
+  for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (r() - 0.5) * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  g.putImageData(im, 0, 0); return cv;
+});
+function grain(t) {
+  c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.09;
+  c.drawImage(GRAIN[Math.floor(t * FPS) % 4], 0, 0, W, H); c.restore();
+}
+// Glitch: fatias deslocadas e cores separadas, por poucos quadros
+const GLITCH = [27.18, 36.0, 16.2];
+function glitch(t) {
+  const g = GLITCH.find(g => t >= g && t < g + 0.16); if (g === undefined) return;
+  const r = rng(Math.floor(t * FPS) * 7 + 1), snap = L2.getContext('2d');
+  snap.clearRect(0, 0, W, H); snap.drawImage(out, 0, 0);
+  for (let i = 0; i < 9; i++) {
+    const y = r() * H, h = 20 + r() * 120, dx = (r() - 0.5) * 120;
+    c.drawImage(L2, 0, y, W, h, dx, y, W, h);
+  }
+  // cópias deslocadas em magenta e ciano, leves
+  const tint = (col, dx) => { const g = L1.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, W, H); g.drawImage(L2, 0, 0); g.globalCompositeOperation = 'multiply'; g.fillStyle = col; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; c.save(); c.globalCompositeOperation = 'lighten'; c.globalAlpha = 0.45; c.drawImage(L1, dx, 0); c.restore(); };
+  tint('#ff2d6f', 12); tint('#2de1ff', -12);
+}
+// Texto que nasce de trás de uma linha (mask reveal)
+function maskText(s, x, y, size, color, t, t0, dur = 0.45, weight = 900, line = true) {
+  const p = ease.out(prog(t, t0, t0 + dur)); if (p <= 0) return;
+  c.save(); c.beginPath(); c.rect(x - 1200, y - size, 2400, size * 1.55); c.clip();
+  txt(s, x, y + (1 - p) * size * 1.2, size, color, weight); c.restore();
+  if (line) { const lw = (1 - prog(t, t0 + dur, t0 + dur + 0.4)) * Math.min(1, p * 2); if (lw > 0) { c.fillStyle = C.lime; c.globalAlpha = lw; c.fillRect(x - size * 3 * p, y + size * 0.56, size * 6 * p, 6); c.globalAlpha = 1; } }
+}
+// Brilho que guia o olho
+function glow(fn, color = C.lime, blur = 45) { c.save(); c.shadowColor = color; c.shadowBlur = blur; fn(); c.restore(); }
+
+function rr(x, y, w, h, r) { c.beginPath(); c.roundRect(x, y, w, h, r); }
+function txt(s, x, y, size, color, weight = 800, align = 'center') {
+  c.font = `${weight} ${size}px ${FONT}`; c.fillStyle = color; c.textAlign = align; c.textBaseline = 'middle'; c.fillText(s, x, y);
+}
+function withT(x, y, s, a, fn) { c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha *= clamp(a); fn(); c.restore(); }
+function shadow(blur = 30, y = 12, a = 0.28) { c.shadowColor = `rgba(5,8,40,${a})`; c.shadowBlur = blur; c.shadowOffsetY = y; }
+function noShadow() { c.shadowColor = 'transparent'; c.shadowBlur = 0; c.shadowOffsetY = 0; }
+
+// ── Avatar: quadros carregados sob demanda ─────────────────────────
+const cache = new Map();
+function avFrame(name, i) {
+  const key = name + i;
+  if (!cache.has(key)) {
+    const im = new Image(); im.src = `${AV}${name}/${String(i).padStart(3, '0')}.webp`;
+    cache.set(key, im);
+    if (cache.size > 60) cache.delete(cache.keys().next().value);
+  }
+  return cache.get(key);
+}
+function clipIndex(clip, lt) {
+  const [, start, a, b] = clip; let f = start + Math.floor(lt * 24);
+  if (f <= b) return f;
+  const span = b - a, k = (f - b) % (2 * span);
+  return k < span ? b - k : a + (k - span);
+}
+function avatarFor(t) {
+  const s = SCENES.find(s => t >= s.t0 && t < s.t1) || SCENES[SCENES.length - 1];
+  if (!s.av) return null;
+  return { s, name: s.av.clip[0], i: clipIndex(s.av.clip, t - s.t0) };
+}
+async function preloadAvatar(t) {
+  if (t >= 16.2 && t < 25.0) { const im = avFrame('fazendo-algo', t < 20.2 ? clipIndex(['f', 0, 0, 46], t - 16.2) : clipIndex(['f', 88, 88, 119], t - 20.2)); if (!im.complete) await im.decode().catch(() => {}); }
+  const a = avatarFor(t); if (!a) return;
+  const im = avFrame(a.name, a.i);
+  if (!im.complete) await im.decode().catch(() => {});
+}
+function drawAvatar(t) {
+  const a = avatarFor(t); if (!a) return;
+  const im = avFrame(a.name, a.i); if (!im.complete || !im.naturalWidth) return;
+  const { x, y, w } = a.s.av, h = w * im.naturalHeight / im.naturalWidth;
+  const enter = ease.out(prog(t, a.s.t0, a.s.t0 + 0.45));
+  c.save(); c.globalAlpha = enter;
+  c.drawImage(im, x, y + (1 - enter) * 120, w, h);
+  c.restore();
+}
+
+// ── Fundo da marca ─────────────────────────────────────────────────
+function background(t) {
+  const k = cam(t);
+  c.fillStyle = C.blue; c.fillRect(0, 0, W, H);
+  c.save(); c.globalAlpha = 0.07; c.strokeStyle = '#fff'; c.lineWidth = 2;
+  const ox = ((k.x * 0.35) % 90 + 90) % 90, oy = ((k.y * 0.35) % 90 + 90) % 90;
+  for (let x = -90 + ox; x < W + 90; x += 90) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  for (let y = -90 + oy; y < H + 90; y += 90) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  c.restore();
+  // camada do meio: formas grandes e suaves, a 0,7x
+  const r = rng(5);
+  for (let i = 0; i < 7; i++) {
+    const x = r() * W + k.x * 0.7, y = ((r() * H + k.y * 0.7 - t * (8 + r() * 10)) % (H + 400) + H + 400) % (H + 400) - 200, rad = 60 + r() * 140;
+    c.globalAlpha = 0.06; c.fillStyle = i % 3 ? '#fff' : C.lime; c.beginPath(); c.arc(x, y, rad, 0, Math.PI * 2); c.fill();
+  }
+  c.globalAlpha = 1;
+  const g = c.createRadialGradient(W / 2, 700, 50, W / 2, 700, 1100);
+  g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+
+// Selo do canal no topo, em todas as cenas
+function header(t) {
+  const a = ease.out(prog(t, 0.1, 0.45));
+  if (a <= 0) return;
+  c.save(); c.translate(W / 2, 205);
+  shadow(20, 8, 0.25); c.fillStyle = C.lime; rr(-300 * a, -46, 600 * a, 92, 46); c.fill(); noShadow();
+  maskText('COMO FUNCIONA?', 0, 3, 46, C.navy, t, 0.3, 0.4, 900, false);
+  c.restore();
+}
+
+// ── Peças desenhadas ───────────────────────────────────────────────
+function phone(x, y, w, screenFn, tilt = 0) {
+  const h = w * 2.06;
+  c.save(); c.translate(x, y); c.rotate(tilt);
+  shadow(40, 20, 0.35); c.fillStyle = '#10142e'; rr(-w / 2, -h / 2, w, h, w * 0.16); c.fill(); noShadow();
+  c.fillStyle = '#f7f8fc'; rr(-w / 2 + w * 0.05, -h / 2 + w * 0.05, w * 0.9, h - w * 0.1, w * 0.12); c.fill();
+  c.fillStyle = '#10142e'; rr(-w * 0.14, -h / 2 + w * 0.08, w * 0.28, w * 0.07, w * 0.035); c.fill();
+  c.save(); c.beginPath(); c.roundRect(-w / 2 + w * 0.05, -h / 2 + w * 0.05, w * 0.9, h - w * 0.1, w * 0.12); c.clip();
+  screenFn(w, h); c.restore();
+  c.restore();
+}
+function pixTag(x, y, s = 1) {
+  withT(x, y, s, 1, () => {
+    c.fillStyle = C.pix; c.save(); c.rotate(Math.PI / 4); rr(-34, -34, 68, 68, 16); c.fill(); c.restore();
+    txt('PIX', 0, 2, 30, '#fff', 900);
+  });
+}
+function arrowPath(pts, p, color, width = 22) {
+  // desenha a seta até a fração p do caminho
+  const segs = []; let L = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); L += d; }
+  let left = L * p; if (left <= 1) return;
+  c.save(); c.strokeStyle = color; c.lineWidth = width; c.lineCap = 'round'; c.lineJoin = 'round'; c.setLineDash([2, 38]);
+  c.beginPath(); c.moveTo(...pts[0]); let end = pts[0], dir = [1, 0];
+  for (let i = 1; i < pts.length && left > 0; i++) {
+    const d = segs[i - 1], k = Math.min(1, left / d);
+    end = [lerp(pts[i - 1][0], pts[i][0], k), lerp(pts[i - 1][1], pts[i][1], k)];
+    dir = [(pts[i][0] - pts[i - 1][0]) / d, (pts[i][1] - pts[i - 1][1]) / d];
+    c.lineTo(...end); left -= d;
+  }
+  c.stroke(); c.setLineDash([]);
+  c.fillStyle = color; c.translate(...end); c.rotate(Math.atan2(dir[1], dir[0]));
+  c.beginPath(); c.moveTo(34, 0); c.lineTo(-14, -30); c.lineTo(-14, 30); c.closePath(); c.fill();
+  c.restore();
+}
+function bank(x, y, s, label, glow = 0) {
+  withT(x, y, s, 1, () => {
+    shadow(40, 18, 0.3);
+    c.fillStyle = C.cream;
+    c.beginPath(); c.moveTo(-270, -150); c.lineTo(0, -290); c.lineTo(270, -150); c.closePath(); c.fill();
+    rr(-260, -150, 520, 46, 6); c.fill();
+    rr(-290, 200, 580, 50, 8); c.fill();
+    noShadow();
+    for (let i = 0; i < 5; i++) { c.fillStyle = '#E2D8C3'; rr(-220 + i * 104, -96, 60, 290, 8); c.fill(); c.fillStyle = C.cream; rr(-226 + i * 104, -100, 72, 24, 4); c.fill(); }
+    c.fillStyle = C.navy; c.beginPath(); c.arc(0, -195, 34, 0, Math.PI * 2); c.fill();
+    txt('R$', 0, -193, 30, C.lime, 900);
+    if (label) {
+      const a = pop(label.t, label.t0);
+      withT(0, 330, a, prog(label.t, label.t0, label.t0 + 0.15), () => {
+        shadow(20, 8, 0.25); c.fillStyle = C.navy; rr(-300, -52, 600, 104, 20); c.fill(); noShadow();
+        txt('BANCO CENTRAL', 0, 3, 58, C.lime, 900);
+      });
+    }
+    if (glow > 0) { c.globalAlpha = glow * 0.5; c.fillStyle = C.lime; c.beginPath(); c.arc(0, 40, 150, 0, Math.PI * 2); c.fill(); }
+  });
+}
+
+// ── Cenas ──────────────────────────────────────────────────────────
+function sceneGancho(t) {
+  // pullback: abre de perto no “Pix enviado” e recua até os dois celulares
+  const pb = ease.inOut(prog(t, 0.2, 1.7)), z = lerp(2.3, 1, pb);
+  c.translate(lerp(250, 540, pb), lerp(600, 600, pb)); c.scale(z, z); c.translate(-lerp(250, 540, pb), -600);
+  const a = 1;
+  phone(250, 640 + (1 - a) * 200, 260, (w, h) => {
+    txt('Você', 0, -h / 2 + 90, 30, '#667', 700);
+    const p = pop(t, 0.88);
+    withT(0, -40, p, p, () => {
+      c.fillStyle = C.pix; c.beginPath(); c.arc(0, -40, 46, 0, Math.PI * 2); c.fill();
+      txt('✓', 0, -38, 52, '#fff', 900);
+      txt('Pix enviado', 0, 40, 30, C.navy, 900);
+      txt('R$ 50,00', 0, 84, 34, C.navy, 800);
+    });
+  }, -0.06);
+  phone(830, 640 + (1 - a) * 200, 260, (w, h) => {
+    txt('Amigo', 0, -h / 2 + 90, 30, '#667', 700);
+    txt('…', 0, 0, 60, '#bbc', 900);
+  }, 0.06);
+  const ap = ease.out(prog(t, 0.95, 1.76));
+  glow(() => arrowPath([[390, 560], [540, 520], [690, 560]], ap * 0.55, C.lime));
+  const q = pop(t, 1.76, 0.4);
+  withT(560, 400, q * (1 + 0.04 * Math.sin(t * 9)), prog(t, 1.76, 1.9), () => {
+    shadow(30, 10, 0.3); c.fillStyle = C.red; c.beginPath(); c.arc(0, 0, 80, 0, Math.PI * 2); c.fill(); noShadow();
+    txt('?', 0, 6, 120, '#fff', 900);
+  });
+}
+function scenePredio(t) {
+  const lt = t - 3.5;
+  const cam = ease.inOut(prog(lt, 0, 1.6));   // a câmera sobe junto com a seta
+  c.save(); c.translate(0, lerp(-500, 0, cam));
+  bank(620, 520, 1, { t, t0: 6.82 }, prog(t, 6.82, 7.2) * (1 - prog(t, 7.6, 8.2)));
+  c.restore();
+  // seta: vem de baixo e entra pela porta
+  const ap = ease.out(prog(lt, 0.15, 1.9));
+  arrowPath([[620, 1250], [620, 1000], [620, 720]], ap, C.lime);
+  const q = pop(t, 4.32, 0.4);
+  withT(860, 900, q, prog(t, 4.32, 4.45) * (1 - prog(t, 6.4, 6.7)), () => {
+    c.fillStyle = C.cream; rr(-130, -48, 260, 96, 48); c.fill();
+    txt('PARADA', 0, 3, 42, C.navy, 900);
+  });
+}
+const DICT_ROWS = (() => { const r = rng(7), out = [];
+  const keys = i => [`(${11 + (i * 7) % 80}) 9••••-••${String(10 + (i * 37) % 89)}`, `•••.${String(100 + (i * 53) % 899)}.•••-••`, `${'abcdefghijklmnoprstuvz'[i % 22]}${'aeiou'[i % 5]}••@email.com`, `${String(1000 + (i * 97) % 8999)}-••••-••••-••${String(10 + i % 89)}`];
+  for (let i = 0; i < 80; i++) out.push(keys(i)[Math.floor(r() * 4)]);
+  out[60] = '(21) 9••••-••47'; return out; })();
+function sceneDict(t) {
+  const lt = t - 8.3, a = ease.out(prog(lt, 0, 0.5));
+  const x0 = 120, y0 = 330, w = 840, h = 640;
+  withT(W / 2, y0 + h / 2, lerp(0.85, 1, a), a, () => {
+    c.translate(-W / 2, -(y0 + h / 2));
+    shadow(40, 18, 0.35); c.fillStyle = C.cream; rr(x0, y0, w, h, 34); c.fill(); noShadow();
+    c.fillStyle = C.navy; rr(x0, y0, w, 110, [34, 34, 0, 0]); c.fill();
+    c.save(); c.textAlign = 'left'; maskText('DICT', x0 + 110, y0 + 57, 60, C.lime, t, 8.5, 0.4, 900, false); c.restore();
+    txt('diretório das chaves Pix', x0 + w - 40, y0 + 60, 28, '#c9cdf5', 600, 'right');
+    // rolagem: rápida enquanto procura, freia até a linha 60 em “hora”
+    const rowH = 84, target = 60 * rowH - 2 * rowH;
+    const sp = prog(t, 9.4, 13.98), pos = target * (1 - Math.pow(1 - sp, 2.6));
+    c.save(); c.beginPath(); c.rect(x0, y0 + 110, w, h - 110); c.clip();
+    const first = Math.floor(pos / rowH);
+    for (let i = first; i < first + 8 && i < DICT_ROWS.length; i++) {
+      const yy = y0 + 130 + i * rowH - pos, found = i === 60 && t >= 13.98;
+      if (found) { const g = pop(t, 13.98); c.shadowColor = C.lime; c.shadowBlur = 50; c.fillStyle = C.green; c.globalAlpha = g; rr(x0 + 20, yy, w - 40, rowH - 12, 16); c.fill(); c.globalAlpha = 1; noShadow(); }
+      else { c.fillStyle = i % 2 ? '#ebe3d2' : '#f8f3e8'; rr(x0 + 20, yy, w - 40, rowH - 12, 16); c.fill(); }
+      txt(DICT_ROWS[i], x0 + 50, yy + rowH / 2 - 6, 36, found ? '#fff' : C.navy, 700, 'left');
+      if (found) txt('✔', x0 + w - 60, yy + rowH / 2 - 6, 44, '#fff', 900);
+    }
+    c.restore();
+  });
+  // a chave que o banco procura
+  const k = pop(t, 12.5, 0.4);
+  withT(W / 2, 890 - (1 - k) * 60, k, prog(t, 12.5, 12.65) * (1 - prog(t, 13.8, 14.1)), () => {
+    shadow(24, 10, 0.3); c.fillStyle = C.lime; rr(-330, -50, 660, 100, 50); c.fill(); noShadow();
+    txt('🔑  (21) 9••••-••47', 0, 3, 42, C.navy, 900);
+  });
+  // o resultado
+  const r = pop(t, 14.36, 0.4);
+  withT(W / 2, 890, r, prog(t, 14.36, 14.5), () => {
+    shadow(24, 10, 0.3); c.fillStyle = '#fff'; rr(-380, -62, 760, 124, 30); c.fill(); noShadow();
+    txt('Conta do seu amigo · Banco dele', 0, 4, 38, C.navy, 800);
+  });
+}
+function vault(x, y, label, fill, t) {
+  shadow(40, 18, 0.35); c.fillStyle = C.cream; rr(x - 200, y - 230, 400, 460, 30); c.fill(); noShadow();
+  c.fillStyle = '#dcd2bd'; c.beginPath(); c.arc(x, y - 20, 140, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = C.navy; c.lineWidth = 14; c.beginPath(); c.arc(x, y - 20, 110, 0, Math.PI * 2); c.stroke();
+  c.save(); c.translate(x, y - 20); c.rotate(t * 0.6);
+  for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); c.fillStyle = C.navy; rr(-6, -100, 12, 46, 6); c.fill(); }
+  c.restore();
+  c.fillStyle = C.navy; c.beginPath(); c.arc(x, y - 20, 34, 0, Math.PI * 2); c.fill();
+  // saldo
+  c.fillStyle = '#e5dcc8'; rr(x - 150, y + 150, 300, 30, 15); c.fill();
+  c.fillStyle = C.green; rr(x - 150, y + 150, 300 * fill, 30, 15); c.fill();
+  c.fillStyle = C.navy; rr(x - 170, y - 300, 340, 70, 20); c.fill();
+  txt(label, x, y - 263, 34, C.lime, 900);
+}
+function sceneSpi(t) {
+  const lt = t - 16.2, a = 1;
+  // fundo de “dentro do Banco Central”
+  withT(W / 2, 330, 1, ease.out(prog(lt, 0, 0.3)), () => {
+    c.fillStyle = 'rgba(11,17,80,0.55)'; rr(-500 * ease.out(prog(lt, 0, 0.4)), -70, 1000 * ease.out(prog(lt, 0, 0.4)), 120, 30); c.fill();
+    maskText('DENTRO DO BANCO CENTRAL', 0, -10, 44, C.cream, t, 16.35, 0.45, 900, false);
+  });
+  // pullback: abre de perto no cofre do seu banco e recua até os dois
+  const pb = ease.inOut(prog(t, 16.3, 17.6)), z = lerp(1.9, 1, pb);
+  c.save(); c.translate(lerp(285, 540, pb), 760); c.scale(z, z); c.translate(-lerp(285, 540, pb), -760);
+  const move = ease.inOut(prog(t, 17.84, 21.4));
+  const left = 1 - 0.35 * move, right = 0.35 + 0.35 * move;
+  withT(0, (1 - a) * 200, 1, a, () => {
+    vault(285, 760, 'SEU BANCO', left, t);
+    vault(795, 760, 'BANCO DELE', right, t);
+  });
+  c.restore();
+  // a bolha de dinheiro: sai do cofre da esquerda, faz um arco e entra no da direita
+  if (t >= 17.6 && t < 21.9) {
+    const p = move, x = lerp(285, 795, p), y = 740 - Math.sin(p * Math.PI) * 340;
+    const s = pop(t, 17.6, 0.4) * (1 - prog(t, 21.5, 21.9));
+    for (let i = 1; i <= 6; i++) { // rastro
+      const q = clamp(p - i * 0.03), xx = lerp(285, 795, q), yy = 740 - Math.sin(q * Math.PI) * 340;
+      c.globalAlpha = 0.18 * (1 - i / 7) * s; c.fillStyle = C.lime; c.beginPath(); c.arc(xx, yy, 70 - i * 6, 0, Math.PI * 2); c.fill();
+    }
+    c.globalAlpha = 1;
+    withT(x, y, s, 1, () => {
+      const g = c.createRadialGradient(0, 0, 10, 0, 0, 120); g.addColorStop(0, 'rgba(194,255,49,0.9)'); g.addColorStop(1, 'rgba(194,255,49,0)');
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 120, 0, Math.PI * 2); c.fill();
+      c.fillStyle = C.lime; c.beginPath(); c.arc(0, 0, 66, 0, Math.PI * 2); c.fill();
+      txt('R$', 0, 3, 56, C.navy, 900);
+    });
+  }
+  // “+ R$ 50” no cofre do amigo
+  const plus = pop(t, 21.5, 0.4);
+  withT(795, 470, plus, prog(t, 21.5, 21.6) * (1 - prog(t, 23.0, 23.3)), () => { txt('+ R$ 50,00', 0, 0, 52, C.lime, 900); });
+  // carimbo SPI
+  const s = pop(t, 24.08, 0.35);
+  withT(W / 2, 1160, s, prog(t, 23.0, 23.2), () => {
+    c.rotate(-0.04);
+    shadow(30, 12, 0.35); c.fillStyle = C.lime; rr(-400, -110, 800, 220, 36); c.fill(); noShadow();
+    maskText('SPI', 0, -26, 110, C.navy, t, 24.12, 0.35, 900, false);
+    txt('Sistema de Pagamentos Instantâneos', 0, 62, 34, C.navy, 700);
+  });
+  // o João com a bolha, num cartão embaixo
+  spiCard(t);
+}
+function spiCard(t) {
+  const a = ease.out(prog(t, 16.4, 16.9)) * (1 - prog(t, 22.9, 23.2));
+  if (a <= 0) return;
+  const useA = t < 20.2, lt = useA ? t - 16.2 : t - 20.2;
+  const i = useA ? clipIndex(['f', 0, 0, 46], lt) : clipIndex(['f', 88, 88, 119], lt);
+  const im = avFrame('fazendo-algo', i);
+  const x = 140, y = 1080, w = 800, h = 760;
+  c.save(); c.globalAlpha = a; c.translate(0, (1 - a) * 120);
+  shadow(40, 18, 0.35); c.fillStyle = '#3a43ff'; rr(x, y, w, h, 40); c.fill(); noShadow();
+  c.beginPath(); c.roundRect(x, y, w, h, 40); c.clip();
+  if (im.complete && im.naturalWidth) c.drawImage(im, x - 40, y - 80, 880, 880);
+  c.restore();
+}
+function sceneCaiu(t) {
+  const lt = t - 25.0, a = ease.out(prog(lt, 0, 0.5));
+  // a seta sai do prédio pequeno e chega ao celular do amigo
+  withT(260, 470, 0.42, a, () => bank(0, 0, 1, null));
+  glow(() => arrowPath([[380, 520], [600, 480], [700, 560]], ease.out(prog(t, 25.6, 27.1)), C.lime));
+  phone(720, 900, 300, (w, h) => {
+    txt('Amigo', 0, -h / 2 + 100, 32, '#667', 700);
+    const p = pop(t, 27.18, 0.4);
+    withT(0, -h / 2 + 220, p, p, () => {
+      shadow(16, 6, 0.2); c.fillStyle = '#fff'; rr(-125, -70, 250, 140, 24); c.fill(); noShadow();
+      c.fillStyle = C.pix; c.beginPath(); c.arc(-80, -20, 26, 0, Math.PI * 2); c.fill(); txt('✓', -80, -18, 30, '#fff', 900);
+      txt('Pix recebido', 22, -20, 24, C.navy, 900); txt('R$ 50,00', 0, 32, 34, C.green, 900);
+    });
+  }, 0.05);
+  const b = pop(t, 27.18, 0.35);
+  withT(470, 760, b * 1.1, prog(t, 27.18, 27.3) * (1 - prog(t, 28.7, 29.0)), () => {
+    c.rotate(-0.1); c.shadowColor = C.lime; c.shadowBlur = 60; c.fillStyle = C.lime; rr(-170, -70, 340, 140, 30); c.fill(); noShadow();
+    txt('CAIU!', 0, 5, 84, C.navy, 900);
+  });
+  // relógio 24h e “até no feriado”
+  const k = pop(t, 29.2, 0.4);
+  withT(300, 780, k, prog(t, 29.2, 29.35), () => {
+    shadow(30, 12, 0.3); c.fillStyle = C.cream; c.beginPath(); c.arc(0, 0, 130, 0, Math.PI * 2); c.fill(); noShadow();
+    c.strokeStyle = C.navy; c.lineWidth = 10; c.beginPath(); c.arc(0, 0, 112, 0, Math.PI * 2); c.stroke();
+    const ang = (t - 29.2) * 5;
+    c.lineCap = 'round'; c.lineWidth = 12; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(ang) * 80, Math.sin(ang) * 80); c.stroke();
+    c.lineWidth = 8; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(ang / 12) * 55, Math.sin(ang / 12) * 55); c.stroke();
+    c.fillStyle = C.navy; rr(-80, 60, 160, 64, 20); c.fill(); txt('24h', 0, 93, 44, C.lime, 900);
+  });
+  const f = pop(t, 30.62, 0.4);
+  withT(560, 290 + 70, f, prog(t, 30.62, 30.75), () => {
+    shadow(20, 8, 0.25); c.fillStyle = '#fff'; rr(-210, -50, 420, 100, 24); c.fill(); noShadow();
+    txt('📅 até no feriado', 0, 4, 40, C.navy, 800);
+  });
+}
+function sceneRecorde(t) {
+  const a = ease.out(prog(t, 31.7, 32.2));
+  // chuva de Pix a partir do recorde
+  if (t > 36.0) {
+    const r = rng(11);
+    for (let i = 0; i < 26; i++) {
+      const x = r() * W, sp = 500 + r() * 500, ph = r() * 3, y = ((t - 36.0) * sp + ph * 600) % 2100 - 120;
+      c.globalAlpha = 0.85 * prog(t, 36.0, 36.4) * (1 - prog(t, 39.4, 39.8)); pixTag(x, y, 0.55 + r() * 0.4); c.globalAlpha = 1;
+    }
+  }
+  // match cut: o mostrador do relógio (cena anterior) vira o selo da data
+  const m = ease.inOut(prog(t, 31.7, 32.15));
+  const cx = lerp(300, W / 2, m), cy = lerp(780, 400, m), ww = lerp(260, 500, m), hh = lerp(260, 120, m), rad = lerp(130, 30, m);
+  shadow(24, 10, 0.3); c.fillStyle = C.cream; rr(cx - ww / 2, cy - hh / 2, ww, hh, rad); c.fill(); noShadow();
+  if (m < 1) { c.strokeStyle = C.navy; c.lineWidth = 10 * (1 - m); c.beginPath(); c.arc(cx, cy, Math.max(1, 112 * (1 - m)), 0, Math.PI * 2); c.stroke(); }
+  maskText('4 DEZ 2026', W / 2, 404, 62, C.navy, t, 32.12, 0.35, 900, false);
+  const p = ease.out(prog(t, 34.46, 36.0)), n = 330500000 * p;
+  const lock = pop(t, 36.0, 0.35);
+  withT(W / 2, 620, 1 + 0.08 * Math.sin(prog(t, 36, 36.35) * Math.PI), 1, () => {
+    if (p >= 1) glow(() => maskText(fmt(n), 0, 0, 132, C.lime, t, 34.3, 0.3, 900, false), C.lime, 60);
+    else maskText(fmt(n), 0, 0, 132, '#fff', t, 34.3, 0.3, 900, false);
+  });
+  maskText('PIX NUM DIA SÓ', W / 2, 750, 58, C.cream, t, 36.1, 0.45);
+  const q = pop(t, 37.76, 0.4);
+  withT(W / 2, 870, q, prog(t, 37.76, 37.9), () => {
+    c.shadowColor = C.lime; c.shadowBlur = 50;
+    shadow(24, 10, 0.3); c.fillStyle = C.lime; rr(-340, -62, 680, 124, 62); c.fill(); noShadow();
+    txt('≈ 3.800 por segundo', 0, 4, 54, C.navy, 900);
+  });
+
+}
+function sceneFim(t) {
+  const a = ease.out(prog(t, 39.8, 40.3));
+  // o DOC: “cai amanhã”, riscado
+  const d = pop(t, 41.72, 0.4);
+  withT(330, 560, d, prog(t, 41.72, 41.85) * (1 - prog(t, 43.5, 43.8)), () => {
+    c.rotate(-0.06);
+    shadow(24, 10, 0.3); c.fillStyle = '#fff'; rr(-210, -150, 420, 300, 20); c.fill(); noShadow();
+    txt('DOC', 0, -80, 70, C.navy, 900);
+    txt('cai amanhã…', 0, 10, 40, '#556', 700);
+    txt('(fim em 2024)', 0, 70, 30, '#889', 600);
+  });
+  const x = prog(t, 42.3, 42.7);
+  if (x > 0) { c.save(); c.strokeStyle = C.red; c.lineWidth = 18; c.lineCap = 'round'; c.globalAlpha = 1 - prog(t, 43.5, 43.8); c.beginPath(); c.moveTo(150, 420); c.lineTo(lerp(150, 520, x), lerp(420, 700, x)); c.stroke(); c.restore(); }
+  withT(760, 560, pop(t, 42.4, 0.4), prog(t, 42.4, 42.5) * (1 - prog(t, 43.5, 43.8)), () => {
+    shadow(24, 10, 0.3); c.fillStyle = C.lime; rr(-170, -110, 340, 220, 20); c.fill(); noShadow();
+    pixTag(0, -30, 1.0); txt('na hora', 0, 60, 42, C.navy, 900);
+  });
+  // cartão “Comenta”
+  const k = pop(t, 43.74, 0.4);
+  withT(W / 2, 470, k, prog(t, 43.74, 43.85), () => {
+    shadow(30, 12, 0.35); c.fillStyle = C.cream; rr(-440, -190, 880, 380, 40); c.fill(); noShadow();
+    maskText('COMENTA 👇', 0, -100, 64, C.navy, t, 43.8, 0.4, 900, false);
+    c.fillStyle = C.lime; rr(-400, -20, 380, 120, 26); c.fill(); txt('LEMBRO', -210, 42, 56, C.navy, 900);
+    c.fillStyle = C.navy; rr(20, -20, 380, 120, 26); c.fill(); txt('NUNCA VI', 210, 42, 56, C.lime, 900);
+  });
+  // logo e “segue”
+  const l = pop(t, 44.36, 0.45);
+  withT(W / 2, 820, l, prog(t, 44.36, 44.5), () => {
+    if (LOGO.complete && LOGO.naturalWidth) {
+      const lw = 260;
+      shadow(24, 10, 0.3); c.save(); c.beginPath(); c.roundRect(-lw / 2, -lw / 2, lw, lw, 40); c.fill(); c.clip(); noShadow();
+      c.drawImage(LOGO, -lw / 2, -lw / 2, lw, lw); c.restore();
+    }
+  });
+}
+
+// Legenda palavra por palavra
+function captions(t) {
+  const ch = CHUNKS.find(k => t >= k.t0 && t < k.t1); if (!ch) return;
+  const y = 990;
+  c.font = `900 62px ${FONT}`;
+  const parts = ch.ws.map(w => w[0].toUpperCase());
+  const widths = parts.map(s => c.measureText(s).width), gap = 22;
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (parts.length - 1);
+  let x = W / 2 - total / 2;
+  const a = ease.out(prog(t, ch.t0, ch.t0 + 0.12));
+  c.save(); c.globalAlpha = a; c.textAlign = 'left'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  parts.forEach((s, i) => {
+    const on = t >= ch.ws[i][1];
+    c.lineWidth = 16; c.strokeStyle = C.navy; c.strokeText(s, x, y);
+    c.fillStyle = on ? C.lime : '#fff'; c.fillText(s, x, y);
+    x += widths[i] + gap;
+  });
+  c.restore();
+}
+
+const DRAW = { gancho: sceneGancho, predio: scenePredio, dict: sceneDict, spi: sceneSpi, caiu: sceneCaiu, recorde: sceneRecorde, fim: sceneFim };
+function world(id, t) {
+  background(t);
+  const k = cam(t);
+  c.save(); c.translate(k.x * 0.4, k.y * 0.4); DRAW[id](t); c.restore();
+}
+function onLayer(cv, fn) { const prev = c; c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.globalAlpha = 1; fn(); c = prev; return cv; }
+// Passagens: cada troca de cena tem a sua
+const TR = [
+  { t: 3.5,  type: 'wipe' },     // varredura na diagonal, com a faixa verde
+  { t: 8.3,  type: 'zoom' },     // a cena anterior avança para a câmera e a nova chega de trás
+  { t: 16.2, type: 'corte' },    // corte seco com glitch
+  { t: 25.0, type: 'matte' },    // a cena nova aparece dentro das letras do SPI
+  { t: 31.7, type: 'match' },    // o relógio vira o selo da data
+  { t: 39.8, type: 'wipeUp' },   // varredura de baixo para cima
+];
+function sceneAt(t) { return SCENES.find(s => t >= s.t0 && t < s.t1) || SCENES[SCENES.length - 1]; }
+function frame(t) {
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none'; c.globalCompositeOperation = 'source-over';
+  const s = sceneAt(t), i = SCENES.indexOf(s);
+  const tr = TR.find(r => (r.type === 'matte' ? t >= r.t - 0.45 && t < r.t + 0.05 : t >= r.t && t < r.t + 0.45));
+  if (!tr) world(s.id, t);
+  else if (tr.type === 'wipe' || tr.type === 'wipeUp') {
+    const prev = SCENES[i - 1], p = ease.inOut(prog(t, tr.t, tr.t + 0.45));
+    world(prev.id, t);
+    onLayer(L1, () => world(s.id, t));
+    c.save(); c.beginPath();
+    if (tr.type === 'wipe') { const x = lerp(-700, W + 200, p); c.moveTo(x - 700, H); c.lineTo(x, 0); c.lineTo(-800, 0); c.lineTo(-800, H); }
+    else { const y = lerp(H + 200, -400, p); c.rect(0, y, W, H - y + 400); }
+    c.clip(); c.drawImage(L1, 0, 0); c.restore();
+    c.save(); c.fillStyle = C.lime; c.beginPath();
+    if (tr.type === 'wipe') { const x = lerp(-700, W + 200, p); c.moveTo(x - 700, H); c.lineTo(x, 0); c.lineTo(x + 40, 0); c.lineTo(x - 660, H); }
+    else { const y = lerp(H + 200, -400, p); c.rect(0, y - 30, W, 30); }
+    c.fill(); c.restore();
+  } else if (tr.type === 'zoom') {
+    const prev = SCENES[i - 1], p = ease.inOut(prog(t, tr.t, tr.t + 0.45));
+    world(s.id, t);
+    onLayer(L1, () => { c.translate(W / 2, 700); c.scale(1 + p * 1.6, 1 + p * 1.6); c.translate(-W / 2, -700); world(prev.id, t); });
+    c.globalAlpha = 1 - p; c.drawImage(L1, 0, 0); c.globalAlpha = 1;
+  } else if (tr.type === 'matte') {
+    const p = ease.inOut(prog(t, tr.t - 0.45, tr.t + 0.05)), z = lerp(1, 22, p * p);
+    world(SCENES[i].id === 'spi' ? 'spi' : SCENES[i - 1].id, t);
+    onLayer(L1, () => world('caiu', Math.max(t, 25.0)));
+    onLayer(L2, () => { c.translate(W / 2, 1134); c.scale(z, z); c.translate(-W / 2, -1134); c.font = `900 110px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#000'; c.fillText('SPI', W / 2 + 22, 1134); });
+    const l1 = L1.getContext('2d'); l1.globalCompositeOperation = 'destination-in'; l1.drawImage(L2, 0, 0); l1.globalCompositeOperation = 'source-over';
+    c.drawImage(L1, 0, 0);
+  } else world(s.id, t);
+  drawAvatar(t);
+  header(t);
+  captions(t);
+  grain(t);
+  glitch(t);
+}
+
+// ── Prévia e render ────────────────────────────────────────────────
+const scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+scrub.max = N - 1;
+async function show(t) { await preloadAvatar(t); frame(t); clock.textContent = t.toFixed(2).replace('.', ',') + ' s'; }
+scrub.oninput = () => show(scrub.value / FPS);
+let playing = false, t0 = 0;
+document.getElementById('play').onclick = () => { playing = !playing; t0 = performance.now() - scrub.value / FPS * 1000; tick(); };
+async function tick() { if (!playing) return; const f = Math.round((performance.now() - t0) / 1000 * FPS) % N; scrub.value = f; await show(f / FPS); requestAnimationFrame(tick); }
+const BLUR = [[3.45, 4.0], [8.25, 8.8], [17.8, 21.5], [24.5, 25.1], [25.6, 27.2], [31.65, 32.2], [34.4, 36.1], [39.75, 40.3], [0.2, 1.8]];
+async function renderJPG(f) {
+  const t = f / FPS, K = BLUR.some(([a, b]) => t >= a && t < b) ? 6 : 1;
+  if (K === 1) { await preloadAvatar(t); frame(t); return out.toDataURL('image/jpeg', 0.92); }
+  const acc = ACC.getContext('2d'); acc.clearRect(0, 0, W, H);
+  for (let k = 0; k < K; k++) {
+    const tk = t + (k / K) * 0.5 / FPS; await preloadAvatar(tk); frame(tk);
+    acc.globalAlpha = 1 / (k + 1); acc.drawImage(out, 0, 0);
+  }
+  acc.globalAlpha = 1; main.setTransform(1, 0, 0, 1, 0, 0); main.drawImage(ACC, 0, 0);
+  return out.toDataURL('image/jpeg', 0.92);
+}
+Object.assign(window, { N, FPS, EVENTS, renderJPG });
+Promise.all([document.fonts.load('900 40px Inter'), document.fonts.load('700 40px Inter'), LOGO.decode().catch(() => {})])
+  .then(() => show(parseFloat(new URLSearchParams(location.search).get('t')) || 0)).then(() => { window.READY = true; });
+</script>
+</body>
+</html>

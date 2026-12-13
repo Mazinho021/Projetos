@@ -18,3 +18,16 @@ Tirado do reel de @victorbianchini.ia (03/12/2026), “Como tirar a cara de IA d
 | Glow e som | luz guia o olho; o efeito assina o movimento | **parcial** (glow na bolha, som em cada evento) | glow no que está sendo falado; som de whoosh com a direção da passagem |
 
 **Regra:** cada vídeo usa pelo menos 8 dos 12, sem exagero. O glitch fica para 1 ou 2 viradas.
+
+## v2 do Pix (`pix-02.html`): o que entrou
+
+- **Motion blur:** média de 6 subquadros nas passagens, na seta, na bolha e no contador.
+- **Pullback:** abre de perto no “Pix enviado” e recua até os dois celulares; abre no cofre do seu banco e recua até os dois.
+- **Parallax:** grade a 0,35x, formas suaves a 0,7x e peças a 1x.
+- **Match cut:** o relógio de 24h vira o selo “4 DEZ 2026”.
+- **Track matte:** a cena do “caiu” aparece dentro das letras do SPI, que crescem até tomar a tela.
+- **Wipe:** cada troca tem a sua passagem (diagonal, zoom, corte com glitch, letras, match cut, de baixo para cima).
+- **Glitch:** só no corte para os cofres, no “CAIU!” e no recorde, 5 quadros cada.
+- **Mask reveal:** selo do topo, DICT, “Dentro do Banco Central”, SPI, data, contador, “Pix num dia só” e “Comenta”.
+- **Grain:** grão fino em todos os quadros.
+- **Glow:** na seta, na linha achada, no “CAIU!”, no contador e no “3.800 por segundo”.
