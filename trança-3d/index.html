@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trança 3D</title>
+<meta name="claude:search" content="Manequim 3D de busto, brilhante e num suporte dourado, com tranças nagô em S no topo da cabeça, degradê nas laterais e as pontas num coque na nuca. Gira na tela, e dá para mudar o número de tranças, as ondas, a grossura, a cor do cabelo e do manequim, soltar as pontas e copiar o modelo em OBJ.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#121214,#eeeef2);--zone:light-dark(#f1f1f3,#19191d);--acc:#b8892b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#1d1d20;color:#fff;padding:14px 20px}
+h1{font:600 clamp(28px,5vw,44px)/1.05 "Space Grotesk",sans-serif;margin:0}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;max-width:1400px;margin:auto}
+#view{position:relative;height:min(82vh,820px);background:radial-gradient(ellipse at 50% 35%,#77777b,#3a3a3e 55%,#1e1e21)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+#hint{position:absolute;left:12px;bottom:10px;color:#e4e4ea;font-size:13px}
+aside{background:var(--zone);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label span{font-weight:400;opacity:.75}
+label.chk{display:flex;align-items:center;gap:10px;min-height:44px}
+label.chk input{width:22px;height:22px;accent-color:var(--acc)}
+input[type=range]{width:100%;height:28px;accent-color:var(--acc)}
+input[type=color]{width:100%;height:44px;border:0;background:none;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:600 15px Inter,sans-serif;min-height:44px;border-radius:8px;border:2px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.main{background:var(--acc);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #2b7cff;outline-offset:2px}
+#msg{font-size:13px;min-height:1.4em}
+small{font-size:13px;opacity:.75}
+@media(max-width:820px){main{grid-template-columns:1fr}#view{height:70vh}}
+</style>
+</head>
+<body>
+<header><h1>Trança 3D</h1><p>Nagô em S com degradê e coque na nuca, num manequim de busto. Arraste para girar, pinça ou rodinha para aproximar.</p></header>
+<main>
+  <div id="view"><div id="hint">Carregando o 3D…</div></div>
+  <aside>
+    <div class="seg" role="group" aria-label="Pontas">
+      <button id="pCoque" aria-pressed="true">Pontas em coque</button>
+      <button id="pSoltas" aria-pressed="false">Pontas soltas</button>
+    </div>
+    <div class="seg" role="group" aria-label="Manequim">
+      <button id="mMarrom" aria-pressed="true">Manequim marrom</button>
+      <button id="mOuro" aria-pressed="false">Manequim dourado</button>
+    </div>
+    <label>Número de tranças <span id="vNum"></span><input id="num" type="range" min="5" max="11" step="1" value="7"></label>
+    <label>Ondas do S <span id="vOn"></span><input id="on" type="range" min="0" max="2.5" step="0.25" value="1.25"></label>
+    <label>Grossura <span id="vGr"></span><input id="gr" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+    <label>Cor do cabelo<input id="cor" type="color" value="#141010"></label>
+    <label class="chk"><input id="fade" type="checkbox" checked>Degradê nas laterais</label>
+    <button class="main" id="obj">Copiar modelo (OBJ)</button>
+    <div id="msg" aria-live="polite"></div>
+    <small>O OBJ copiado pode ser colado num arquivo <b>trança.obj</b> e aberto no Blender ou em outro programa 3D.</small>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const V3=THREE.Vector3,view=$('view');
+const S={pontas:'coque',man:'marrom',num:7,on:1.25,gr:1,cor:'#141010',fade:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem('manequim3d')||'{}'))}catch(e){}
+
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+view.appendChild(ren.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,0.1,100);
+scene.add(new THREE.HemisphereLight(0xffffff,0x2a2522,0.55));
+const luz=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);scene.add(l)};
+luz(0xfff1e0,1.05,3,5,5);luz(0xffffff,0.7,-5,3,-2);luz(0xd8e4ff,0.6,0,2,-6);luz(0xffffff,0.35,-3,-2,4);
+let grupo=new THREE.Group();scene.add(grupo);
+
+// ---------- cabeça: esfera deformada, sem rosto detalhado, como manequim ----------
+const g=(x,s)=>Math.exp(-x*x/(s*s));
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+function cabeca(d){ // d: vetor unitário -> ponto da cabeça
+  let x=d.x*0.84,y=d.y*1.02,z=d.z*(d.z>0?0.95:1.06);
+  const j=sm(-0.1,-0.95,d.y);            // maxilar e queixo
+  x*=1-0.3*j; y*=1+0.12*j; if(d.z<0)z*=1-0.25*j;
+  if(d.z>0){
+    const f=d.z;
+    z+=f*(0.12*g(d.x,0.1)*g(d.y+0.12,0.16)            // nariz
+        +0.05*g(d.y-0.2,0.07)*sm(0.5,0.3,Math.abs(d.x)) // sobrancelha
+        -0.05*g(Math.abs(d.x)-0.28,0.12)*g(d.y-0.07,0.08) // olhos
+        +0.035*g(d.x,0.17)*g(d.y+0.43,0.07)             // boca
+        +0.04*g(d.x,0.2)*g(d.y+0.75,0.12));             // queixo
+  }
+  return new V3(x,y,z);
+}
+function geoCabeca(cores){
+  const geo=new THREE.SphereGeometry(1,128,96),p=geo.attributes.position,v=new V3(),cs=[];
+  const pele=new THREE.Color(cores.pele),cab=new THREE.Color(cores.fade);
+  for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i).normalize();
+    // área do degradê: laterais e nuca, curto embaixo e mais escuro em cima
+    let f=0;
+    if(S.fade){
+      const rosto=v.z>0?sm(0.15,0.45,v.z)*sm(0.62,0.5,v.y):0;
+      const orelha=g(Math.abs(v.x)-0.98,0.1)*g(v.y+0.1,0.16);
+      f=sm(-0.55,0.35,v.y)*(1-rosto)*(1-orelha)*sm(-0.75,-0.4,v.y)*0.85;
+    }
+    const c=pele.clone().lerp(cab,f);cs.push(c.r,c.g,c.b);
+    const q=cabeca(v);p.setXYZ(i,q.x,q.y,q.z);
+  }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));
+  geo.computeVertexNormals();return geo;
+}
+
+// ---------- busto e suporte ----------
+function busto(mat,ouro){
+  const add=(geo,m,x,y,z)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);grupo.add(o);return o};
+  add(new THREE.CylinderGeometry(0.38,0.46,1.5,48),mat,0,-1.25,-0.1);
+  const geo=new THREE.SphereGeometry(1,128,96),p=geo.attributes.position,v=new V3();
+  for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i);
+    let x=v.x*1.55,y=v.y,z=v.z*0.58;
+    if(y>0)y*=1-0.5*Math.abs(v.x)**1.6;              // ombros caem para fora
+    y=-2.45+y*0.98;
+    if(v.z>0)z+=0.13*g(Math.abs(x)-0.52,0.38)*g(y+2.3,0.28)*v.z; // peitoral
+    z-=0.06*g(x,0.25)*g(y+2.3,0.4)*Math.max(0,v.z);  // vinco do peito
+    y=Math.max(y,-3.25);
+    p.setXYZ(i,x,y,z);
+  }
+  geo.computeVertexNormals();
+  add(geo,mat,0,0,-0.1);
+  add(new THREE.CylinderGeometry(0.1,0.1,1.3,32),ouro,0,-4.0,-0.1);
+  add(new THREE.CylinderGeometry(0.95,1.05,0.14,64),ouro,0,-4.65,-0.1);
+  add(new THREE.CylinderGeometry(0.3,0.22,0.12,48),ouro,0,-3.4,-0.1);
+}
+
+// ---------- tranças ----------
+const O=new V3(0,-0.1,0);
+function caminho(sx0,i,N,esp){
+  const pts=[],nS=70;
+  const a0=-0.86+0.5*sx0*sx0,a1=1.72-0.25*sx0*sx0;
+  for(let k=0;k<=nS;k++){
+    const t=k/nS,a=a0+(a1-a0)*t;
+    const amp=0.17*Math.sin(Math.PI*Math.min(1,t*1.15)); // a onda some nas pontas
+    const sx=Math.max(-0.93,Math.min(0.93,sx0+amp*Math.sin(2*Math.PI*S.on*t)));
+    const c=Math.sqrt(1-sx*sx),d=new V3(sx,c*Math.cos(a),-c*Math.sin(a));
+    const p=cabeca(d);pts.push(p.add(p.clone().sub(O).normalize().multiplyScalar(0.012)));
+  }
+  const E=pts[pts.length-1],fimCouro=pts.length-1;
+  if(S.pontas==='coque'){
+    const B=new V3(0,-0.5,-0.9),rmax=0.36,lado=sx0<0?1:-1;
+    const th0=Math.PI/2-lado*0.25+ (i/(N-1)-0.5)*0.9;
+    const ini=B.clone().add(new V3(rmax*Math.cos(th0),rmax*Math.sin(th0),0.05));
+    pts.push(E.clone().lerp(ini,0.5).add(new V3(0,0,-0.08)));
+    const nB=50,voltas=1.0+0.15*(i%3);
+    for(let k=0;k<=nB;k++){
+      const s=k/nB,th=th0+lado*2*Math.PI*voltas*s,r=rmax*(1-0.72*s)+0.02*(i%2);
+      pts.push(new V3(B.x+r*Math.cos(th),B.y+r*Math.sin(th),B.z-0.3*Math.sqrt(Math.max(0,1-(r/(rmax*1.05))**2))-0.02*i/N));
+    }
+    return {pts,fimCouro,B};
+  }
+  const x=E.x*1.5;
+  [[E.x*1.15,E.y-0.3,E.z-0.08],[x,-1.05,-0.8],[x*1.1,-1.7,-0.92],[x*1.15,-2.3,-1.08],[x*1.2,-2.9,-1.04],[x*1.2,-3.25,-0.98]].forEach(q=>pts.push(new V3(...q)));
+  return {pts,fimCouro,B:null};
+}
+
+function tranca(info,raio,mats){
+  const curva=new THREE.CatmullRomCurve3(info.pts,false,'centripetal');
+  const L=curva.getLength(),n=Math.round(L*90),voltas=L/(raio*7.2);
+  const fr=curva.computeFrenetFrames(n,false),tCouro=info.fimCouro/(info.pts.length-1);
+  const F=[];
+  for(let k=0;k<=n;k++){
+    const t=k/n,p=curva.getPointAt(t),tg=curva.getTangentAt(t);
+    let u=p.clone().sub(O).normalize();
+    if(info.B){const c=info.B.clone().add(new V3(0,0,0.35)),w=sm(0.75,0.45,p.distanceTo(info.B));u.lerp(p.clone().sub(c).normalize(),w).normalize()}
+    else if(t>tCouro){u.lerp(new V3(0,0,-1),sm(tCouro,tCouro+0.1,t)).normalize()}
+    const l=new V3().crossVectors(tg,u).normalize();u=new V3().crossVectors(l,tg).normalize();
+    const af=t<tCouro?0.55+0.45*sm(0,0.05,t):1-0.45*sm(tCouro,1,t);
+    F.push({p,l,u,af});
+  }
+  for(let i=0;i<3;i++){
+    const f=2*Math.PI*i/3,pts=F.map((q,k)=>{
+      const a=2*Math.PI*voltas*k/n+f;
+      return q.p.clone().addScaledVector(q.l,raio*0.95*q.af*Math.sin(a)).addScaledVector(q.u,raio*(0.9+0.55*q.af*Math.sin(2*a)/2));
+    });
+    const c=new THREE.CatmullRomCurve3(pts);
+    grupo.add(new THREE.Mesh(new THREE.TubeGeometry(c,n*2,raio*0.95,10,false),mats[i]));
+    const bola=new THREE.SphereGeometry(raio*0.95,12,8);
+    const b0=new THREE.Mesh(bola,mats[i]);b0.position.copy(pts[0]);grupo.add(b0);
+    const b1=new THREE.Mesh(bola,mats[i]);b1.position.copy(pts[pts.length-1]);b1.scale.setScalar(F[n].af);grupo.add(b1);
+  }
+}
+
+function montar(){
+  scene.remove(grupo);grupo.traverse(o=>o.geometry&&o.geometry.dispose());
+  grupo=new THREE.Group();scene.add(grupo);
+  const ouro=new THREE.MeshPhysicalMaterial({color:0xc99a3a,metalness:1,roughness:0.28});
+  const manOuro=S.man==='ouro';
+  const pele=manOuro?'#c9952e':'#3a2214';
+  const mat=new THREE.MeshPhysicalMaterial({color:pele,metalness:manOuro?0.85:0.05,roughness:manOuro?0.3:0.38,clearcoat:1,clearcoatRoughness:0.18});
+  const matCab=mat.clone();matCab.color.set(0xffffff);matCab.vertexColors=true;
+  const fadeCor=new THREE.Color(pele).lerp(new THREE.Color(S.cor),0.85);
+  grupo.add(new THREE.Mesh(geoCabeca({pele:new THREE.Color(pele),fade:fadeCor}),matCab));
+  const orelha=new THREE.SphereGeometry(1,32,24);
+  for(const s of[-1,1]){const o=new THREE.Mesh(orelha,mat);o.position.set(s*0.83,-0.12,-0.05);o.scale.set(0.07,0.2,0.13);o.rotation.y=s*0.3;grupo.add(o)}
+  busto(mat,ouro);
+  const base=new THREE.Color(S.cor);
+  const mats=[0,1,2].map(i=>new THREE.MeshStandardMaterial({color:base.clone().offsetHSL(0,0,(i-1)*0.025),roughness:0.5,metalness:0.08}));
+  const N=S.num,larg=1.4,esp=larg/(N-1),raio=Math.min(0.065,esp*0.19)*S.gr;
+  for(let i=0;i<N;i++)tranca(caminho(-larg/2+esp*i,i,N,esp),raio,mats);
+}
+
+// ---------- órbita ----------
+const alvo=new V3(0,-1.35,0);
+cam.position.set(6.5,2.6,9.5);cam.lookAt(alvo);
+let pts=new Map(),pinca=0,auto=true;
+const el=ren.domElement;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});auto=false});
+const solta=e=>{pts.delete(e.pointerId);pinca=0};
+el.addEventListener('pointerup',solta);el.addEventListener('pointercancel',solta);
+el.addEventListener('pointermove',e=>{
+  const p=pts.get(e.pointerId);if(!p)return;
+  if(pts.size===1)girar((e.clientX-p.x)*0.01,(e.clientY-p.y)*0.01);
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinca)zoom(pinca/d);pinca=d}
+});
+el.addEventListener('wheel',e=>{e.preventDefault();auto=false;zoom(e.deltaY>0?1.08:0.93)},{passive:false});
+function girar(dx,dy){
+  const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(alvo));
+  s.theta-=dx;s.phi=Math.max(0.2,Math.min(Math.PI-0.2,s.phi-dy));
+  cam.position.copy(alvo).add(new V3().setFromSpherical(s));cam.lookAt(alvo);
+}
+function zoom(f){const off=cam.position.clone().sub(alvo);cam.position.copy(alvo).add(off.setLength(Math.max(2.5,Math.min(16,off.length()*f))));cam.lookAt(alvo)}
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tam(){const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(tam).observe(view);
+let ult=0;
+function loop(t){requestAnimationFrame(loop);if(auto&&!reduz&&ult)girar(-(t-ult)*0.00022,0);ult=t;ren.render(scene,cam)}
+
+// ---------- controles ----------
+function texto(){
+  $('vNum').textContent=S.num;$('vOn').textContent=S.on;$('vGr').textContent=Math.round(S.gr*100)+'%';
+  $('pCoque').setAttribute('aria-pressed',S.pontas==='coque');$('pSoltas').setAttribute('aria-pressed',S.pontas==='soltas');
+  $('mMarrom').setAttribute('aria-pressed',S.man==='marrom');$('mOuro').setAttribute('aria-pressed',S.man==='ouro');
+}
+let fila=0;
+function muda(){texto();cancelAnimationFrame(fila);fila=requestAnimationFrame(montar);try{localStorage.setItem('manequim3d',JSON.stringify(S))}catch(e){}}
+$('num').value=S.num;$('on').value=S.on;$('gr').value=S.gr;$('cor').value=S.cor;$('fade').checked=S.fade;
+$('pCoque').onclick=()=>{S.pontas='coque';muda()};
+$('pSoltas').onclick=()=>{S.pontas='soltas';muda()};
+$('mMarrom').onclick=()=>{S.man='marrom';muda()};
+$('mOuro').onclick=()=>{S.man='ouro';muda()};
+$('num').oninput=e=>{S.num=+e.target.value;muda()};
+$('on').oninput=e=>{S.on=+e.target.value;muda()};
+$('gr').oninput=e=>{S.gr=+e.target.value;muda()};
+$('cor').oninput=e=>{S.cor=e.target.value;muda()};
+$('fade').onchange=e=>{S.fade=e.target.checked;muda()};
+
+$('obj').onclick=async()=>{
+  const linhas=['# Trança 3D'];let base=1;grupo.updateMatrixWorld(true);const v=new V3();
+  grupo.traverse(o=>{
+    if(!o.isMesh)return;
+    const geo=o.geometry.index?o.geometry.toNonIndexed():o.geometry,pos=geo.attributes.position;
+    linhas.push('o parte'+base);
+    for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld);linhas.push('v '+v.x.toFixed(4)+' '+v.y.toFixed(4)+' '+v.z.toFixed(4))}
+    for(let i=0;i<pos.count;i+=3)linhas.push('f '+(base+i)+' '+(base+i+1)+' '+(base+i+2));
+    base+=pos.count;
+  });
+  const out=linhas.join('\n');
+  try{await navigator.clipboard.writeText(out);$('msg').textContent='Copiado: '+(out.length/1048576).toFixed(1)+' MB. Cole num arquivo .obj.'}
+  catch(e){$('msg').textContent='O navegador não deixou copiar. Tente pelo computador.'}
+};
+
+texto();tam();montar();$('hint').textContent='Arraste para girar';requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
