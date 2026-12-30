@@ -1,0 +1,59 @@
+{
+  "titulo": "Jotápe Creative — Logo animada 1",
+  "marca": "jotápe.creative",
+  "provedor": "OpusClip AI voiceover",
+  "idioma": "pt-BR",
+  "modelo": "gemini-3.8-flash-tts",
+  "voz_fixa_serie": {
+    "narrador": "Sadachbia"
+  },
+  "substituicoes_de_voz": [],
+  "creditos_cobrados": 1,
+  "falas": [
+    {
+      "arquivo": "fala01.wav",
+      "personagem": "narrador",
+      "voz_solicitada": "Sadachbia",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Jótape?",
+      "pronuncia": "JÓ-ta-pe",
+      "texto_enviado": "Jótape? <short pause> Jotapé?",
+      "direcao": "Português brasileiro. Duas tentativas de adivinhar um nome, mesma voz, só uma palavra por pergunta, rápidas (0,7 s cada), separadas por uma pausa nítida. Primeira, hesitante e curiosa, força no JÓ aberto, JÓ-ta-pe, duas sílabas finais leves. Segunda, mais convencida, com leve subida de pergunta no PÉ aberto, jo-ta-PÉ. Nunca acentue o TA. Voz limpa e seca, sem música nem efeitos.",
+      "job_id": "mcp_media_b94fbf6ee675f462707f626f17a5b9789e2ac2cab3b1bf9db3b1b3da3105d6e5",
+      "idempotency_key": "jotape-logo1-ptbr-2falas-b08e32d",
+      "creditos_cobrados": 1,
+      "duracao_segundos": 0.76,
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM 16-bit WAV",
+      "sha256": "37a9d54e2eb482cb825bff419d091085ca53b2e67dc0c6888bf7b5a341f15397",
+      "silencio_inicial_estimado_s": 0.01,
+      "silencio_final_estimado_s": 0.08,
+      "limiar_silencio_dbfs": -40,
+      "duracao_maxima_s": 0.9
+    },
+    {
+      "arquivo": "fala02.wav",
+      "personagem": "narrador",
+      "voz_solicitada": "Sadachbia",
+      "voz_opusclip": "Sadachbia",
+      "texto": "Jotapé?",
+      "pronuncia": "jo-ta-PÉ",
+      "texto_enviado": "Jótape? <short pause> Jotapé?",
+      "direcao": "Português brasileiro. Duas tentativas de adivinhar um nome, mesma voz, só uma palavra por pergunta, rápidas (0,7 s cada), separadas por uma pausa nítida. Primeira, hesitante e curiosa, força no JÓ aberto, JÓ-ta-pe, duas sílabas finais leves. Segunda, mais convencida, com leve subida de pergunta no PÉ aberto, jo-ta-PÉ. Nunca acentue o TA. Voz limpa e seca, sem música nem efeitos.",
+      "job_id": "mcp_media_b94fbf6ee675f462707f626f17a5b9789e2ac2cab3b1bf9db3b1b3da3105d6e5",
+      "idempotency_key": "jotape-logo1-ptbr-2falas-b08e32d",
+      "creditos_cobrados": 0,
+      "duracao_segundos": 0.77,
+      "frequencia_hz": 24000,
+      "canais": 1,
+      "formato": "PCM 16-bit WAV",
+      "sha256": "b4e798ee342eac7dbfa14e7779da680c4ae8a5984f640917ec0a28140dfbc814",
+      "silencio_inicial_estimado_s": 0.05,
+      "silencio_final_estimado_s": 0.04,
+      "limiar_silencio_dbfs": -40,
+      "duracao_maxima_s": 0.9
+    }
+  ],
+  "observacao_verificacao": "As duas tentativas de pronúncia são intencionais. Geração conjunta, com o crédito contabilizado na primeira fala. Silêncios estimados em janelas de 10 ms a -40 dBFS."
+}
